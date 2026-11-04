@@ -1,0 +1,25 @@
+{
+  "authority_notes": [
+    "Default production source is config/STOCK_SYMBOLS.csv.",
+    "src/symbol_universe.py applies uppercase normalization, regex validation, and first-seen deduplication.",
+    "The universe is current configured membership; no liquidity, price, exchange, or dynamic screen was applied during export."
+  ],
+  "counts": {
+    "duplicates_removed": 0,
+    "etfs": 0,
+    "invalid_rows": 0,
+    "other": 0,
+    "stocks": 396,
+    "total_unique_instruments": 396
+  },
+  "csv_sha256": "f88cfbbb55beacfb3e3e32f555ccf3cb0bafd82e549ecf3fe2f767b06111cc9e",
+  "exported_at": "2026-11-04T00:13:11.990627+00:00",
+  "extraction_method": "static CSV parsing; no production imports, runtime execution, API, database, log, or broker access",
+  "invalid_rows": [],
+  "manifest_id": "STOCK-UNIVERSE-e00c1f2a72f0fb44a5ad6f8c",
+  "manifest_sha256": "e00c1f2a72f0fb44a5ad6f8cd7273f5fd0aea54915b7ac966f0c21e608c5a133",
+  "manifest_version": "v1.7.2",
+  "source_file": "C:\\Users\\Vitaly\\Documents\\GitHub\\trading-agent\\ibkr-gerchik-bot\\config\\STOCK_SYMBOLS.csv",
+  "source_loader": "src/symbol_universe.py::load_stock_symbols",
+  "source_sha256": "ee8f4750591e8957799a0c7a8cfe52f69e57907afb21a9b61ca3c6ea555c4b6f"
+}

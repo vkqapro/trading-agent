@@ -1,0 +1,2 @@
+"""Standalone research storage namespace."""
+

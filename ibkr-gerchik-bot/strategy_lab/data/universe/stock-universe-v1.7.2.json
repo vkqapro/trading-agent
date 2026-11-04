@@ -1,0 +1,3981 @@
+{
+  "confirmed": true,
+  "content_hash": "e00c1f2a72f0fb44a5ad6f8cd7273f5fd0aea54915b7ac966f0c21e608c5a133",
+  "counts": {
+    "duplicates_removed": 0,
+    "etfs": 0,
+    "invalid_rows": 0,
+    "other": 0,
+    "stocks": 396,
+    "total_unique_instruments": 396
+  },
+  "csv_sha256": "f88cfbbb55beacfb3e3e32f555ccf3cb0bafd82e549ecf3fe2f767b06111cc9e",
+  "exported_at": "2026-11-04T00:13:11.990627+00:00",
+  "manifest_id": "STOCK-UNIVERSE-e00c1f2a72f0fb44a5ad6f8c",
+  "manifest_version": "v1.7.2",
+  "records": [
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "A"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "AAPL"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "ABBV"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "ABNB"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "ABT"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "ACGL"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "ACN"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "ADBE"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "ADI"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "ADM"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "ADP"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "ADSK"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "AEE"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "AEP"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "AFL"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "AGPU"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "AIG"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "AJG"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "ALL"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "ALOY"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "AMAT"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "AMD"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "AME"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "AMGN"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "AMH"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "AMP"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "AMT"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "AMZN"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "ANET"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "AON"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "APD"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "APH"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "APLM"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "APO"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "APP"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "ASML"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "ASND"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "ATAI"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "ATO"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "AVGO"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "AXON"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "AXP"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "AZO"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "BA"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "BAC"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "BBBY"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "BDX"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "BE"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "BIDU"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "BIIB"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "BKNG"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "BKR"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "BLK"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "BMY"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "BNY"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "BRKB"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "BRKH"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "BSX"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "BTM"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "BX"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "C"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "CAH"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "CARR"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "CAT"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "CB"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "CBOE"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "CBRE"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "CCI"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "CCL"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "CDNS"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "CEG"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "CFG"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "CI"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "CIEN"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "CL"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "CMCSA"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "CME"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "CMG"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "CMI"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "CNC"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "COF"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "COHR"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "COIN"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "COP"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "COR"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "COST"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "CPHI"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "CRH"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "CRM"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "CRMT"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "CRWD"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "CSCO"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "CSX"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "CTAS"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "CTSH"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "CVNA"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "CVS"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "CVX"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "D"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "DAL"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "DASH"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "DDOG"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "DE"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "DELL"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "DG"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "DHI"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "DHR"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "DIS"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "DLR"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "DTE"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "DUK"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "DVN"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "DXCM"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "EAF"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "EBAY"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "ECL"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "ED"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "EL"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "ELV"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "EME"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "EMR"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "EOG"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "EQIX"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "EQT"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "ETN"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "ETR"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "EW"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "EXC"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "EXPE"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "EXR"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "F"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "FANG"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "FAST"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "FCX"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "FDX"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "FERG"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "FFIV"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "FITB"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "FIX"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "FLEX"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "FTNT"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "GCTS"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "GD"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "GE"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "GEHC"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "GEV"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "GILD"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "GIS"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "GLW"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "GM"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "GOOG"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "GOOGL"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "GRMN"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "GS"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "GSHD"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "GWW"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "HAL"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "HBAN"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "HCA"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "HD"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "HIG"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "HLT"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "HON"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "HONA"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "HOOD"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "HPE"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "HPQ"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "HUM"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "HWM"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "IBKR"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "IBM"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "ICCC"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "ICE"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "IDXX"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "ILMN"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "INTC"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "INTU"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "IQV"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "IR"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "IRM"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "ISRG"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "ITIC"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "ITW"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "JBL"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "JCI"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "JNJ"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "JPM"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "KDP"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "KEYS"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "KHC"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "KKR"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "KLAC"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "KMB"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "KMDA"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "KMI"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "KO"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "KR"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "KVUE"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "KYTX"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "LEDS"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "LHX"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "LIN"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "LITE"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "LLY"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "LMT"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "LOW"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "LRCX"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "LVO"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "LYV"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "MA"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "MAAS"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "MAN"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "MAR"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "MCD"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "MCHP"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "MCK"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "MCO"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "MDB"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "MDLZ"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "MDT"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "MDU"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "MET"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "META"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "MLM"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "MMM"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "MNST"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "MO"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "MPC"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "MPWR"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "MRAI"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "MRK"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "MRLN"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "MRNA"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "MRSH"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "MRVL"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "MS"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "MSCI"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "MSEX"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "MSFT"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "MSI"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "MTB"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "MTD"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "MU"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "NAKA"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "NCEW"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "NDAQ"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "NEE"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "NEM"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "NEOV"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "NET"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "NFLX"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "NKE"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "NOC"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "NOW"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "NSC"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "NTAP"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "NTRS"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "NUE"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "NVDA"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "NXPI"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "NXTC"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "O"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "ODFL"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "OKE"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "ON"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "OPTX"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "ORCL"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "ORLY"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "OXY"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "P"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "PANW"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "PAYX"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "PCAR"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "PCG"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "PDD"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "PEG"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "PEP"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "PFE"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "PG"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "PGR"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "PH"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "PINS"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "PLD"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "PLTR"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "PM"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "PNC"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "PRU"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "PSA"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "PSX"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "PWR"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "PYPG"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "PYPL"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "QCOM"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "RBLX"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "RCEL"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "RCL"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "RDDT"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "REGN"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "RJF"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "RMD"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "ROK"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "ROLR"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "ROP"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "ROST"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "RSG"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "RTX"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "SANM"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "SBUX"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "SCHW"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "SEI"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "SHOP"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "SHW"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "SION"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "SKYQ"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "SLB"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "SMA"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "SNAP"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "SNDK"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "SNOW"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "SNPS"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "SO"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "SPG"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "SPGI"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "SPOT"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "SRAD"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "SRE"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "STLD"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "STT"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "STX"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "SYK"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "SYRA"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "SYY"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "T"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "TDG"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "TDY"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "TEAM"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "TEL"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "TER"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "TFC"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "TGHL"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "TGT"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "TJX"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "TMO"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "TMUS"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "TOP"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "TREX"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "TRGP"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "TRV"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "TSLA"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "TSM"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "TT"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "TTWO"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "TWLO"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "TXN"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "UAL"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "UBER"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "UNH"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "UNP"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "UPS"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "URI"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "USB"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "V"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "VAL"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "VEEE"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "VEEV"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "VLO"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "VMC"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "VMRK"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "VRT"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "VRTX"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "VST"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "VTR"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "VYLR"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "VZ"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "WAB"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "WAT"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "WDAY"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "WDC"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "WEC"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "WELL"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "WFC"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "WM"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "WMB"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "WMT"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "WSM"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "WTBA"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "WTW"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "XEL"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "XOM"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "XP"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "XYZ"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "YUM"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "YYAI"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "ZS"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "ZTO"
+    },
+    {
+      "con_id": null,
+      "currency": "USD",
+      "exchange": "SMART",
+      "instrument_class": "STOCK",
+      "security_type": "STK",
+      "source": "config/STOCK_SYMBOLS.csv",
+      "source_loader": "src/symbol_universe.py::load_stock_symbols",
+      "symbol": "ZTS"
+    }
+  ],
+  "scope": "AUTHORITATIVE_STATIC_CONFIGURED_STOCK_UNIVERSE",
+  "source_file": "config/STOCK_SYMBOLS.csv",
+  "source_loader": "src/symbol_universe.py::load_stock_symbols"
+}

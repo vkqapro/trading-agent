@@ -1,0 +1,4 @@
+# Frozen research objects are SHA-256 addressed byte streams.  Git must not
+# change their line endings on Windows, otherwise the immutable snapshot hash
+# check correctly rejects an otherwise valid object after a branch checkout.
+data/frozen/objects/*.csv -text

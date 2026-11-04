@@ -1,0 +1,16 @@
+{
+  "confirmed": false,
+  "content_hash": "740e0be395f3087be99ca2c136d6ee8461856af3329e3af4cf0df5efbb1124cc",
+  "created_at": "2026-11-03T00:00:00+00:00",
+  "manifest_version": "strategy-lab-v1.7.1",
+  "scope": "UNVERIFIED_STANDALONE_DEVELOPMENT_UNIVERSE",
+  "source_identifier": "strategy_lab.core.universe.load_stock_symbols",
+  "symbols": [
+    {"con_id": null, "currency": "USD", "exchange": "SMART", "security_type": "STK", "symbol": "SPY"},
+    {"con_id": null, "currency": "USD", "exchange": "SMART", "security_type": "STK", "symbol": "AAPL"},
+    {"con_id": null, "currency": "USD", "exchange": "SMART", "security_type": "STK", "symbol": "MSFT"},
+    {"con_id": null, "currency": "USD", "exchange": "SMART", "security_type": "STK", "symbol": "NVDA"},
+    {"con_id": null, "currency": "USD", "exchange": "SMART", "security_type": "STK", "symbol": "AMD"},
+    {"con_id": null, "currency": "USD", "exchange": "SMART", "security_type": "STK", "symbol": "AMAT"}
+  ]
+}

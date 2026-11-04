@@ -1,0 +1,248 @@
+{
+  "broker_orders": 0,
+  "five_year_backtest": {
+    "date_range": {
+      "first": "2021-11-03 00:00:00+00:00",
+      "last": "2026-11-02 00:00:00+00:00"
+    },
+    "metrics": {
+      "accounting_reconciliation": {
+        "difference": -7.275957614183426e-12,
+        "ending_equity": 12209.122680113569,
+        "equity_delta": 2209.122680113569,
+        "initial_equity": 10000.0,
+        "ledger_net_pnl": 2209.1226801135763,
+        "status": "RECONCILED"
+      },
+      "annualization_basis": {
+        "bars_per_year": 252,
+        "cagr_calendar_days": true
+      },
+      "average_loss": -209.44479232169363,
+      "average_win": 614.7958004757876,
+      "breakeven": 0,
+      "cagr_pct": 4.075562333387994,
+      "calmar": 0.29131515186745505,
+      "closed_trades": 17,
+      "commission": 35.75408507792696,
+      "downside_volatility_pct": 9.013040429952333,
+      "expectancy": 129.94839294785743,
+      "final_equity": 12209.122680113569,
+      "gross_loss": -2094.4479232169365,
+      "gross_profit": 4303.570603330512,
+      "initial_capital": 10000.0,
+      "losses": 10,
+      "max_drawdown": -1429.6765397386353,
+      "max_drawdown_pct": -13.990217492162326,
+      "metric_warnings": [],
+      "net_profit": 2209.122680113569,
+      "open_trades": 0,
+      "profit_factor": 2.0547517823792467,
+      "return_sampling": "bar_close",
+      "risk_free_rate": 0.0,
+      "sharpe": 0.029221219630105016,
+      "sortino": 0.031326448619037876,
+      "total_return_pct": 22.09122680113569,
+      "total_trades": 17,
+      "volatility_pct": 9.662380677613013,
+      "win_rate_pct": 41.17647058823529,
+      "wins": 7
+    },
+    "parameters": {
+      "fast_response": false,
+      "poles": 4,
+      "reduced_lag": false,
+      "sampling_period": 144,
+      "tr_multiplier": 1.414
+    }
+  },
+  "historical_requests_v171": 0,
+  "missing_sessions": [],
+  "one_year_backtest": {
+    "date_range": {
+      "first": "2025-11-04 00:00:00+00:00",
+      "last": "2026-11-03 00:00:00+00:00"
+    },
+    "metrics": {
+      "accounting_reconciliation": {
+        "difference": -2.5011104298755527e-12,
+        "ending_equity": 10454.101360427421,
+        "equity_delta": 454.10136042742124,
+        "initial_equity": 10000.0,
+        "ledger_net_pnl": 454.10136042742374,
+        "status": "RECONCILED"
+      },
+      "annualization_basis": {
+        "bars_per_year": 252,
+        "cagr_calendar_days": true
+      },
+      "average_loss": -163.54220078144667,
+      "average_win": 308.8217806044352,
+      "breakeven": 0,
+      "cagr_pct": null,
+      "calmar": null,
+      "closed_trades": 3,
+      "commission": 6.285799905048931,
+      "downside_volatility_pct": 7.496764441235573,
+      "expectancy": 151.3671201424746,
+      "final_equity": 10454.101360427421,
+      "gross_loss": -163.54220078144667,
+      "gross_profit": 617.6435612088704,
+      "initial_capital": 10000.0,
+      "losses": 1,
+      "max_drawdown": -500.28479463187796,
+      "max_drawdown_pct": -4.579733126853236,
+      "metric_warnings": [],
+      "net_profit": 454.10136042742124,
+      "open_trades": 0,
+      "profit_factor": 3.776661670551153,
+      "return_sampling": "bar_close",
+      "risk_free_rate": 0.0,
+      "sharpe": 0.03668410383787009,
+      "sortino": 0.04048524907048184,
+      "total_return_pct": 4.541013604274213,
+      "total_trades": 3,
+      "volatility_pct": 8.273566582614269,
+      "win_rate_pct": 66.66666666666666,
+      "wins": 2
+    },
+    "parameters": {
+      "fast_response": false,
+      "poles": 4,
+      "reduced_lag": false,
+      "sampling_period": 144,
+      "tr_multiplier": 1.414
+    }
+  },
+  "previous_one_year_snapshot": "SNAP-bf61e5a143bf3959ba55c85c",
+  "requested_window": {
+    "end": "2026-11-02",
+    "start": "2021-11-03"
+  },
+  "snapshot": {
+    "common_first_timestamp": "2021-11-03T00:00:00+00:00",
+    "common_last_timestamp": "2026-11-02T00:00:00+00:00",
+    "created_at": "2026-11-03T23:52:31.657706+00:00",
+    "data_as_of": "2026-11-03T23:52:31.657706+00:00",
+    "entries": [
+      {
+        "adjustment_policy": "IBKR_SOURCE_AS_RETURNED",
+        "bars": 1254,
+        "content_hash": "c8321cb272c9d12994cc07fa79358d640ad7de832834223e333bbc449f64efe2",
+        "contract": {
+          "con_id": 756733,
+          "currency": "USD",
+          "exchange": "SMART",
+          "security_type": "STK",
+          "symbol": "SPY"
+        },
+        "end": "2026-11-02T00:00:00+00:00",
+        "exchange": "SMART",
+        "provider": "IBKR_TWS_RESEARCH_CLIENT",
+        "provider_request": {
+          "bar_size": "1 day",
+          "currency": "USD",
+          "duration": "5 Y bounded into 365 D requests",
+          "end": "2026-11-02",
+          "exchange": "SMART",
+          "security_type": "STK",
+          "start": "2021-11-03",
+          "symbol": "SPY",
+          "use_rth": true,
+          "what_to_show": "TRADES"
+        },
+        "role": "DATA",
+        "rth_policy": "RTH",
+        "source_manifest_version": 1,
+        "source_provenance": {
+          "adjustment_policy": "IBKR_SOURCE_AS_RETURNED",
+          "bounded_recovery_request_count": 2,
+          "mutable_cache_fingerprint": "f2cf0ddb0365a4a30465a67568b4a66d8ce942743d9c8ab7c881e5e07c484ff1",
+          "primary_request_count": 6,
+          "request": {
+            "bar_size": "1 day",
+            "currency": "USD",
+            "duration": "5 Y bounded into 365 D requests",
+            "end": "2026-11-02",
+            "exchange": "SMART",
+            "security_type": "STK",
+            "start": "2021-11-03",
+            "symbol": "SPY",
+            "use_rth": true,
+            "what_to_show": "TRADES"
+          },
+          "schema_version": 1,
+          "session_policy": "RTH",
+          "source": "IBKR_TWS_RESEARCH_CLIENT",
+          "timezone": "UTC_STORAGE",
+          "validation_status": "VALIDATED"
+        },
+        "start": "2021-11-03T00:00:00+00:00",
+        "symbol": "SPY",
+        "timeframe": "1D",
+        "timezone": "UTC_STORAGE"
+      }
+    ],
+    "immutable": true,
+    "last_completed_session": "2026-11-02",
+    "manifest_hash": "c798d219999145ee876e6c4b0f7c9458aecf5fa4633c5a16801d43058183f41a",
+    "schema_version": 1,
+    "selection_policy": "VALIDATED_PER_SYMBOL_COVERAGE_WITH_EXPLICIT_BOUNDS",
+    "snapshot_id": "SNAP-c798d219999145ee876e6c4b",
+    "storage_location": "C:\\Users\\Vitaly\\Documents\\GitHub\\trading-agent\\ibkr-gerchik-bot\\strategy_lab\\data\\frozen\\snapshots\\SNAP-c798d219999145ee876e6c4b.json",
+    "total_bars": 1254
+  },
+  "snapshot_reloaded_sha256": "c8321cb272c9d12994cc07fa79358d640ad7de832834223e333bbc449f64efe2",
+  "source_cache": "C:\\Users\\Vitaly\\Documents\\GitHub\\trading-agent\\ibkr-gerchik-bot\\strategy_lab\\data\\mutable\\bars\\SPY__daily.csv",
+  "source_cache_manifest": {
+    "adjustment_policy": "SOURCE_AS_STORED",
+    "bars": 1368,
+    "contract": {
+      "con_id": 756733,
+      "currency": "USD",
+      "exchange": "SMART",
+      "security_type": "STK",
+      "symbol": "SPY"
+    },
+    "coverage_complete": false,
+    "downloaded_at": "2026-11-03T23:42:08.108836+00:00",
+    "end": "2026-11-03T00:00:00+00:00",
+    "exchange_timezone": "America/New_York",
+    "fingerprint": "f2cf0ddb0365a4a30465a67568b4a66d8ce942743d9c8ab7c881e5e07c484ff1",
+    "last_completed_session": "2026-11-03",
+    "missing_sessions": [
+      "2025-01-09"
+    ],
+    "path": "C:\\Users\\Vitaly\\Documents\\GitHub\\trading-agent\\ibkr-gerchik-bot\\strategy_lab\\data\\mutable\\bars\\SPY__daily.csv",
+    "provenance": {
+      "contract": {
+        "con_id": 756733,
+        "currency": "USD",
+        "exchange": "SMART",
+        "security_type": "STK",
+        "symbol": "SPY"
+      },
+      "provider": "IBKR_TWS_RESEARCH_CLIENT",
+      "request": {
+        "bar_size": "1 day",
+        "duration": "2 D",
+        "end": "20250110 23:59:59 US/Eastern",
+        "symbol": "SPY",
+        "use_rth": true
+      },
+      "request_count": 1,
+      "retrieved_at": "2026-11-03T23:42:08.052775+00:00"
+    },
+    "provider": "IBKR_TWS_RESEARCH_CLIENT",
+    "quality_flags": [
+      "MISSING_EXPECTED_SESSIONS"
+    ],
+    "rth_policy": "RTH",
+    "schema_version": 1,
+    "start": "2021-05-25T00:00:00+00:00",
+    "symbol": "SPY",
+    "timeframe": "1D"
+  },
+  "validated_at": "2026-11-03T23:52:31.816181+00:00",
+  "validated_candle_count": 1254
+}
