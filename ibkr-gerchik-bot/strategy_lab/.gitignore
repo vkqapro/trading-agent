@@ -1,0 +1,8 @@
+# Machine-local standalone runtime and process evidence.
+# Recreate the isolated dependency directory locally; do not version it.
+.runtime/
+runtime/
+
+# SQLite state and request audit log are mutable local operational artifacts.
+data/research.sqlite
+data/request-audit.log

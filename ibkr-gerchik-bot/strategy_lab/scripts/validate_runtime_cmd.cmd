@@ -1,0 +1,8 @@
+@echo off
+setlocal
+set "ROOT=%~dp0..\.."
+set "PYTHON=%LOCALAPPDATA%\Programs\Python\Python312\python.exe"
+set "PYTHONPATH=%ROOT%\strategy_lab\.runtime\site-packages"
+set "PYTHONNOUSERSITE=1"
+"%PYTHON%" -c "import ssl,ctypes,asyncio,fastapi,uvicorn,pandas,numpy,httpx,ib_insync,eventkit,openpyxl,requests,tzdata; assert ssl.OPENSSL_VERSION; asyncio.set_event_loop(asyncio.new_event_loop()); from ib_insync import IB; assert IB().isConnected() is False"
+exit /b %errorlevel%
