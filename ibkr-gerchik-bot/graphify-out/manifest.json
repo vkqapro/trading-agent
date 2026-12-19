@@ -54,10 +54,10 @@
     "semantic_hash": "f7af9d3929aa10eea82e1a7d130d352d"
   },
   "dashboard/data_access.py": {
-    "mtime": 1783342093.2603374,
-    "seen": 1787463602.075736,
-    "ast_hash": "b4450ec4b35dcef98f350209a5f4f6a6",
-    "semantic_hash": "b4450ec4b35dcef98f350209a5f4f6a6"
+    "mtime": 1797706731.455787,
+    "seen": 1797706982.0563717,
+    "ast_hash": "2d37fcd3746591a1d8c93c8bc63461ac",
+    "semantic_hash": ""
   },
   "dashboard/forecast.py": {
     "mtime": 1781913134.4299467,
@@ -84,9 +84,9 @@
     "semantic_hash": ""
   },
   "dashboard_react/server.py": {
-    "mtime": 1797702233.2696612,
-    "seen": 1797702408.2889838,
-    "ast_hash": "9eb94b8e7619b59c959db198e818a261",
+    "mtime": 1797712839.7678697,
+    "seen": 1797712981.0537577,
+    "ast_hash": "5d91bba6ea3f62eb48611584c7fe3764",
     "semantic_hash": ""
   },
   "design_handoff/trading-bot-dashboard/project/ibkr-gerchik-bot/dashboard/app.py": {
@@ -156,8 +156,8 @@
     "semantic_hash": "a47f92efff8d7a388062745b50785c68"
   },
   "memory/order_requests.json": {
-    "mtime": 1797702404.9222803,
-    "seen": 1797702408.292725,
+    "mtime": 1797713474.3795812,
+    "seen": 1797713479.3791547,
     "ast_hash": "8f49a1dd0dc71dbd9385c6af9069abca",
     "semantic_hash": ""
   },
@@ -816,10 +816,10 @@
     "semantic_hash": "703f2f653e32c7a89d976defe7b1d4fa"
   },
   "tests/test_dashboard_data_access.py": {
-    "mtime": 1781877570.9092922,
-    "seen": 1787463602.075945,
-    "ast_hash": "336ed65efdb118a6dc8fd28754313baf",
-    "semantic_hash": "336ed65efdb118a6dc8fd28754313baf"
+    "mtime": 1797706731.4567883,
+    "seen": 1797706982.1250987,
+    "ast_hash": "1c641c4e1fb43a59083c8316419b5561",
+    "semantic_hash": ""
   },
   "tests/test_dashboard_forecast.py": {
     "mtime": 1781892713.8965847,
@@ -1134,9 +1134,9 @@
     "semantic_hash": ""
   },
   "dashboard_react/index.html": {
-    "mtime": 1797702233.2760708,
-    "seen": 1797702408.4062777,
-    "ast_hash": "16f42b0b7266525fa49ff4ba0787a937",
+    "mtime": 1797713403.3647475,
+    "seen": 1797713479.5101275,
+    "ast_hash": "f51766ea0e90d205f6f200e4468c53ac",
     "semantic_hash": ""
   },
   "design_handoff/trading-bot-dashboard/README.md": {
@@ -4686,15 +4686,15 @@
     "semantic_hash": ""
   },
   "src/decision/ai_trade_desk.py": {
-    "mtime": 1792690711.5706198,
-    "seen": 1792690795.8911111,
-    "ast_hash": "39059b880670cc8b84848929c38be14b",
+    "mtime": 1797712839.764505,
+    "seen": 1797712981.073043,
+    "ast_hash": "60b1d462d7f4ed200d99a233798596df",
     "semantic_hash": ""
   },
   "tests/test_ai_trade_desk.py": {
-    "mtime": 1792690730.394403,
-    "seen": 1792690795.9094014,
-    "ast_hash": "39ffd647cfeb6efcbd4e1d7c1ac5e3d7",
+    "mtime": 1797712898.5329332,
+    "seen": 1797712981.1344447,
+    "ast_hash": "a73dd0fb0d72d6b3e03fc3a36d090e41",
     "semantic_hash": ""
   },
   "docs/chatgpt-integration-audit/07-AI-TRADE-DESK.md": {
@@ -4710,9 +4710,9 @@
     "semantic_hash": ""
   },
   "src/decision/ai_trade_desk_scan.py": {
-    "mtime": 1792671867.9015777,
-    "seen": 1792672000.476209,
-    "ast_hash": "f8a9016b3e10a5e0ccd93d0de139bd46",
+    "mtime": 1797708340.7812076,
+    "seen": 1797708661.2701807,
+    "ast_hash": "239cc096c9fcf04df76f0ba84157c840",
     "semantic_hash": ""
   },
   "tests/test_trading_work_operator.py": {
@@ -6147,6 +6147,30 @@
     "mtime": 1793762386.412074,
     "seen": 1797308341.9474535,
     "ast_hash": "a7e0ac8ad10e249124371b9b08412deb",
+    "semantic_hash": ""
+  },
+  "tests/test_dashboard_screener_persistence.py": {
+    "mtime": 1797706294.368894,
+    "seen": 1797706391.316035,
+    "ast_hash": "d6c380043ce911c9ba122655cc3533f7",
+    "semantic_hash": ""
+  },
+  "tests/test_stock_desk_handoff.py": {
+    "mtime": 1797708430.8827846,
+    "seen": 1797708661.3535664,
+    "ast_hash": "f324ddac3aab7258ea2877ac3a2deb52",
+    "semantic_hash": ""
+  },
+  "src/decision/hermes_review.py": {
+    "mtime": 1797711299.1868236,
+    "seen": 1797711365.4795487,
+    "ast_hash": "a749c23f2ab03ecf6498f3c091150fa3",
+    "semantic_hash": ""
+  },
+  "tests/test_hermes_review.py": {
+    "mtime": 1797711299.2013137,
+    "seen": 1797711365.5346463,
+    "ast_hash": "0a97bd9492b5f4449eb095fe91221430",
     "semantic_hash": ""
   }
 }

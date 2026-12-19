@@ -34,6 +34,26 @@ def candidate():
     }
 
 
+def test_drag_archived_card_preserves_trade_status(tmp_path, monkeypatch):
+    from dashboard_react import server
+
+    store = AITradeDeskStore(tmp_path / "decision.db")
+    card = store.ingest(candidate(), idempotency_key="drag")
+    proposal_id = card["proposal_id"]
+    store.transition(proposal_id, "REJECTED", actor="test")
+    monkeypatch.setattr(server, "_AI_TRADE_DESK_STORE", store)
+    client = TestClient(server.app)
+    url = f"/api/ai-trade-desk/proposals/{proposal_id}/board-column"
+    headers = {"x-ai-trade-desk-role": "human"}
+    assert client.post(url, json={"column": "READY"}).status_code == 403
+    assert client.post(url, headers=headers, json={"column": "SUBMITTED"}).status_code == 400
+    for column in ("DISCOVERED", "UNDER_REVIEW", "READY", "INVALIDATED", "HISTORICAL"):
+        assert client.post(url, headers=headers, json={"column": column}).status_code == 200
+        assert store.get(proposal_id)["board_column"] == column
+        assert store.get(proposal_id)["status"] == "REJECTED"
+    assert store.get(proposal_id)["revision"] == card["revision"]
+
+
 def test_direction_aware_trade_math_matches_brief():
     long_metrics = calculate_trade_metrics(
         direction="LONG", entry=81.08, stop=79.92, target=84.27,

@@ -143,6 +143,8 @@ def candidate_identity(candidate: Mapping[str, Any]) -> str:
         candidate.get("side") or candidate.get("direction"),
         candidate.get("scan_timestamp"),
     )
+    if "stock_signal_index" in candidate:
+        values += (str(candidate["stock_signal_index"]),)
     return "candidate-" + hashlib.sha256("|".join(str(item or "") for item in values).encode()).hexdigest()[:24]
 
 
@@ -206,6 +208,9 @@ class AITradeDeskStore:
         with self._connection() as con:
             con.executescript(
                 """
+                CREATE TABLE IF NOT EXISTS stock_screener_snapshots (
+                    scan_id TEXT PRIMARY KEY, snapshot_json TEXT NOT NULL
+                );
                 CREATE TABLE IF NOT EXISTS ai_trade_proposals (
                     proposal_id TEXT PRIMARY KEY,
                     idempotency_key TEXT NOT NULL UNIQUE,
@@ -299,6 +304,8 @@ class AITradeDeskStore:
                 con.execute("ALTER TABLE ai_trade_proposals ADD COLUMN ai_review_json TEXT NOT NULL DEFAULT '{}'")
             if "opportunity_id" not in columns:
                 con.execute("ALTER TABLE ai_trade_proposals ADD COLUMN opportunity_id TEXT")
+            if "board_column" not in columns:
+                con.execute("ALTER TABLE ai_trade_proposals ADD COLUMN board_column TEXT")
             con.execute("CREATE INDEX IF NOT EXISTS idx_ai_trade_proposals_opportunity ON ai_trade_proposals(opportunity_id, status)")
 
     @staticmethod
@@ -324,6 +331,53 @@ class AITradeDeskStore:
         with self._connection() as con:
             row = con.execute("SELECT p.*, (SELECT COUNT(*) FROM ai_trade_observations o WHERE o.proposal_id=p.proposal_id) AS observation_count FROM ai_trade_proposals p WHERE p.proposal_id=?", (proposal_id,)).fetchone()
             return self._decode(row) if row else None
+
+    def save_stock_scan(self, result: Mapping[str, Any]) -> str:
+        scan_id = "stock-" + uuid.uuid4().hex
+        snapshot = {key: result.get(key) for key in (
+            "scan_timestamp", "timeframe", "anchor_date", "latest_available_date",
+            "anchor_message", "universe_source", "universe_size", "params", "signals")}
+        snapshot["source_scan_id"] = scan_id
+        with self._connection() as con:
+            con.execute("INSERT INTO stock_screener_snapshots VALUES (?,?)", (scan_id, _json(snapshot)))
+            con.execute("DELETE FROM stock_screener_snapshots WHERE rowid NOT IN "
+                        "(SELECT rowid FROM stock_screener_snapshots ORDER BY rowid DESC LIMIT 50)")
+        return scan_id
+
+    def stock_scan(self, scan_id: str | None = None) -> dict[str, Any] | None:
+        with self._connection() as con:
+            row = con.execute("SELECT snapshot_json FROM stock_screener_snapshots "
+                              "WHERE ? IS NULL OR scan_id=? ORDER BY rowid DESC LIMIT 1",
+                              (scan_id, scan_id)).fetchone()
+        return json.loads(row[0]) if row else None
+
+    def import_stock_scan(self, snapshot: Mapping[str, Any]) -> dict[str, Any]:
+        active, ids, skipped = [], [], {}
+        for index, row in enumerate(snapshot["signals"]):
+            try:
+                if row["status"] != "READY" or row["lifecycle_status"] in TERMINAL_LIFECYCLES:
+                    raise ValueError("Skipped or terminal signal")
+                candidate = dict(row, symbol=row["ticker"], level=row["level_price"],
+                    entry=row["entry_price"], planned_entry=row["planned_entry_price"],
+                    stop=row["stop_price"], target=row["take_profit_price"],
+                    position_size=row["position_size_shares"], risk_pct=row["risk_per_trade_pct"],
+                    scanner_status=row["status"], anchor_date=row["entry_day"],
+                    stock_signal_index=index, source_scan_id=snapshot["source_scan_id"],
+                    scan_timestamp=snapshot["scan_timestamp"], timeframe=snapshot["timeframe"],
+                    requested_anchor=snapshot["anchor_date"], anchor_message=snapshot["anchor_message"])
+                proposal = self.ingest(candidate, idempotency_key="stock:" + candidate_identity(candidate),
+                                       ai_review_status="PENDING", ai_model="stock-screener")
+                if proposal["status"] not in ACTIVE_PROPOSAL_STATUSES:
+                    raise ValueError("Previously archived")
+            except (ValueError, KeyError, TypeError) as exc:
+                reason = str(exc)
+                skipped[reason] = skipped.get(reason, 0) + 1
+                continue
+            ids.append(proposal["proposal_id"])
+            active.append({"symbol": candidate["symbol"], "scanner": candidate})
+        return {"source_scan_id": snapshot["source_scan_id"], "active": active,
+                "proposal_ids": list(dict.fromkeys(ids)), "skipped": skipped,
+                "orders_submitted": 0, "approvals_created": 0, "execution_intents_created": 0}
 
     def ingest(self, candidate: Mapping[str, Any], *, idempotency_key: str, ai_reasoning: str = "", ai_confidence: Any = None, ai_model: str = "", ai_review_status: str = "NOT_REVIEWED") -> dict[str, Any]:
         key = str(idempotency_key or "").strip()
@@ -351,7 +405,8 @@ class AITradeDeskStore:
         if cash in (None, "") and entry not in (None, "") and quantity not in (None, ""):
             cash = _finite_number(entry, "entry") * int(_finite_number(quantity, "quantity"))
         risk_pct = candidate.get("risk_pct") or 0.5
-        metrics = calculate_trade_metrics(direction=direction, entry=entry, stop=stop, target=target, rr=rr, cash_allocation=cash, max_risk_pct=risk_pct, quantity=quantity)
+        metrics = calculate_trade_metrics(direction=direction, entry=entry, stop=stop, target=target, rr=rr, cash_allocation=cash, max_risk_pct=risk_pct, quantity=quantity,
+                                          calculation_driver="target" if "stock_signal_index" in candidate else "rr")
         timestamp = _now()
         proposal_id = "aitd-" + uuid.uuid4().hex
         warnings = list(candidate.get("missing_quality_data") or [])
@@ -362,6 +417,11 @@ class AITradeDeskStore:
         with self._connection() as con:
             con.execute("BEGIN IMMEDIATE")
             existing = con.execute("SELECT * FROM ai_trade_proposals WHERE idempotency_key=?", (key,)).fetchone()
+            if existing is None and "stock_signal_index" in candidate:
+                existing = con.execute(
+                    "SELECT p.* FROM ai_trade_observations o JOIN ai_trade_proposals p USING(proposal_id) "
+                    "WHERE o.observation_id=?", (observation_id,),
+                ).fetchone()
             if existing is None:
                 existing = con.execute("SELECT * FROM ai_trade_proposals WHERE opportunity_id=? AND status IN ('DISCOVERED','UNDER_REVIEW','HUMAN_REVIEWED_BLOCKED','READY') ORDER BY created_at LIMIT 1", (opportunity_id,)).fetchone()
             if existing:
@@ -550,7 +610,7 @@ class AITradeDeskStore:
             row = con.execute("SELECT * FROM ai_trade_proposals WHERE proposal_id=?", (proposal_id,)).fetchone()
             return self._decode(row)
 
-    def publish_ai_review(self, proposal_id: str, review: Mapping[str, Any], *, actor: str) -> dict[str, Any]:
+    def publish_ai_review(self, proposal_id: str, review: Mapping[str, Any], *, actor: str, expected_revision: int | None = None) -> dict[str, Any]:
         current = self.get(proposal_id)
         if current is None:
             raise KeyError("proposal_not_found")
@@ -661,6 +721,16 @@ class AITradeDeskStore:
                         return current
                     raise ValueError("review_conflict: a different review already exists for this observation")
         with self._connection() as con:
+            if expected_revision is not None:
+                con.execute("BEGIN IMMEDIATE")
+                if not con.execute(
+                    """SELECT 1 FROM ai_trade_proposals WHERE proposal_id=? AND status='DISCOVERED'
+                       AND revision=? AND ai_review_status!='COMPLETED'
+                       AND (SELECT observation_id FROM ai_trade_observations WHERE proposal_id=?
+                            ORDER BY observed_at DESC, observation_id DESC LIMIT 1)=?""",
+                    (proposal_id, expected_revision, proposal_id, reviewed_observation_id),
+                ).fetchone():
+                    raise ValueError("Proposal changed during review")
             con.execute("UPDATE ai_trade_proposals SET ai_reasoning=?,ai_model=?,ai_review_status='COMPLETED',ai_review_json=?,updated_at=? WHERE proposal_id=?", (str(normalized["ai_reasoning"]), str(normalized["model_provider"]), _json(normalized), normalized["review_timestamp"], proposal_id))
             if legacy_history_seed is not None:
                 old_observation_id, old_source_scan_id, old_fingerprint, old_json = legacy_history_seed
@@ -675,6 +745,22 @@ class AITradeDeskStore:
             con.execute("INSERT INTO ai_trade_proposal_events(proposal_id,event_type,actor,details_json,created_at) VALUES(?,?,?,?,?)", (proposal_id, "AI_REVIEW_PUBLISHED", actor, _json({"review_result": normalized.get("review_result"), "opportunity_id": normalized.get("opportunity_id"), "proposal_origin_source_scan_id": normalized.get("proposal_origin_source_scan_id"), "reviewed_observation_id": normalized.get("reviewed_observation_id"), "reviewed_source_scan_id": normalized.get("reviewed_source_scan_id"), "reviewed_source_candidate_id": normalized.get("reviewed_source_candidate_id")}), normalized["review_timestamp"]))
             row = con.execute("SELECT * FROM ai_trade_proposals WHERE proposal_id=?", (proposal_id,)).fetchone()
             return self._decode(row)
+
+    def move_board_card(self, proposal_id: str, column: str, *, actor: str) -> None:
+        if column not in {"DISCOVERED", "UNDER_REVIEW", "READY", "INVALIDATED", "HISTORICAL"}:
+            raise ValueError("unsupported board column")
+        with self._connection() as con:
+            con.execute("BEGIN IMMEDIATE")
+            row = con.execute("SELECT board_column FROM ai_trade_proposals WHERE proposal_id=?", (proposal_id,)).fetchone()
+            if row is None:
+                raise KeyError("proposal_not_found")
+            if row["board_column"] == column:
+                return
+            con.execute("UPDATE ai_trade_proposals SET board_column=? WHERE proposal_id=?", (column, proposal_id))
+            con.execute(
+                "INSERT INTO ai_trade_proposal_events(proposal_id,event_type,actor,details_json,created_at) VALUES(?,?,?,?,?)",
+                (proposal_id, "BOARD_CARD_MOVED", actor, _json({"from": row["board_column"], "to": column}), _now()),
+            )
 
     def transition(self, proposal_id: str, status: str, *, actor: str, details: Mapping[str, Any] | None = None) -> dict[str, Any]:
         normalized = str(status or "").upper()
@@ -708,7 +794,7 @@ class AITradeDeskStore:
             raise ValueError(f"invalid transition {current['status']}->{normalized}")
         now = _now()
         with self._connection() as con:
-            con.execute("UPDATE ai_trade_proposals SET status=?,updated_at=? WHERE proposal_id=?", (normalized, now, proposal_id))
+            con.execute("UPDATE ai_trade_proposals SET status=?,updated_at=?,board_column=NULL WHERE proposal_id=?", (normalized, now, proposal_id))
             con.execute("INSERT INTO ai_trade_proposal_events(proposal_id,event_type,actor,details_json,created_at) VALUES(?,?,?,?,?)", (proposal_id, "STATUS_CHANGED", actor, _json({"from": current["status"], "to": normalized, **transition_details}), now))
             row = con.execute("SELECT * FROM ai_trade_proposals WHERE proposal_id=?", (proposal_id,)).fetchone()
             return self._decode(row)
@@ -743,6 +829,10 @@ class AITradeDeskStore:
         source = proposal.get("source") if isinstance(proposal.get("source"), Mapping) else {}
         if not str(proposal.get("source_scan_id") or "").strip():
             return {"eligible": False, "reason_code": "SOURCE_PROVENANCE_UNVERIFIED", "reason": "Authoritative source_scan_id is missing."}
+        if "stock_signal_index" in source:
+            day = source.get("entry_day")
+            if not day or day != str(source.get("scan_timestamp") or "")[:10] or source.get("requested_anchor") not in (None, "", day):
+                return {"eligible": False, "reason_code": "HISTORICAL_STOCK_SIGNAL", "reason": "Stock signal is from a different session. Review only."}
         lifecycle = str(proposal.get("scanner_lifecycle") or source.get("lifecycle_status") or "").upper()
         if lifecycle in {"ENTRY_TRIGGERED", "INVALIDATED", "EXPIRED", "AMBIGUOUS_INTRABAR_ORDER", "NO_SETUP"}:
             return {"eligible": False, "reason_code": "SIGNAL_NOT_CURRENTLY_READY", "reason": f"Scanner lifecycle {lifecycle or 'UNKNOWN'} cannot be promoted to READY."}

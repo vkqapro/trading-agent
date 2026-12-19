@@ -34,6 +34,8 @@ html,body{background:var(--dashboard-bg,#131314);color:var(--dashboard-on-surf,#
   background:var(--dashboard-surface,rgba(32,31,32,.78))!important;
 }
 .trade-desk-board{display:grid;grid-template-columns:repeat(4,minmax(280px,1fr));gap:12px;min-width:1180px;align-items:start}
+.trade-desk-board--historical{grid-template-columns:repeat(5,minmax(220px,1fr));min-width:1148px}
+.trade-desk-card[draggable="true"]{cursor:grab}
 .trade-desk-lane{min-height:390px;max-height:calc(100vh - 350px);overflow-y:auto;padding:10px;border-radius:10px}
 .trade-desk-card{position:relative;border-radius:9px;cursor:pointer;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;background:rgba(32,31,32,.82)}
 .trade-desk-card:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.24)}
@@ -4861,7 +4863,24 @@ function TabInefficiencyReclaim({refreshKey=0}) {
   );
 }
 
+const stockDeskHeaders = {'X-AI-Trade-Desk-Role':'human','X-AI-Trade-Desk-Actor':'dashboard-user'};
+async function sendStockScan(scanId) {
+  const response = await fetch(`${API}/ai-trade-desk/stock-scans/${encodeURIComponent(scanId)}/import`,{method:'POST',headers:stockDeskHeaders});
+  const result = await response.json();
+  if(!response.ok) throw new Error(result.detail || 'Stock scan import failed');
+  const skipped = Object.entries(result.skipped).map(([reason,count])=>count+' × '+reason);
+  return [result.proposal_ids.length+' cards created or matched in AI Trade Desk',...skipped].join(' · ');
+}
+
 function TabMarketScreener({refreshKey=0,asset='stock'}) {
+  const [sending,setSending]=useState(false);
+  const [sendNotice,setSendNotice]=useState('');
+  const sendToDesk = async()=>{
+    setSending(true);
+    try { setSendNotice(await sendStockScan(data.source_scan_id)); }
+    catch(error){ setSendNotice(error.message); }
+    finally { setSending(false); }
+  };
   const isCrypto = asset === 'crypto';
   const assetLabel = isCrypto ? 'Crypto' : 'Stock';
   const screenerApi = isCrypto ? `${API}/crypto/market-screener` : `${API}/market-screener`;
@@ -5035,7 +5054,8 @@ function TabMarketScreener({refreshKey=0,asset='stock'}) {
       scan_universe:scanUniverse==='RADAR_SETUPS'?'radar_setups':'all_universe',
     });
     if(anchorDate) query.set('anchor_date', anchorDate);
-    fetch(`${screenerApi}?${query.toString()}`,{cache:'no-store'})
+    setSendNotice('');
+    fetch(`${screenerApi}?${query.toString()}`,{cache:'no-store',...(!isCrypto && {method:'POST',headers:stockDeskHeaders})})
       .then(async r=>{const d=await r.json(); if(!r.ok) throw new Error(d?.detail?.reason||d?.detail||'Failed to load screener'); return d;})
       .then(d=>{
         setData(d);
@@ -5353,7 +5373,12 @@ function TabMarketScreener({refreshKey=0,asset='stock'}) {
               style={{width:36,height:36,borderRadius:8,cursor:'pointer',display:'inline-flex',alignItems:'center',justifyContent:'center',border:`1px solid ${R(showScreenerAdvanced?C.cyan:C.outline,showScreenerAdvanced?0.4:0.2)}`,background:showScreenerAdvanced?R(C.cyan,0.11):R(C.surfLowest,0.55),color:showScreenerAdvanced?C.cyan:C.onVar}}>
               <Icon n="tune" size={17} color="inherit"/>
             </button>
-            <button onClick={loadScreener} disabled={busy||radarBlocked||radarUniverseBusy}
+            {!isCrypto && <button type="button" disabled={sending||busy||!data.source_scan_id||!readyCount}
+              title="Send all READY rows from this scan for human review, regardless of display filters"
+              onClick={sendToDesk} style={{...controlsShell,color:C.cyan,cursor:'pointer'}}>
+              {sending?'SENDING…':'SEND TO AI TRADE DESK ('+readyCount+')'}
+            </button>}
+            <button onClick={loadScreener} disabled={sending||busy||radarBlocked||radarUniverseBusy}
               title={`Scan ${scanUniverseLabel}`}
               style={{padding:'9px 14px',borderRadius:8,cursor:busy||radarUniverseBusy?'wait':radarBlocked?'not-allowed':'pointer',fontFamily:"'JetBrains Mono',monospace",fontSize:11,fontWeight:900,border:`1px solid ${R(radarBlocked?C.err:C.cyan,0.35)}`,background:R(radarBlocked?C.err:C.cyan,0.11),color:radarBlocked?C.err:C.cyan,display:'flex',alignItems:'center',gap:7}}>
               <Icon n="refresh" size={15} color="inherit" style={{animation:busy?'spin .8s linear infinite':undefined}}/>
@@ -5361,6 +5386,7 @@ function TabMarketScreener({refreshKey=0,asset='stock'}) {
             </button>
           </div>
         </div>
+        {(sendNotice||data.error)&&<div role="status" style={{marginTop:10,color:data.error?C.err:C.cyan}}>{data.error||sendNotice}</div>}
         <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(180px,1fr))',gap:10,marginTop:14}}>
           <div style={controlsShell}>
             <Icon n="event" size={15} color={anchorDate?C.cyan:C.outline}/>
@@ -7432,6 +7458,15 @@ const deskWarningLabel = (warning) => ({
   split_adjustment:'SPLIT ADJUSTMENT', stale_signal:'STALE SIGNAL', existing_position:'EXISTING POSITION',
   existing_order:'EXISTING ORDER', radar_conflict:'RADAR CONFLICT', data_quality:'DATA QUALITY'
 }[String(warning||'').toLowerCase()] || String(warning||'').replaceAll('_',' ').toUpperCase());
+function HermesOpinion({review,expanded=false}){
+  if(review?.model_provider!=='Hermes · trading-analyst'||!Number.isInteger(review.rating)) return null;
+  return <div style={{marginTop:8,fontSize:12,lineHeight:1.5,overflowWrap:'anywhere'}}>
+    <b style={{color:C.ocean}}>HERMES · {review.rating}/100 · advisory</b>
+    {review.review_block&&<div style={{color:C.lemon}}>{String(review.review_block)} · {String(review.evidence?.preview||'')}</div>}
+    <div>{String(review.ai_reasoning||'')}</div>
+    {expanded&&['strengths','weaknesses','risk_observations'].map(k=><div key={k}><b>{k.replaceAll('_',' ').toUpperCase()}</b> · {Array.isArray(review[k])?review[k].join(' · '):'—'}</div>)}
+  </div>;
+}
 const deskReviewLabel = decision => ({
   AI_APPROVED:'AI APPROVED',
   AI_REJECTED:'AI REJECTED',
@@ -7439,6 +7474,20 @@ const deskReviewLabel = decision => ({
 }[String(decision||'').toUpperCase()] || (decision ? String(decision).replaceAll('_',' ').toUpperCase() : ''));
 const uniqueTradeDeskProposals = proposals => { const seen = new Set(); return (Array.isArray(proposals)?proposals:[]).filter(proposal => { const id=String(proposal?.proposal_id||''); if(!id || seen.has(id)) return false; seen.add(id); return true; }); };
 const readyTransitionCheck = proposal => { const source=proposal?.source||{}; if(!String(proposal?.source_scan_id||'').trim()) return {eligible:false,reason_code:'SOURCE_PROVENANCE_UNVERIFIED',reason:'Authoritative source_scan_id is missing.'}; const lifecycle=String(proposal?.scanner_lifecycle||source.lifecycle_status||'').toUpperCase(); if(['ENTRY_TRIGGERED','INVALIDATED','EXPIRED','AMBIGUOUS_INTRABAR_ORDER','NO_SETUP'].includes(lifecycle)) return {eligible:false,reason_code:'SIGNAL_NOT_CURRENTLY_READY',reason:`Scanner lifecycle ${lifecycle||'UNKNOWN'} cannot be promoted to READY.`}; if(!['PENDING_ENTRY','READY'].includes(lifecycle)) return {eligible:false,reason_code:'SIGNAL_LIFECYCLE_UNVERIFIED',reason:`Scanner lifecycle ${lifecycle||'UNKNOWN'} is not a current reviewable setup.`}; if(source.data_quality_complete!==true) return {eligible:false,reason_code:'DATA_QUALITY_INCOMPLETE',reason:'Authoritative scanner data quality is incomplete.'}; const timestamp=proposal?.source_timestamp||source.scan_timestamp; if(!timestamp) return {eligible:false,reason_code:'SOURCE_FRESHNESS_UNVERIFIED',reason:'Authoritative source timestamp is missing.'}; const age=Date.now()-Date.parse(timestamp); if(!Number.isFinite(age)||age<0||age>86400000) return {eligible:false,reason_code:'STALE_SOURCE_OBSERVATION',reason:'Authoritative scanner observation is outside the 24-hour freshness window.'}; return {eligible:true,reason_code:null,reason:'Current source-verified setup passed the human READY gate.'}; };
+const hermesReviewColumns = {
+  AI_APPROVED: 'READY',
+  HUMAN_REVIEW_REQUIRED: 'UNDER_REVIEW',
+  AI_REJECTED: 'INVALIDATED',
+};
+function tradeDeskBoardStatus(proposal) {
+  if (proposal.board_column) return proposal.board_column;
+  const review = proposal.ai_review;
+  if (proposal.status === 'DISCOVERED' && proposal.ai_review_status === 'COMPLETED' &&
+      review?.model_provider === 'Hermes · trading-analyst') {
+    return hermesReviewColumns[review.review_result] || proposal.status;
+  }
+  return proposal.status;
+}
 const tradeDeskPlaceEligible = proposal => ['READY','HUMAN_REVIEWED_BLOCKED'].includes(proposal?.status);
 
 const TradeDeskMetric = ({label,value,color=C.onVar,emphasis=false}) => (
@@ -7448,7 +7497,7 @@ const TradeDeskMetric = ({label,value,color=C.onVar,emphasis=false}) => (
   </div>
 );
 
-const TradeDeskCard = ({proposal,onOpen,onPlace,onStartReview,onReject,onRunReview,onMarkReady}) => {
+const TradeDeskCard = ({proposal,onOpen,onPlace,onStartReview,onReject,onRunReview,onMarkReady,onDragStart,onDragEnd}) => {
   const directionColor = proposal.direction==='LONG' ? '#20d6a5' : C.chartDown2;
   const warningItems = Array.isArray(proposal.warnings) ? proposal.warnings : [];
   const operationalWarnings = [
@@ -7457,21 +7506,25 @@ const TradeDeskCard = ({proposal,onOpen,onPlace,onStartReview,onReject,onRunRevi
     ...warningItems,
   ].filter(Boolean).map(deskWarningLabel).filter((value,index,array)=>array.indexOf(value)===index).slice(0,3);
   const scannerState = proposal.scanner_status || 'CANDIDATE';
-  const workflowState = proposal.status || 'DISCOVERED';
+  const workflowState = tradeDeskBoardStatus(proposal) || 'DISCOVERED';
   const showWorkflowBadge = workflowState!=='HUMAN_REVIEWED_BLOCKED';
+  const inReadyColumn = workflowState === 'READY';
+  const showReviewActions = inReadyColumn || proposal.status === 'UNDER_REVIEW';
+  const showRejectAction = inReadyColumn || ['DISCOVERED','UNDER_REVIEW','HUMAN_REVIEWED_BLOCKED','READY'].includes(proposal.status);
   const analyticalDecision = deskReviewLabel(proposal.ai_review?.review_result);
   const handleKeyDown = event => {
     if(event.key==='Enter' || event.key===' '){event.preventDefault();onOpen();}
   };
-  return <div className="trade-desk-card" role="button" tabIndex={0} onClick={onOpen} onKeyDown={handleKeyDown}
+  return <div className="trade-desk-card" draggable onDragStart={onDragStart} onDragEnd={onDragEnd} role="button" tabIndex={0} onClick={onOpen} onKeyDown={handleKeyDown}
     aria-label={`${proposal.symbol} ${proposal.direction} ${proposal.strategy} ${proposal.order_type} proposal; open signal chart`}
     style={{border:`1px solid ${R(directionColor,0.34)}`,boxShadow:`inset 3px 0 0 ${directionColor},inset 0 1px 0 ${R('#fff',0.04)}`,padding:14,marginBottom:10}}>
     <div style={{display:'flex',justifyContent:'space-between',alignItems:'flex-start',gap:10}}>
       <div style={{minWidth:0}}><div style={{display:'flex',alignItems:'center',gap:8}}><strong style={{fontSize:19,letterSpacing:'.02em'}}>{proposal.symbol}</strong><span style={{fontSize:10,color:C.outline,letterSpacing:'.08em'}}>OPEN CHART ↗</span></div><div style={{display:'flex',alignItems:'center',gap:6,flexWrap:'wrap',marginTop:7}}><Pill text={proposal.direction} color={directionColor}/><span style={{fontFamily:"'JetBrains Mono',monospace",fontSize:10,color:C.onVar}}>{proposal.strategy}</span><span style={{fontFamily:"'JetBrains Mono',monospace",fontSize:10,color:C.outline}}>{proposal.order_type}</span></div></div>
-      {showWorkflowBadge&&<span style={{flexShrink:0,fontFamily:"'JetBrains Mono',monospace",fontSize:9,letterSpacing:'.06em',color:deskStatusColor(workflowState),border:`1px solid ${R(deskStatusColor(workflowState),0.3)}`,background:R(deskStatusColor(workflowState),0.1),borderRadius:9999,padding:'4px 7px'}}>{workflowState}</span>}
+      {showWorkflowBadge&&<span title={workflowState!==proposal.status ? 'Workflow status: '+proposal.status : undefined} style={{flexShrink:0,fontFamily:"'JetBrains Mono',monospace",fontSize:9,letterSpacing:'.06em',color:deskStatusColor(workflowState),border:`1px solid ${R(deskStatusColor(workflowState),0.3)}`,background:R(deskStatusColor(workflowState),0.1),borderRadius:9999,padding:'4px 7px'}}>{workflowState}</span>}
     </div>
     <div style={{display:'flex',justifyContent:'space-between',gap:8,marginTop:12,paddingTop:9,borderTop:`1px solid ${R(C.outline,0.12)}`,fontFamily:"'JetBrains Mono',monospace",fontSize:9,color:C.outline}}><span>SCANNER · {scannerState}</span><span>AI · {proposal.ai_review_status||'NOT_REVIEWED'}</span></div>
     {analyticalDecision&&<div style={{marginTop:8,fontFamily:"'JetBrains Mono',monospace",fontSize:10,fontWeight:800,letterSpacing:'.04em',color:analyticalDecision==='AI APPROVED'?C.lime:analyticalDecision==='AI REJECTED'?C.chartDown2:C.lemon}}>ANALYTICAL DECISION · {analyticalDecision}</div>}
+    <HermesOpinion review={proposal.ai_review}/>
     <div style={{marginTop:7,fontFamily:"'JetBrains Mono',monospace",fontSize:9,color:C.outline,wordBreak:'break-all'}}>PROPOSAL · {proposal.proposal_id} · REV {proposal.revision||0}{proposal.manual_override_status==='OVERRIDDEN'?' · MANUAL OVERRIDE':''}</div>
     <div className="trade-desk-card__price-grid" style={{marginTop:12,padding:'10px 0',borderTop:`1px solid ${R(C.outline,0.09)}`,borderBottom:`1px solid ${R(C.outline,0.09)}`}}>
       <TradeDeskMetric label="Entry" value={deskNumber(proposal.entry)} color={C.cyan} emphasis/>
@@ -7487,7 +7540,7 @@ const TradeDeskCard = ({proposal,onOpen,onPlace,onStartReview,onReject,onRunRevi
       <TradeDeskMetric label="Potential profit" value={`+$${deskNumber(proposal.potential_profit)}`} color="#20d6a5" emphasis/>
       <TradeDeskMetric label="Notional exposure" value={`$${deskNumber(proposal.notional_exposure)}`} />
     </div>
-    {(proposal.status==='DISCOVERED'||['UNDER_REVIEW','HUMAN_REVIEWED_BLOCKED','READY'].includes(proposal.status)||tradeDeskPlaceEligible(proposal))&&<div style={{display:'flex',justifyContent:'flex-end',gap:8,flexWrap:'wrap',marginTop:12}}>{proposal.status==='DISCOVERED'&&<button type="button" onClick={event=>{event.stopPropagation();onStartReview(proposal);}} style={S.secondaryBtn}>START REVIEW</button>}{proposal.status==='UNDER_REVIEW'&&<><button type="button" onClick={event=>{event.stopPropagation();onRunReview(proposal);}} style={S.secondaryBtn}>RUN AI REVIEW</button><button type="button" onClick={event=>{event.stopPropagation();onMarkReady(proposal);}} style={readyTransitionCheck(proposal).eligible?S.primaryBtn:S.secondaryBtn} title={readyTransitionCheck(proposal).reason}>MARK READY</button></>}{['DISCOVERED','UNDER_REVIEW','HUMAN_REVIEWED_BLOCKED','READY'].includes(proposal.status)&&<button type="button" onClick={event=>{event.stopPropagation();onReject(proposal);}} style={S.dangerBtn}>REJECT</button>}{tradeDeskPlaceEligible(proposal)&&<button type="button" onClick={event=>{event.stopPropagation();onPlace(proposal);}} style={S.primaryBtn}>PLACE</button>}</div>}
+    {(showRejectAction || showReviewActions || tradeDeskPlaceEligible(proposal))&&<div style={{display:'flex',justifyContent:'flex-end',gap:8,flexWrap:'wrap',marginTop:12}}>{proposal.status==='DISCOVERED'&&!inReadyColumn&&<button type="button" onClick={event=>{event.stopPropagation();onStartReview(proposal);}} style={S.secondaryBtn}>START REVIEW</button>}{showReviewActions&&<><button type="button" onClick={event=>{event.stopPropagation();onRunReview(proposal);}} style={S.secondaryBtn}>RUN AI REVIEW</button><button type="button" onClick={event=>{event.stopPropagation();onMarkReady(proposal);}} style={readyTransitionCheck(proposal).eligible?S.primaryBtn:S.secondaryBtn} title={readyTransitionCheck(proposal).reason}>MARK READY</button></>}{showRejectAction&&<button type="button" onClick={event=>{event.stopPropagation();onReject(proposal);}} style={S.dangerBtn}>REJECT</button>}{tradeDeskPlaceEligible(proposal)&&<button type="button" onClick={event=>{event.stopPropagation();onPlace(proposal);}} style={S.primaryBtn}>PLACE</button>}</div>}
     {operationalWarnings.length>0&&<div style={{display:'flex',gap:5,flexWrap:'wrap',marginTop:12,paddingTop:10,borderTop:`1px solid ${R(C.lemon,0.2)}`}}>{operationalWarnings.map(warning=><span key={warning} style={{fontFamily:"'JetBrains Mono',monospace",fontSize:9,letterSpacing:'.04em',color:C.lemon,background:R(C.lemon,0.08),border:`1px solid ${R(C.lemon,0.25)}`,borderRadius:9999,padding:'4px 6px'}}>⚠ {warning}</span>)}</div>}
   </div>;
 };
@@ -7598,7 +7651,54 @@ function TabAITradeDesk(){
     return ()=>{window.removeEventListener('keydown',onKeyDown);document.body.style.overflow=previousOverflow;};
   },[detail,closeDetail]);
   const act = async (url, opts={}) => { setBusy(true); setNotice(''); try { const r=await fetch(url,{...opts,headers:{...headers,...(opts.headers||{})}}); const j=await r.json(); if(!r.ok) throw new Error(j.detail||'Request failed'); await load(); if(selected) { const d=await fetch('/api/ai-trade-desk/proposals/'+selected).then(x=>x.json()); setDetail(d); if(url.includes('/proposals/') && opts.method==='PATCH') setEditFrom(d.proposal||{}); } return j; } catch(e){setNotice(e.message);} finally {setBusy(false);} };
-  const importPersisted = () => act('/api/ai-trade-desk/proposals/import-persisted',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});
+  const [importSource,setImportSource] = React.useState('daily');
+  const [deskUniverse,setDeskUniverse] = React.useState('RADAR_SETUPS');
+  const hermesUrl='/api/ai-trade-desk/hermes-review';
+  const [hermes,setHermes]=React.useState(null);
+  const reviewing=hermes?.status==='RUNNING';
+  const pendingReviews=items.filter(p=>p.status==='DISCOVERED'&&p.ai_review_status!=='COMPLETED').length;
+  const startHermes=async()=>{
+    if(!window.confirm('Review all unreviewed DISCOVERED cards across filters ('+pendingReviews+' currently)? Scanner and MCP data will go to the configured Hermes trading-analyst model. No status changes or orders.')) return;
+    const job=await act(hermesUrl,{method:'POST'});
+    if(job) setHermes(job);
+  };
+  React.useEffect(()=>{
+    let stopped=false,timer;
+    async function poll(){
+      try{
+        const r=await fetch(hermesUrl,{cache:'no-store'});
+        if(!r.ok) throw Error('Hermes status unavailable');
+        const job=await r.json();
+        if(stopped) return;
+        setHermes(job);
+        if(job.published!==hermes?.published && job.published){
+          await load();
+          if(selected&&!stopped){
+            const d=await fetch('/api/ai-trade-desk/proposals/'+selected).then(r=>r.json());
+            if(!stopped&&d.proposal) setDetail(d);
+          }
+        }
+      }catch(e){if(!stopped)setNotice(e.message);}
+      if(!stopped) timer=setTimeout(poll,reviewing?2500:15000);
+    }
+    poll();
+    return ()=>{stopped=true;clearTimeout(timer);};
+  },[reviewing,hermes?.published,selected,load]);
+  const importPersisted = async() => {
+    if(importSource==='daily') return act('/api/ai-trade-desk/proposals/import-persisted',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});
+    setBusy(true);
+    setNotice('');
+    try {
+      const response=await fetch('/api/ai-trade-desk/stock-scans/latest',{cache:'no-store'});
+      if(!response.ok) throw new Error('Cannot load latest stock scan');
+      const {scan}=await response.json();
+      if(!scan) throw new Error('Run Screener Stocks first to save a scan.');
+      if(!window.confirm(`Import ${scan.ready} READY signals for review?\n${scan.universe_source} · ${scan.timeframe} · ${scan.params.side_filter}\nScanned ${scan.scan_timestamp}\nAnchor ${scan.anchor_date||scan.latest_available_date}\n${scan.anchor_message||''}`)) return;
+      setScanNotice(await sendStockScan(scan.source_scan_id));
+      await load();
+    } catch(error){setNotice(error.message);}
+    finally {setBusy(false);}
+  };
   const prepareDirectReview = async()=>{
     if(!selected) return;
     const result = await act('/api/ai-trade-desk/proposals/'+selected+'/ai-review/prepare',{method:'POST'});
@@ -7606,10 +7706,37 @@ function TabAITradeDesk(){
   };
   const submitScan = async(type, body={}) => { setScanBusy(true); setScanNotice(''); try { const r=await fetch('/api/ai-trade-desk/scans/'+type,{method:'POST',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify(body)}); const j=await r.json(); if(!r.ok) throw new Error(j.detail||'Scan request failed'); const poll=async()=>{ const s=await fetch('/api/ai-trade-desk/scans/'+j.scan_id).then(x=>x.json()); setScanRuns(prev=>[s,...prev.filter(item=>item.scan_id!==s.scan_id)]); if(['QUEUED','RUNNING','CANCEL_REQUESTED'].includes(s.status)){setTimeout(poll,800);} else {setScanBusy(false);setScanNotice(`${s.job_type||type}: ${s.status}`);await load();} }; await poll(); } catch(e){setScanBusy(false);setScanNotice(e.message);} };
   const waitForPlacedOrder = async(requestId, proposalId) => { for(let attempt=0;attempt<20;attempt+=1){ try { const trades=await fetch('/api/trades').then(r=>r.json()); const request=(trades.order_requests||[]).find(item=>String(item.id)===String(requestId)); if(request && ['done','simulated','rejected','error','reconciliation_required'].includes(String(request.status||'').toLowerCase())){ await load(); if(selected===proposalId){ const d=await fetch('/api/ai-trade-desk/proposals/'+proposalId).then(r=>r.json()); setDetail(d); } return request; } } catch(error) { /* The worker may still be processing; keep the request visible. */ } await new Promise(resolve=>setTimeout(resolve,750)); } await load(); return null; };
-   const visibleItems = showHistorical ? items : items.filter(p => p.kanban_projection !== 'HISTORICAL_ARCHIVED');
-   const filtered = visibleItems.filter(p => !query || [p.symbol,p.strategy,p.direction,p.status,p.source_scan_id,p.opportunity_id].join(' ').toLowerCase().includes(query.toLowerCase()));
-  const columns = [{id:'DISCOVERED',statuses:['DISCOVERED'],label:'DISCOVERED',hint:'Authoritative scanner candidates'}, {id:'UNDER_REVIEW',statuses:['UNDER_REVIEW'],label:'UNDER REVIEW',hint:'Human validation in progress'}, {id:'READY',statuses:['READY','HUMAN_REVIEWED_BLOCKED'],label:'READY',hint:'Human-reviewed cards; execution eligibility is enforced separately'}, {id:'INVALIDATED',statuses:['INVALIDATED'],label:'INVALIDATED',hint:'Closed or no longer eligible'}, ...(showHistorical?[{id:'HISTORICAL',statuses:['APPROVED','SUBMITTED','FILLED','CANCELLED','EXPIRED','REJECTED'],label:'HISTORICAL',hint:'Placed or completed proposals; hidden from the active board'}]:[])];
+   const visibleItems = showHistorical ? items : items.filter(p => p.board_column ? p.board_column !== 'HISTORICAL' : p.kanban_projection !== 'HISTORICAL_ARCHIVED');
+   const filtered = visibleItems.filter(p => !query || [p.symbol,p.strategy,p.direction,p.status,tradeDeskBoardStatus(p),p.source_scan_id,p.opportunity_id].join(' ').toLowerCase().includes(query.toLowerCase()));
+  const columns = [{id:'DISCOVERED',statuses:['DISCOVERED'],label:'DISCOVERED',hint:'Authoritative scanner candidates'}, {id:'UNDER_REVIEW',statuses:['UNDER_REVIEW'],label:'UNDER REVIEW',hint:'Awaiting or undergoing human review'}, {id:'READY',statuses:['READY','HUMAN_REVIEWED_BLOCKED'],label:'READY',hint:'Hermes-approved or human-reviewed cards. Trading requires human review.'}, {id:'INVALIDATED',statuses:['INVALIDATED'],label:'INVALIDATED',hint:'Hermes-rejected or manually invalidated cards'}, ...(showHistorical?[{id:'HISTORICAL',statuses:['HISTORICAL','APPROVED','SUBMITTED','FILLED','CANCELLED','EXPIRED','REJECTED'],label:'HISTORICAL',hint:'Archived proposals and cards moved here'}]:[])];
   const transition = (id,status,reason='') => act('/api/ai-trade-desk/proposals/'+id+'/status',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({status,reason})});
+  const [draggingCard,setDraggingCard] = React.useState(null);
+  const [dropColumn,setDropColumn] = React.useState(null);
+  const startCardDrag = (event, proposal, column) => {
+    if(busy){ event.preventDefault(); return; }
+    event.dataTransfer.effectAllowed = 'move';
+    event.dataTransfer.setData('text/plain', proposal.proposal_id);
+    setDraggingCard({id:proposal.proposal_id,column});
+  };
+  const endCardDrag = () => {
+    setDraggingCard(null);
+    setDropColumn(null);
+  };
+  const dragOverColumn = (event, column) => {
+    if(busy || !draggingCard || draggingCard.column===column) return;
+    event.preventDefault();
+    event.dataTransfer.dropEffect = 'move';
+    setDropColumn(column);
+  };
+  const dropCard = async (event, column) => {
+    event.preventDefault();
+    const id = event.dataTransfer.getData('text/plain');
+    endCardDrag();
+    if(busy || !draggingCard || draggingCard.id!==id || draggingCard.column===column) return;
+    await act('/api/ai-trade-desk/proposals/'+encodeURIComponent(id)+'/board-column',{
+      method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({column}),
+    });
+  };
   const startReview = proposal => transition(proposal.proposal_id,'UNDER_REVIEW','Human started review from the Kanban card.');
   const runAiReviewForCard = async proposal => { const result=await act('/api/ai-trade-desk/proposals/'+proposal.proposal_id+'/ai-review/prepare',{method:'POST'}); if(result?.review_payload) setNotice('AI review payload prepared for the authenticated review operator.'); };
   const requestReadyForProposal = proposal => {
@@ -7669,22 +7796,32 @@ function TabAITradeDesk(){
   return <div style={{padding:'4px 0 36px'}}>
     <div style={{display:'flex',justifyContent:'space-between',alignItems:'flex-end',gap:16,marginBottom:18}}>
        <div><div style={{fontSize:11,color:C.ocean,letterSpacing:1.5,fontWeight:700}}>AI TRADE DESK</div><h1 style={{fontSize:28,margin:'6px 0 4px',letterSpacing:0}}>Candidate management</h1><div style={{fontSize:13,color:C.muted}}>AI may propose and explain. Only a human can change state or approve.</div></div>
-        <div style={{display:'flex',gap:8,alignItems:'center',flexWrap:'wrap'}}><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Filter symbol, strategy, status" style={{...S.input,width:220}}/><button onClick={()=>setShowHistorical(v=>!v)} style={S.secondaryBtn}>{showHistorical?'SHOW ACTIVE ONLY':'SHOW HISTORICAL'}</button><button disabled={busy||scanBusy} onClick={importPersisted} style={S.secondaryBtn} title="Import persisted scanner candidates">↻ IMPORT PERSISTED</button><button disabled={busy||scanBusy} onClick={()=>submitScan('full-market')} style={S.secondaryBtn}>RUN FULL MARKET SCAN</button><button disabled={busy||scanBusy} onClick={()=>submitScan('review',{parent_scan_id:scanRuns[0]?.scan_id})} style={S.secondaryBtn}>RUN GPT CANDIDATE REVIEW</button><button disabled={busy||scanBusy} onClick={()=>submitScan('full-ai')} style={S.primaryBtn}>RUN FULL AI SCAN</button></div>
+        <div style={{display:'flex',gap:8,alignItems:'center',flexWrap:'wrap'}}><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Filter symbol, strategy, status" style={{...S.input,width:220}}/><button onClick={()=>setShowHistorical(v=>!v)} style={S.secondaryBtn}>{showHistorical?'SHOW ACTIVE ONLY':'SHOW HISTORICAL'}</button><select aria-label="Import source" value={importSource} onChange={e=>setImportSource(e.target.value)} style={S.input}>
+          <option value="daily">Daily Trader</option><option value="stock">Latest Stock Screener</option>
+        </select><button disabled={busy||scanBusy} onClick={importPersisted} style={S.secondaryBtn} title="Import persisted scanner candidates">↻ IMPORT PERSISTED</button><select aria-label="Scan universe" value={deskUniverse} onChange={e=>setDeskUniverse(e.target.value)} style={S.input}>
+          <option value="RADAR_SETUPS">Radar Setups</option><option value="ALL_UNIVERSE">All Universe · 1D LONG</option>
+        </select><button disabled={busy||scanBusy} onClick={()=>submitScan('full-market',{universe:deskUniverse})} style={S.secondaryBtn}>RUN FULL MARKET SCAN</button><button disabled={busy||scanBusy} onClick={()=>submitScan('review',{parent_scan_id:scanRuns[0]?.scan_id})} style={S.secondaryBtn}>RUN GPT CANDIDATE REVIEW</button><button disabled={busy||scanBusy} onClick={()=>submitScan('full-ai',{universe:deskUniverse})} style={S.primaryBtn}>RUN FULL AI SCAN</button>
+        <button disabled={busy||scanBusy||reviewing||!pendingReviews} onClick={startHermes} style={S.secondaryBtn}>{reviewing?'HERMES REVIEWING…':'RUN HERMES REVIEW'} · {pendingReviews}</button></div>
     </div>
+    {hermes&&hermes.status!=='IDLE'&&<div role="status" style={{padding:12,marginBottom:12,border:'1px solid '+C.border,color:C.ocean,fontSize:12}}>
+      HERMES · {hermes.status} · {hermes.published}/{hermes.total} published · {hermes.failed} failed · {hermes.stage} {hermes.symbol}
+      {!!hermes.errors?.length&&<details><summary>Review errors</summary>{hermes.errors.map((msg,i)=><div key={i}>{msg}</div>)}</details>}
+    </div>}
     {notice && <div style={{border:'1px solid '+C.red,background:'rgba(255,80,96,.08)',padding:'10px 12px',marginBottom:14,fontSize:12,color:'#ff9aa5'}}>{notice}</div>}
      {scanNotice && <div style={{border:'1px solid '+C.ocean,background:'rgba(64,190,220,.08)',padding:'10px 12px',marginBottom:14,fontSize:12,color:C.ocean}}>{scanNotice}</div>}
-     <div style={{border:'1px solid '+C.border,background:'rgba(255,255,255,.025)',padding:12,marginBottom:14}}><div style={{fontSize:11,color:C.ocean,letterSpacing:1.1,fontWeight:700,marginBottom:8}}>SCAN PROGRESS & HISTORY</div>{scanRuns.length===0&&<div style={{fontSize:12,color:C.muted}}>No scan runs yet. Start a scan to create persistent stage checkpoints.</div>}{scanRuns.length>0&&<><div style={{fontSize:11,color:C.muted,marginBottom:8}}>Latest: {scanRuns[0].job_type||'SCAN'} · {scanRuns[0].status||'UNKNOWN'} · {scanRuns[0].scan_id}</div>{Object.keys(scanRuns[0].stage_results||{}).length===0&&<div style={{fontSize:12,color:C.muted}}>Waiting for stage checkpoints…</div>}{Object.entries(scanRuns[0].stage_results||{}).map(([name,data])=><div key={name} style={{display:'flex',justifyContent:'space-between',gap:12,borderBottom:'1px solid '+C.border,padding:'6px 0',fontSize:11}}><span>{name.replaceAll('_',' ')}</span><span style={{color:data.status==='COMPLETED'?C.green:data.status==='REVIEW_PENDING'?C.ocean:C.muted}}>{data.status||'RUNNING'} · {data.candidate_count??data.symbols_processed??'—'}</span></div>)}</>}</div>
+     <div style={{border:'1px solid '+C.border,background:'rgba(255,255,255,.025)',padding:12,marginBottom:14}}><div style={{fontSize:11,color:C.ocean,letterSpacing:1.1,fontWeight:700,marginBottom:8}}>SCAN PROGRESS & HISTORY</div>{scanRuns.length===0&&<div style={{fontSize:12,color:C.muted}}>No scan runs yet. Start a scan to create persistent stage checkpoints.</div>}{scanRuns.length>0&&<><div style={{fontSize:11,color:C.muted,marginBottom:8}}>Latest: {scanRuns[0].job_type||'SCAN'} · {scanRuns[0].status||'UNKNOWN'} · {scanRuns[0].scan_id}</div>{Object.keys(scanRuns[0].stage_results||{}).length===0&&<div style={{fontSize:12,color:C.muted}}>Waiting for stage checkpoints…</div>}{Object.entries(scanRuns[0].stage_results||{}).map(([name,data])=><div key={name} style={{display:'flex',justifyContent:'space-between',gap:12,borderBottom:'1px solid '+C.border,padding:'6px 0',fontSize:11}}><span>{name.replaceAll('_',' ')}</span><span style={{color:data.status==='COMPLETED'?C.green:data.status==='REVIEW_PENDING'?C.ocean:C.muted}}>{data.status||'RUNNING'} · {data.created_or_reused_count??data.candidate_count??data.symbols_processed??'—'}</span></div>)}</>}</div>
     <div style={{overflowX:'auto',paddingBottom:8}}>
-      <div className="trade-desk-board">
-        {columns.map(col=><div key={col.id} className="trade-desk-lane" style={{background:R(C.surf,0.32),border:`1px solid ${R(C.outline,0.2)}`}}>
-          <div style={{display:'flex',justifyContent:'space-between',alignItems:'baseline',borderBottom:`1px solid ${R(C.outline,0.18)}`,padding:'5px 3px 10px',marginBottom:10}}><b style={{fontFamily:"'JetBrains Mono',monospace",fontSize:11,letterSpacing:'.1em',color:deskStatusColor(col.id)}}>{col.label}</b><span style={{fontFamily:"'JetBrains Mono',monospace",fontSize:11,color:C.onVar}}>{filtered.filter(p=>col.statuses.includes(p.status)).length}</span></div>
+      <div className={'trade-desk-board'+(showHistorical?' trade-desk-board--historical':'')}>
+        {columns.map(col=><div key={col.id} className="trade-desk-lane" onDragOver={event=>dragOverColumn(event,col.id)} onDragLeave={event=>{if(!event.currentTarget.contains(event.relatedTarget)) setDropColumn(current=>current===col.id?null:current);}} onDrop={event=>dropCard(event,col.id)} style={{background:R(C.surf,0.32),border:`1px solid ${dropColumn===col.id?C.ocean:R(C.outline,0.2)}`}}>
+          <div style={{display:'flex',justifyContent:'space-between',alignItems:'baseline',borderBottom:`1px solid ${R(C.outline,0.18)}`,padding:'5px 3px 10px',marginBottom:10}}><b style={{fontFamily:"'JetBrains Mono',monospace",fontSize:11,letterSpacing:'.1em',color:deskStatusColor(col.id)}}>{col.label}</b><span style={{fontFamily:"'JetBrains Mono',monospace",fontSize:11,color:C.onVar}}>{filtered.filter(p=>col.statuses.includes(tradeDeskBoardStatus(p))).length}</span></div>
           <div style={{fontSize:11,color:C.muted,margin:'0 3px 11px',lineHeight:1.4}}>{col.hint}</div>
-          {filtered.filter(p=>col.statuses.includes(p.status)).map(p=><TradeDeskCard key={p.proposal_id} proposal={p} onOpen={()=>setSelected(p.proposal_id)} onPlace={requestOrderConfirmation} onStartReview={startReview} onReject={rejectProposal} onRunReview={runAiReviewForCard} onMarkReady={requestReadyForProposal}/>)}
+          {filtered.filter(p=>col.statuses.includes(tradeDeskBoardStatus(p))).map(p=><TradeDeskCard key={p.proposal_id} proposal={p} onDragStart={event=>startCardDrag(event,p,col.id)} onDragEnd={endCardDrag} onOpen={()=>setSelected(p.proposal_id)} onPlace={requestOrderConfirmation} onStartReview={startReview} onReject={rejectProposal} onRunReview={runAiReviewForCard} onMarkReady={requestReadyForProposal}/>)}
         </div>)}
       </div>
     </div>
      {detail && detail.proposal && <div onClick={closeDetail} style={{position:'fixed',inset:0,zIndex:30,width:'100vw',height:'100vh',maxHeight:'100dvh',background:'rgba(0,0,0,.72)',display:'flex',alignItems:'stretch',overflow:'hidden'}}><div className="trade-desk-detail__surface" onClick={e=>e.stopPropagation()} style={{width:'100%',height:'100%',minHeight:'100dvh',overflowY:'auto',background:C.bg,padding:'clamp(14px,2vw,28px)',display:'flex',flexDirection:'column'}}>
       <div className="trade-desk-detail__header" style={{display:'flex',justifyContent:'space-between',alignItems:'flex-start',gap:16,position:'sticky',top:0,zIndex:2,paddingBottom:12,background:C.bg}}><div style={{minWidth:0}}><div style={{fontSize:11,color:C.ocean,letterSpacing:1.4}}>PROPOSAL DETAIL</div><h2 style={{margin:'6px 0',fontSize:27}}>{detail.proposal.symbol} <span style={{fontSize:13,color:detail.proposal.direction==='LONG'?C.lime:C.chartDown2}}>{detail.proposal.direction}</span></h2><div style={{display:'flex',alignItems:'center',gap:8,flexWrap:'wrap',fontSize:12,color:C.muted}}><span>{detail.proposal.strategy}</span>{detail.proposal.status!=='HUMAN_REVIEWED_BLOCKED'&&<Pill text={detail.proposal.status} color={deskStatusColor(detail.proposal.status)}/>}<Pill text={`AI ${detail.proposal.ai_review_status||'NOT_REVIEWED'}`} color={detail.proposal.ai_review_status==='COMPLETED'?C.lime:C.ocean}/><span>REV {detail.proposal.revision}</span></div></div><button onClick={closeDetail} style={S.iconBtn} title="Close detail" aria-label="Close proposal detail">×</button></div>
+      <HermesOpinion review={detail.proposal.ai_review} expanded/>
        <details style={{marginTop:8,border:'1px solid '+C.border,background:'rgba(255,255,255,.025)',fontSize:12}}><summary style={{cursor:'pointer',padding:'11px 12px',fontWeight:700,color:C.onSurf}}>SOURCE INTEGRITY <span style={{fontWeight:400,color:C.muted}}>· verify scanner provenance and reviewed observation</span></summary><div style={{padding:'0 12px 12px'}}><div style={{color:C.muted,marginTop:7}}>Scanner: {detail.proposal.scanner_status} · lifecycle: {detail.proposal.scanner_lifecycle} · AI review: {detail.proposal.ai_review_status||'NOT_REVIEWED'}</div><div style={{color:C.muted,marginTop:4}}>Source run: {detail.proposal.source_scan_id||'—'} · timestamp: {detail.proposal.source_timestamp||'—'}</div><div style={{color:C.muted,marginTop:4}}>Authoritative signal: Entry {deskNumber(source.entry??source.planned_entry??detail.proposal.entry)} · Stop {deskNumber(source.stop??detail.proposal.stop)} · Target {deskNumber(source.target??detail.proposal.target)} · R:R {deskNumber(source.rr??detail.proposal.rr,2)} · source quantity {source.position_size??'—'} · effective quantity {detail.proposal.quantity}</div></div></details>
       <div className="trade-desk-detail__chart" style={{order:2,marginTop:18,border:'1px solid '+C.border,background:'rgba(255,255,255,.02)'}}><div style={{padding:'10px 12px',borderBottom:'1px solid '+C.border,display:'flex',justifyContent:'space-between',alignItems:'center',gap:8}}><b>Signal Chart · {detail.proposal.symbol}</b><TfPills value={tf} onChange={setTf}/></div><div style={{padding:'10px 12px',display:'flex',gap:14,flexWrap:'wrap'}}><Toggle on={showSignal} label="Signal" onChange={setShowSignal}/><Toggle on={showRaw} label="Raw levels" onChange={setShowRaw}/><Toggle on={showTrade} label="Trade zones" onChange={setShowTrade}/><Toggle on={showVol} label="Volume" onChange={setShowVol}/><Toggle on={showStrategy} label="BMSB strategy" onChange={setShowStrategy}/><Toggle on={showStrategy2} label="BMSB strategy 2" onChange={setShowStrategy2}/><Toggle on={showGaussian} label="Gaussian channel" onChange={v=>{setShowGaussian(v);if(v)setShowGaussianSignals(true);}}/><Toggle on={showGaussianSignals} label="Gaussian signals" onChange={setShowGaussianSignals}/></div><div style={{padding:'0 12px 12px',minHeight:420}}><ScreenerSignalChart chartKey={`ai-trade-desk-${detail.proposal.proposal_id}-${tf}`} signal={showSignal?chartSource.signal:null} unavailableReason={showSignal?chartSource.warning:''} bars={chartBarsForSignal} levels={buildChartLevels(chartPlan?.trade_levels,chartPlan?.raw_levels,showTrade,showRaw)} lines={chartLines} zones={[{p1:Number(edit.entry),p2:Number(edit.target),color:C.lime,label:'TARGET ZONE'},{p1:Number(edit.entry),p2:Number(edit.stop),color:C.err,label:'RISK ZONE'}].filter(z=>Number.isFinite(z.p1)&&Number.isFinite(z.p2))} strategyOverlay={strategyOverlay} gaussianOverlay={gaussianOverlay} showVol={showVol} height={Math.max(500,Math.min(760,window.innerHeight-360))} stale={chartInfo.stale} lastDate={chartInfo.lastDate} lineLabelPosition="middle"/></div></div>
        {['DISCOVERED','UNDER_REVIEW','HUMAN_REVIEWED_BLOCKED','READY'].includes(detail.proposal.status)&&
@@ -8073,11 +8210,22 @@ function App() {
             </div>
 
             {/* Tab content */}
+            {/*
+              Keep the stock screener mounted while the user visits another
+              section. Its scan is an in-flight browser request and its
+              progress/results live in component state; unmounting it on tab
+              changes resets the state to the empty/default view and can
+              abandon the visible scan. Hidden-but-mounted preserves both.
+            */}
+            <div style={{display:tab==='screener'?'block':'none'}} aria-hidden={tab!=='screener'}>
+              <ErrBound key="persistent-stock-screener">
+                <TabMarketScreener refreshKey={refreshKey} asset="stock"/>
+              </ErrBound>
+            </div>
             <ErrBound key={tab}>
               {tab==='dashboard' && <TabDashboard setNewsModal={setNewsModal} setNewsItems={setNewsItems} refreshKey={refreshKey}/>}
               {tab==='watchlist' && <TabWatchlist refreshKey={refreshKey}/>}
               {tab==='preopen'   && <TabPreOpen refreshKey={refreshKey}/>}
-              {tab==='screener'  && <TabMarketScreener refreshKey={refreshKey} asset="stock"/>}
               {tab==='radar'     && <TabTrendRadar refreshKey={refreshKey}/>}
               {tab==='crypto_trade_radar' && <TabCryptoTradeRadar refreshKey={refreshKey}/>}
               {tab==='crypto_screener' && <TabMarketScreener refreshKey={refreshKey} asset="crypto"/>}

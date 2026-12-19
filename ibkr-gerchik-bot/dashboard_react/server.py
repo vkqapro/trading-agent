@@ -95,6 +95,7 @@ from src.decision.prompt_presets import disable_preset, duplicate_preset, get_pr
 from src.decision.strategy_definitions import current_strategy_parameters, get_strategy_definition, list_strategy_definitions
 from src.decision.strategy_sources import StrategySnapshot, snapshot_to_candidate
 from src.decision.ai_trade_desk import AITradeDeskStore, ACTIVE_PROPOSAL_STATUSES, TERMINAL_LIFECYCLES
+from src.decision.hermes_review import HermesReview
 from src.decision.ai_trade_desk_scan import AITradeDeskScanManager
 
 app = FastAPI(title="Vitaly's Trading Bot Dashboard API", docs_url=None, redoc_url=None)
@@ -2814,6 +2815,14 @@ def _ai_trade_desk_scan_jobs() -> AITradeDeskScanManager:
         return _AI_TRADE_DESK_SCAN_JOBS
 
 
+def _stock_universe():
+    from src.symbol_universe import load_stock_symbols
+
+    watchlist = _safe(da.load_watchlist, {})
+    return sorted(set(_safe(load_stock_symbols, []) or []) | set((watchlist or {}).keys())), watchlist
+
+
+@app.post("/api/market-screener")
 @app.get("/api/market-screener")
 @app.get("/api/crypto/market-screener")
 def api_market_screener(
@@ -2854,8 +2863,8 @@ def api_market_screener(
     require_complete_quality: bool = False,
     scan_universe: str = "all",
 ):
-    from src.symbol_universe import load_stock_symbols
-
+    if request.method == "POST":
+        _ai_trade_desk_role(request, "human")
     started = time.perf_counter()
     selected_asset = "crypto" if request.url.path.startswith("/api/crypto/") else "stock"
     universe_source = _normalize_scan_universe(scan_universe)
@@ -2904,9 +2913,7 @@ def api_market_screener(
                 "eligible_symbol_count": len(symbols),
             }
     else:
-        watchlist = _safe(da.load_watchlist, {})
-        configured_symbols = _safe(load_stock_symbols, [])
-        symbols = sorted(set(configured_symbols or []) | set((watchlist or {}).keys()))
+        symbols, watchlist = _stock_universe()
         if universe_source == "RADAR_SETUPS":
             universe_metadata = _radar_setup_universe()
             if not universe_metadata.get("valid"):
@@ -2986,6 +2993,8 @@ def api_market_screener(
     result["rejected_count"] = len(result.get("rejected") or [])
     result["near_miss_count"] = len(result.get("near_misses") or [])
     result["radar_universe"] = universe_metadata if universe_source == "RADAR_SETUPS" else None
+    if selected_asset == "stock" and request.method == "POST":
+        result["source_scan_id"] = _ai_trade_desk_store().save_stock_scan(result)
     if selected_asset == "crypto" and universe_source == "ALL_UNIVERSE" and result.get("scan_timestamp"):
         result["source_scan_id"] = _crypto_screener_store().save(result, universe_source="ALL_UNIVERSE")
     result["orders_submitted"] = 0
@@ -3266,6 +3275,23 @@ def api_daily_trader_setups(side: str = ""):
         raise HTTPException(400, str(exc)) from exc
 
 
+_hermes_review = HermesReview()
+
+
+@app.get("/api/ai-trade-desk/hermes-review")
+def hermes_review_status():
+    return _hermes_review.status()
+
+
+@app.post("/api/ai-trade-desk/hermes-review")
+def start_hermes_review(request: Request):
+    _ai_trade_desk_role(request, "human")
+    origin = request.headers.get("origin")
+    if origin and origin != f"{request.url.scheme}://{request.url.netloc}":
+        raise HTTPException(403, "Same origin required")
+    return _hermes_review.start(_ai_trade_desk_store())
+
+
 @app.get("/api/ai-trade-desk/proposals")
 def api_ai_trade_desk_proposals(status: str = ""):
     normalized = str(status or "").strip().upper() or None
@@ -3348,6 +3374,27 @@ def api_ai_trade_desk_submit_review(request: Request, proposal_id: str, body: di
     }
 
 
+@app.get("/api/ai-trade-desk/stock-scans/latest")
+def latest_stock_scan():
+    snapshot = _ai_trade_desk_store().stock_scan()
+    if not snapshot:
+        return {"scan": None}
+    rows = snapshot.pop("signals")
+    return {"scan": {**snapshot, "ready": sum(row["status"] == "READY" for row in rows)}}
+
+
+@app.post("/api/ai-trade-desk/stock-scans/{scan_id}/import")
+def import_stock_scan(request: Request, scan_id: str):
+    _ai_trade_desk_role(request, "human")
+    store = _ai_trade_desk_store()
+    snapshot = store.stock_scan(scan_id)
+    if snapshot is None:
+        raise HTTPException(404, "Stock scan unavailable. Run Screener Stocks again.")
+    result = store.import_stock_scan(snapshot)
+    result.pop("active")
+    return result
+
+
 @app.post("/api/ai-trade-desk/proposals/import-persisted")
 def api_ai_trade_desk_import_persisted(request: Request):
     _ai_trade_desk_role(request, "human")
@@ -3390,6 +3437,18 @@ def api_ai_trade_desk_update(request: Request, proposal_id: str, body: dict):
     except ValueError as exc:
         raise HTTPException(409 if "conflict" in str(exc) else 422, str(exc)) from exc
     return {"proposal": proposal, "read_only": True, "orders_submitted": 0}
+
+
+@app.post("/api/ai-trade-desk/proposals/{proposal_id}/board-column")
+def api_ai_trade_desk_board_column(request: Request, proposal_id: str, body: dict):
+    actor = _ai_trade_desk_role(request, "human")
+    try:
+        _ai_trade_desk_store().move_board_card(proposal_id, str(body.get("column") or ""), actor=actor)
+    except KeyError as exc:
+        raise HTTPException(404, "proposal_not_found") from exc
+    except ValueError as exc:
+        raise HTTPException(400, str(exc)) from exc
+    return {"column": body["column"]}
 
 
 @app.post("/api/ai-trade-desk/proposals/{proposal_id}/status")

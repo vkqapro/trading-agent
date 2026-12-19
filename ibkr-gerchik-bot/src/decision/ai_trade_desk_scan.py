@@ -108,6 +108,12 @@ class AITradeDeskScanManager:
             if max_symbols < 1 or max_symbols > DISCOVERY_MAX_SYMBOLS:
                 raise ValueError(f"max_symbols must be between 1 and {DISCOVERY_MAX_SYMBOLS}")
             normalized_parameters = {"max_symbols": max_symbols}
+        elif normalized_type in {"FULL_MARKET_SCAN", "FULL_AI_SCAN"}:
+            source = normalized_parameters.get("universe", "RADAR_SETUPS")
+            if source not in ("ALL_UNIVERSE", "RADAR_SETUPS"):
+                raise ValueError("Unknown scan universe")
+            normalized_parameters = {"universe": source}
+            parent_scan_id = None
         else:
             normalized_parameters = {}
         with self.lock:
@@ -135,10 +141,10 @@ class AITradeDeskScanManager:
         job = self._get(scan_id)
         if job is None:
             raise KeyError("review_job_not_found")
-        if str(job.get("job_type") or "").upper() != "GPT_REVIEW":
+        if job.get("job_type") not in {"GPT_REVIEW", "FULL_AI_SCAN"}:
             raise ValueError("review_job_required")
         parent_id = str(job.get("parent_scan_id") or "").strip()
-        parent = self._get(parent_id) if parent_id else None
+        parent = job if job["job_type"] == "FULL_AI_SCAN" else (self._get(parent_id) if parent_id else None)
         if parent is None:
             raise ValueError("parent_market_scan_not_found")
         proposal_stage = (parent.get("stage_results") or {}).get("PROPOSALS") or {}
@@ -514,6 +520,12 @@ def _run_market_stages(scan_id: str, stage: Callable[[str, Mapping[str, Any]], N
     if cancelled():
         return {"status": "CANCELLED", "orders_submitted": 0}
     selected_symbols = tuple(str(symbol).strip().upper() for symbol in (universe.get("selected_symbols") or []) if str(symbol).strip())
+    if not selected_symbols or not universe.get("valid"):
+        stage("PRODUCTION_SCANNER", {"status": "EMPTY", "symbols_processed": 0, "candidate_count": 0})
+        stage("PROPOSALS", {"status": "EMPTY", "created_or_reused_count": 0, "proposal_ids": []})
+        return {"status": "COMPLETED", "candidate_count": 0, "proposal_ids": [],
+                "radar_universe_checkpoint": universe_checkpoint, "result": {"active": []},
+                "orders_submitted": 0, "approvals_created": 0, "execution_intents_created": 0}
     request = server.DailyTraderScanRequest(
         mode="scheduled", top_n=10, include_breakouts=True, include_fresh_flips=True,
         max_symbols=len(selected_symbols), idempotency_key=scan_id, trigger_source="manual",
@@ -542,6 +554,34 @@ def _run_market_stages(scan_id: str, stage: Callable[[str, Mapping[str, Any]], N
     }
 
 
+def _run_stock_stages(scan_id, stage, cancelled):
+    from dashboard_react import server
+
+    symbols, watchlist = server._stock_universe()
+    stage("ALL_UNIVERSE", {"status": "COMPLETED", "symbols_processed": len(symbols)})
+    if cancelled():
+        return {"status": "CANCELLED", "orders_submitted": 0}
+    result = server.run_market_screener(
+        symbols=symbols, watchlist=watchlist,
+        bars_loader=lambda symbol, tf: server._screener_frame(symbol, tf, "stock"),
+        params=server.ScreenerParams(side_filter="LONG"),
+    )
+    stage("PRODUCTION_SCANNER", {"status": "COMPLETED", "symbols_processed": len(symbols),
+                                 "candidate_count": len(result["signals"])})
+    if cancelled():
+        return {"status": "CANCELLED", "orders_submitted": 0}
+    store = server._ai_trade_desk_store()
+    result["universe_source"] = "ALL_UNIVERSE"
+    source_id = store.save_stock_scan(result)
+    imported = store.import_stock_scan(store.stock_scan(source_id))
+    ids = imported["proposal_ids"]
+    stage("PROPOSALS", {"status": "COMPLETED", "created_or_reused_count": len(ids),
+                        "proposal_ids": ids, "skipped": imported["skipped"]})
+    return {"status": "COMPLETED", "scan_id": scan_id, "candidate_count": len(ids),
+            "proposal_ids": ids, "result": imported, "orders_submitted": 0,
+            "approvals_created": 0, "execution_intents_created": 0}
+
+
 def _run_ai_trade_desk_pipeline(scan_id: str, stage: Callable[[str, Mapping[str, Any]], None], cancelled: Callable[[], bool]) -> Mapping[str, Any]:
     from dashboard_react import server
 
@@ -551,20 +591,22 @@ def _run_ai_trade_desk_pipeline(scan_id: str, stage: Callable[[str, Mapping[str,
         parameters = job.get("parameters") if isinstance(job.get("parameters"), Mapping) else {}
         return _run_discovery_stages(scan_id, stage, cancelled, max_symbols=int(parameters.get("max_symbols", DISCOVERY_DEFAULT_MAX_SYMBOLS)))
     if job_type in {"FULL_MARKET_SCAN", "FULL_AI_SCAN"}:
-        market = _run_market_stages(scan_id, stage, cancelled)
+        run = _run_stock_stages if (job.get("parameters") or {}).get("universe") == "ALL_UNIVERSE" else _run_market_stages
+        market = run(scan_id, stage, cancelled)
         if job_type == "FULL_MARKET_SCAN" or market.get("status") == "CANCELLED":
             return market
+    else:
+        market = {}
     parent_id = str(job.get("parent_scan_id") or scan_id)
-    parent = server._ai_trade_desk_scan_jobs().status(parent_id) or {}
-    result = parent.get("result") if isinstance(parent.get("result"), Mapping) else {}
+    parent = {"result": market} if market else server._ai_trade_desk_scan_jobs().status(parent_id) or {}
     review_candidates = _review_checkpoint(scan_id, job, parent)
     if not review_candidates:
         stage("GPT_ANALYSIS", {"status": "SKIPPED_NO_CANDIDATES", "candidate_count": 0, "reviewed_count": 0, "reason_code": "NO_ELIGIBLE_CANDIDATES", "review_payload_available": False})
         stage("KANBAN_PUBLICATION", {"status": "SKIPPED_NO_CANDIDATES", "published_count": 0, "reason_code": "NO_ELIGIBLE_CANDIDATES"})
-        return {"status": "SKIPPED_NO_CANDIDATES", "parent_scan_id": parent_id, "candidate_count": 0, "reviewed_count": 0, "published_count": 0, "orders_submitted": 0, "approvals_created": 0, "execution_intents_created": 0, "review_required": False}
+        return {**market, "status": "SKIPPED_NO_CANDIDATES", "parent_scan_id": parent_id, "candidate_count": 0, "reviewed_count": 0, "published_count": 0, "orders_submitted": 0, "approvals_created": 0, "execution_intents_created": 0, "review_required": False}
     stage("GPT_ANALYSIS", {"status": "REVIEW_PENDING", "candidate_count": len(review_candidates), "reviewed_count": 0, "reason_code": "CHATGPT_REVIEW_IMPORT_REQUIRED", "review_payload_available": True})
     stage("KANBAN_PUBLICATION", {"status": "PENDING_AI_REVIEW", "published_count": 0})
-    return {"status": "REVIEW_PENDING", "parent_scan_id": parent_id, "candidate_count": len(review_candidates), "reviewed_count": 0, "published_count": 0, "orders_submitted": 0, "approvals_created": 0, "execution_intents_created": 0, "review_required": True}
+    return {**market, "status": "REVIEW_PENDING", "parent_scan_id": parent_id, "candidate_count": len(review_candidates), "reviewed_count": 0, "published_count": 0, "orders_submitted": 0, "approvals_created": 0, "execution_intents_created": 0, "review_required": True}
 
 
 def _register_dashboard_routes() -> None:
@@ -584,15 +626,15 @@ def _register_dashboard_routes() -> None:
         values = dict(body or {})
         parent = values.get("parent_scan_id")
         try:
-            parameters = {}
+            parameters = {"universe": values.get("universe", "RADAR_SETUPS")}
             if str(job_type).upper() == "FULL_MARKET_DISCOVERY":
                 parameters["max_symbols"] = values.get("max_symbols", DISCOVERY_DEFAULT_MAX_SYMBOLS)
             return server._ai_trade_desk_scan_jobs().submit(job_type=job_type, parent_scan_id=str(parent) if parent else None, parameters=parameters)
         except ValueError as exc:
             raise HTTPException(400, str(exc)) from exc
 
-    def full_market(request: Request):
-        return submit("FULL_MARKET_SCAN", request)
+    def full_market(request: Request, body: dict | None = None):
+        return submit("FULL_MARKET_SCAN", request, body)
 
     def full_market_discovery(request: Request):
         return submit("FULL_MARKET_DISCOVERY", request)
@@ -600,8 +642,8 @@ def _register_dashboard_routes() -> None:
     def review(request: Request, body: dict):
         return submit("GPT_REVIEW", request, body)
 
-    def full_ai(request: Request):
-        return submit("FULL_AI_SCAN", request)
+    def full_ai(request: Request, body: dict | None = None):
+        return submit("FULL_AI_SCAN", request, body)
 
     def preview(request: Request, body: dict):
         require_human(request)
@@ -658,7 +700,7 @@ def _register_dashboard_routes() -> None:
         if item.get("status") == "SKIPPED_NO_CANDIDATES" and not reviews:
             return {"scan_id": scan_id, "status": "SKIPPED_NO_CANDIDATES", "reviewed_count": 0, "published_count": 0, "count": 0, "orders_submitted": 0, "execution_intents_created": 0}
         actor = server._ai_trade_desk_role(request, "ai")
-        parent = server._ai_trade_desk_scan_jobs().status(str(item.get("parent_scan_id") or ""))
+        parent = item if item.get("job_type") == "FULL_AI_SCAN" else server._ai_trade_desk_scan_jobs().status(str(item.get("parent_scan_id") or ""))
         if parent is None:
             raise HTTPException(422, "parent_market_scan_not_found")
         checkpoint = {

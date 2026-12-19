@@ -313,7 +313,12 @@ def _read_bars_cached(path_text: str, _mtime_ns: int, _size: int) -> pd.DataFram
     required = {"date", "open", "high", "low", "close"}
     if not required.issubset(frame.columns):
         return pd.DataFrame(columns=["date", "open", "high", "low", "close", "volume"])
-    frame["date"] = pd.to_datetime(frame["date"], errors="coerce")
+    # Bar files may contain a mixture of UTC (`Z`), offset-aware exchange
+    # timestamps, and legacy naive timestamps.  Pandas 2.x rejects that mix
+    # unless parsing is explicitly normalized.  Convert every timestamp to
+    # UTC first, then remove the timezone so existing screener calculations
+    # continue receiving the historical naive datetime contract.
+    frame["date"] = pd.to_datetime(frame["date"], errors="coerce", utc=True).dt.tz_localize(None)
     for column in ("open", "high", "low", "close", "volume"):
         if column in frame:
             frame[column] = pd.to_numeric(frame[column], errors="coerce")

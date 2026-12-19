@@ -99,6 +99,27 @@ class DashboardDataAccessTests(unittest.TestCase):
             self.assertEqual(len(frame), 1)
             self.assertEqual(frame.loc[0, "close"], 12)
 
+    def test_bar_loader_normalizes_mixed_timezone_timestamps(self) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = Path(temp_dir) / "AAPL__intraday_5m.csv"
+            path.write_text(
+                "\n".join(
+                    [
+                        "date,open,high,low,close,volume",
+                        "2026-12-18T14:30:00Z,10,11,9,10.5,100",
+                        "2026-12-18T09:35:00-05:00,10.5,11.5,10,11,120",
+                        "2026-12-18 14:40:00,11,12,10.5,11.5,130",
+                    ]
+                ),
+                encoding="utf-8",
+            )
+            with patch.object(da, "bar_path", return_value=path):
+                frame = da.get_bars("AAPL", "intraday_5m")
+
+            self.assertEqual(len(frame), 2)
+            self.assertFalse(frame["date"].dt.tz)
+            self.assertTrue(frame["date"].is_monotonic_increasing)
+
     def test_report_index_groups_filename_by_kind_and_date(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
             directory = Path(temp_dir)
