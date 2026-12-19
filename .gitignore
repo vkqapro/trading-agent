@@ -4,3 +4,7 @@ __pycache__/
 .env
 .pytest_cache/
 .mypy_cache/
+ibkr-gerchik-bot/memory/LEVELS_LOG.md
+ibkr-gerchik-bot/memory/RESEARCH_LOG.md
+ibkr-gerchik-bot/memory/TRADE_LOG.md
+ibkr-gerchik-bot/memory/decision_lab.db

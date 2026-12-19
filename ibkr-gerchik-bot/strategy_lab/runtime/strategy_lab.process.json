@@ -1,0 +1,11 @@
+﻿{
+    "application":  "strategy_lab",
+    "pid":  13748,
+    "executable_path":  "C:\\Users\\Vitaly\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "command_line":  "\"C:\\Users\\Vitaly\\AppData\\Local\\Programs\\Python\\Python312\\python.exe\" -m uvicorn strategy_lab.app.main:app --host 127.0.0.1 --port 8560 ",
+    "creation_time":  "11/04/2026 11:56:57",
+    "port":  8560,
+    "verified_python":  "C:\\Users\\Vitaly\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "isolated_site_packages":  "C:\\Users\\Vitaly\\Documents\\GitHub\\trading-agent\\ibkr-gerchik-bot\\strategy_lab\\.runtime\\site-packages",
+    "updated_at":  "2026-11-04T16:57:12.6850109Z"
+}

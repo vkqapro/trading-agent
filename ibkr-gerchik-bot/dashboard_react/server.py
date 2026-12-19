@@ -17,6 +17,8 @@ import tempfile
 import threading
 import time
 import re
+import urllib.error
+import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -1529,6 +1531,26 @@ def _service_status(label: str, ok: bool, *, age: float | None = None, detail: s
     }
 
 
+def _mcp_service_status(label: str, *, port: int, expected_service: str, icon: str) -> dict:
+    """Return a read-only live status row for one localhost MCP health endpoint."""
+    url = f"http://127.0.0.1:{port}/health"
+    try:
+        with urllib.request.urlopen(url, timeout=1.5) as response:
+            payload = json.loads(response.read().decode("utf-8"))
+        healthy = (
+            response.status == 200
+            and payload.get("status") == "ok"
+            and payload.get("service") == expected_service
+        )
+        detail = f"health ok · 127.0.0.1:{port}"
+        if payload.get("mode"):
+            detail += f" · {payload['mode']}"
+        return _service_status(label, healthy, detail=detail, status="online" if healthy else "degraded", icon=icon)
+    except (OSError, ValueError, KeyError, urllib.error.URLError) as exc:
+        reason = str(exc.reason if isinstance(exc, urllib.error.URLError) else exc).strip() or "health probe failed"
+        return _service_status(label, False, detail=f"127.0.0.1:{port} · {reason}", status="offline", icon=icon)
+
+
 def _query_irs_scheduled_tasks() -> list[dict[str, Any]] | None:
     cached_tasks = _IRS_TASK_CACHE.get("tasks")
     if time.monotonic() - float(_IRS_TASK_CACHE.get("loaded_at") or 0.0) < 15:
@@ -2064,6 +2086,8 @@ def api_services():
 
     services = [
         _service_status("Dashboard API", True, age=0, detail="FastAPI responding", icon="dashboard"),
+        _mcp_service_status("Trading Bot MCP", port=8765, expected_service="Trading Bot Data MCP", icon="hub"),
+        _mcp_service_status("Strategy Scanner MCP", port=8766, expected_service="Strategy Scanner MCP", icon="hub"),
         autonomous_worker,
         _service_status(
             "Pre-Open",

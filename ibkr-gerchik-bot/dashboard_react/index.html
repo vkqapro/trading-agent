@@ -1612,6 +1612,8 @@ function TabDashboard({setNewsModal, setNewsItems, refreshKey=0}) {
   const visBars = bars.slice(-visCount);
   const serviceRows = services?.services || [
     {label:'Dashboard API', status:'loading', ok:true, detail:'checking service health', icon:'dashboard'},
+    {label:'Trading Bot MCP', status:'loading', ok:false, detail:'checking MCP health · 127.0.0.1:8765', icon:'hub'},
+    {label:'Strategy Scanner MCP', status:'loading', ok:false, detail:'checking MCP health · 127.0.0.1:8766', icon:'hub'},
     {label:'Autonomous Stock Worker', status:'loading', ok:false, detail:'checking lifecycle heartbeat', icon:'bolt'},
     {label:'Pre-Open', status:'loading', ok:false, detail:'checking pre-open job', icon:'wb_twilight'},
     {label:'Market Data', status:'loading', ok:false, detail:'checking collector lock', icon:'database'},
