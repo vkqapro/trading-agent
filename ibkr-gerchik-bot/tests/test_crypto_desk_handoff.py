@@ -28,16 +28,16 @@ def test_crypto_ready_uses_utc_day_across_new_york_midnight(monkeypatch):
     assert AITradeDeskStore.ready_transition_check(proposal)["reason_code"] == "HISTORICAL_CRYPTO_SIGNAL"
 
 
-def test_crypto_screener_current_day_uses_utc(monkeypatch):
+def test_crypto_screener_current_day_uses_new_york(monkeypatch):
     from dashboard_react import market_screener
     class FixedDateTime(datetime):
         @classmethod
         def now(cls, tz=None):
-            assert tz is timezone.utc
-            return cls(2026, 12, 21, 2, 5, tzinfo=timezone.utc)
+            assert tz is market_screener.NEW_YORK
+            return cls(2026, 12, 20, 21, 5, tzinfo=market_screener.NEW_YORK)
     monkeypatch.setattr(market_screener, "datetime", FixedDateTime)
-    assert market_screener._is_current_session_date("2026-12-21", asset_class="crypto")
-    assert not market_screener._is_current_session_date("2026-12-20", asset_class="crypto")
+    assert market_screener._is_current_session_date("2026-12-20", asset_class="crypto")
+    assert not market_screener._is_current_session_date("2026-12-21", asset_class="crypto")
 
 
 def test_crypto_manual_place_is_confirmed_demo_only_and_reserved_once(tmp_path, monkeypatch):

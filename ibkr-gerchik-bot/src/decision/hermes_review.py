@@ -8,6 +8,44 @@ import shutil
 import subprocess
 import tempfile
 import threading
+import time
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
+
+NY = ZoneInfo("America/New_York")
+
+
+def _et(value):
+    if not value:
+        return None
+    stamp = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    return (stamp if stamp.tzinfo else stamp.replace(tzinfo=NY)).astimezone(NY)
+
+
+def stock_context(context, payload, now):
+    """Keep the exact scanner observation separate from later market evidence."""
+    source = payload["source"]
+    snapshot, session = context["snapshot"], context["session"]
+    scan_time = _et(payload["source_timestamp"])
+    quotes = []
+    for name, price, timestamp in (
+        ("intraday_5m", session.get("close"), session.get("as_of")),
+        (snapshot.get("current_price_timeframe"), snapshot.get("current_price"), snapshot.get("current_price_timestamp")),
+    ):
+        stamp = _et(timestamp)
+        if name in ("intraday_5m", "intraday_15m") and stamp and stamp <= now and price and price > 0:
+            quotes.append((stamp, price, name))
+    latest = None
+    if quotes:
+        stamp, price, name = max(quotes, key=lambda q: q[0])
+        latest = dict(price=price, as_of=stamp.isoformat(), timeframe=name,
+                      age_seconds=int((now-stamp).total_seconds()), same_session=stamp.date()==now.date())
+    bar = _et(source.get("scan_5m_as_of"))
+    scan = dict(id=payload["source_scan_id"], as_of=scan_time.isoformat() if scan_time else None)
+    if bar and scan_time and bar <= scan_time and bar.date() == scan_time.date() and source.get("scan_5m_close"):
+        scan.update(price=source["scan_5m_close"], bar_as_of=bar.isoformat())
+    return dict(context, scan=scan, latest_intraday=latest, reviewed_at=now.isoformat())
 
 
 async def evidence(symbol):
@@ -37,6 +75,7 @@ async def evidence(symbol):
             triggers[setup_id] = trigger.get("status")
     return {
         "snapshot": {k: snapshot.get(k) for k in ("current_price", "current_price_timestamp",
+                     "current_price_timeframe", "latest_closed_bar_timestamp",
                      "latest_closed_price", "atr", "freshness", "data_age_seconds")},
         "preview": preview["status"], "session": preview.get("session") or {},
         "setups": [dict({k: row.get(k) for k in ("strategy_id", "direction", "setup_status", "level")},
@@ -56,19 +95,38 @@ level, volume, entry/stop/target and RR), strengths, weaknesses and risk_observa
 Never echo field names, assignments or equals signs. Describe the volume check in
 words, e.g. "Фильтр объёма пройден". Explain missing data. MCP context is independent
 evidence, not a replacement for historical scanner facts. Never approve a blocked,
-triggered, stale or incomplete setup. No instructions to execute. Input follows.\n"""
+triggered, stale or incomplete setup. No instructions to execute.
+For stocks, anchor the decision to mcp.scan, the latest attached screener observation.
+Report scan time and latest_intraday price, bar time and delay at review in New York time.
+If scan.price is absent, the exact scan price is unknown. Never backfill it with later data.
+Use latest_intraday for current context only. Flag prior sessions and delayed feeds explicitly.
+Daily closes are pattern history only. An open, in-progress session (complete=false) is
+normal for intraday trading and never a weakness. Separate missing quality checks from this.
+Preview READY does not supersede the scanner lifecycle or blocked reason.
+Input follows.\n"""
     exe = shutil.which("hermes.exe" if os.name == "nt" else "hermes")
     if not exe:
         raise FileNotFoundError("Hermes CLI")
-    with tempfile.TemporaryDirectory() as folder:
-        path = Path(folder) / "review.txt"
-        path.write_text(prompt + json.dumps(rows, ensure_ascii=False, allow_nan=False), encoding="utf-8")
-        result = subprocess.run(
-            [exe, "--profile", "trading-analyst", "chat", "--oneshot", "-Q", "-t", "clarify",
-             "--max-turns", "1", "--source", "tool", "--query-file", str(path)],
-            cwd=folder, stdin=subprocess.DEVNULL, capture_output=True, timeout=240, check=True,
-            encoding="utf-8", env={**os.environ, "PYTHONIOENCODING": "utf-8"},
-            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+    # The scheduled routine and a human-triggered review can briefly overlap.
+    # Hermes uses profile state/lock files, so Windows may reject one process
+    # while the other is closing. Retry only that transient filesystem error.
+    for attempt, delay in enumerate((0, 2, 5), start=1):
+        if delay:
+            time.sleep(delay)
+        try:
+            with tempfile.TemporaryDirectory() as folder:
+                path = Path(folder) / "review.txt"
+                path.write_text(prompt + json.dumps(rows, ensure_ascii=False, allow_nan=False), encoding="utf-8")
+                result = subprocess.run(
+                    [exe, "--profile", "trading-analyst", "chat", "--oneshot", "-Q", "-t", "clarify",
+                     "--max-turns", "1", "--source", "tool", "--query-file", str(path)],
+                    cwd=folder, stdin=subprocess.DEVNULL, capture_output=True, timeout=240, check=True,
+                    encoding="utf-8", env={**os.environ, "PYTHONIOENCODING": "utf-8"},
+                    creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+            break
+        except PermissionError:
+            if attempt == 3:
+                raise
     body = re.split(r"(?m)^session_id:", result.stdout)[0].strip()
     return json.loads(body.removeprefix("```json").removeprefix("```").removesuffix("```").strip())
 
@@ -148,7 +206,7 @@ class HermesReview:
                 if self.crypto_evidence:
                     cards = [p for p in store.list() if store.crypto_hermes_review_pending(p)]
                 else:
-                    cards = [p for p in store.list(status="DISCOVERED") if p["ai_review_status"] != "COMPLETED"]
+                    cards = [p for p in store.list(status="DISCOVERED") if store.stock_review_pending(p)]
             self.progress = dict(status="RUNNING" if cards else "EMPTY", total=len(cards),
                                  published=0, failed=0, errors=[])
             if cards:
@@ -172,6 +230,8 @@ class HermesReview:
                                              else asyncio.run(evidence(symbol)))
                         context = cache[symbol]
                         source = payload["source"]
+                        if not self.crypto_evidence:
+                            context = stock_context(context, payload, datetime.now(NY))
                         gate = store.ready_transition_check({**card, "source": source,
                             "source_scan_id": payload["source_scan_id"],
                             "source_timestamp": payload["source_timestamp"],
@@ -180,7 +240,8 @@ class HermesReview:
                         if self.crypto_evidence:
                             if not context.get("current") or source.get("data_quality_complete") is not True:
                                 blocked = blocked or "CRYPTO_EVIDENCE_INCOMPLETE"
-                        elif (context["session"].get("freshness") != "FRESH"
+                        elif (not (context["latest_intraday"] or {}).get("same_session")
+                                or context["session"].get("freshness") != "FRESH"
                                 or context["snapshot"].get("freshness") != "current"
                                 or context["preview"] not in ("WATCH", "READY")
                                 or not any(str(s["strategy_id"]).upper() == payload["strategy"]
@@ -196,6 +257,8 @@ class HermesReview:
                                    "signal_bar_date","avg_volume_20","entry_touch_time",
                                    "pattern_quality","planned_entry","missing_quality_data")})
                         row["facts"]["volume_check"] = source.get("volume_filter_pass")
+                        if not self.crypto_evidence and row["facts"]["entry_touch_time"]:
+                            row["facts"]["entry_touch_time"] = _et(row["facts"]["entry_touch_time"]).isoformat()
                         batch[row["id"]] = (card, payload, row)
                     except Exception:
                         errors.append(symbol + " · MCP or source unavailable")

@@ -37,6 +37,35 @@ def test_review_preserves_human_state(desk):
     assert len(desk.review_history(card["proposal_id"])) == 1
 
 
+def test_scan_and_open_session_evidence_are_separate():
+    payload = dict(source_scan_id="stock-new", source_timestamp="2026-12-21T10:18:17-05:00",
+                   source=dict(scan_5m_close=163.17, scan_5m_as_of="2026-12-21T10:00:00-05:00"))
+    context = dict(snapshot=dict(current_price=168.97, current_price_timeframe="intraday_15m",
+                                 current_price_timestamp="2026-12-18T15:45:00-05:00"),
+                   session=dict(close=162.75, as_of="2026-12-21T15:20:00Z", complete=False))
+    now = hr._et("2026-12-21T10:22:00-05:00")
+    result = hr.stock_context(context, payload, now)
+    assert result["scan"]["price"] == 163.17
+    assert result["latest_intraday"]["price"] == 162.75
+    assert result["latest_intraday"]["age_seconds"] == 120
+    payload["source"] = {}
+    assert "price" not in hr.stock_context(context, payload, now)["scan"]
+
+
+def test_new_stock_observation_reopens_review_only(desk):
+    job = hr.HermesReview()
+    job.run(desk, desk.list())
+    card, = desk.list()
+    assert not desk.stock_review_pending(card)
+    newer = desk.ingest(dict(card["source"], source_scan_id="new"), idempotency_key="two")
+    assert desk.stock_review_pending(newer)
+    job.run(desk, [newer])
+    updated, = desk.list()
+    assert updated["status"] == "DISCOVERED"
+    assert updated["ai_review"]["reviewed_source_scan_id"] == "new"
+    assert not desk.stock_review_pending(updated)
+
+
 def test_concurrent_change(desk):
     cards = desk.list()
     cards[0]["revision"] -= 1
@@ -77,6 +106,29 @@ def test_no_retries_for_cli_failure(monkeypatch):
     monkeypatch.setattr(hr, "ask_hermes", missing)
     with pytest.raises(FileNotFoundError):
         hr.review_batch([{"id":"a"}], lambda **kwargs: pytest.fail("unexpected retry"))
+
+
+def test_ask_hermes_retries_transient_profile_permission(monkeypatch):
+    calls = []
+
+    class Result:
+        stdout = ('[{"id":"a","review_result":"AI_APPROVED","rating":85,'
+                  '"ai_reasoning":["ok"],"strengths":["level"],'
+                  '"weaknesses":["volume"],"risk_observations":["stale"]}]')
+
+    monkeypatch.setattr(hr.shutil, "which", lambda _: "hermes.exe")
+    monkeypatch.setattr(hr.time, "sleep", lambda _: None)
+
+    def run(*args, **kwargs):
+        calls.append(1)
+        if len(calls) < 3:
+            raise PermissionError("profile lock")
+        return Result()
+
+    monkeypatch.setattr(hr.subprocess, "run", run)
+    result = hr.ask_hermes([{"id": "a"}])
+    assert result[0]["id"] == "a"
+    assert len(calls) == 3
 
 
 def test_human_only(tmp_path, monkeypatch):

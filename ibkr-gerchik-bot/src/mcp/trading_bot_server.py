@@ -157,7 +157,7 @@ def get_ai_trade_desk_review_queue(limit: int = 50) -> dict[str, Any]:
     store = _desk_store()
     cards = [
         card for card in store.list(status="DISCOVERED")
-        if card.get("ai_review_status") != "COMPLETED"
+        if store.stock_review_pending(card)
     ][:int(limit)]
     queue = []
     for card in cards:
@@ -190,11 +190,17 @@ def publish_hermes_trade_desk_review(reviews: list[Mapping[str, Any]]) -> dict[s
             review.pop("revision", None)
             review["model_provider"] = "Hermes · trading-analyst"
             payload = store.direct_review_payload(proposal_id)
+            if payload["ai_review_status"] == "COMPLETED" and (
+                review.get("reviewed_observation_id") != payload["reviewed_observation_id"]
+                or not store.stock_review_pending(store.get(proposal_id))
+            ):
+                raise ValueError("New review requires the pending observation ID")
             for key, value in payload.items():
                 review.setdefault(key, value)
             store.publish_ai_review(
                 proposal_id, review, actor="hermes-trading-analyst-mcp",
                 expected_revision=expected_revision,
+                expected_review_status=payload["ai_review_status"],
             )
             published.append(proposal_id)
         except Exception as exc:

@@ -2871,6 +2871,28 @@ def ibkr_crypto_market_screener(request: Request, timeframe: str = "1D", anchor_
             raise HTTPException(400, "anchor_date must be YYYY-MM-DD") from exc
     if not all(math.isfinite(value) for value in (min_score, rr, risk_pct, equity)) or not (0 <= min_score <= 1 and 1 <= rr <= 3 and 0 < risk_pct <= 5 and equity > 0):
         raise HTTPException(400, "Invalid risk or score parameters")
+    query = request.query_params
+
+    def query_float(name: str, default: float) -> float:
+        try:
+            value = float(query.get(name, default))
+        except (TypeError, ValueError) as exc:
+            raise HTTPException(400, f"Invalid numeric screener parameter: {name}") from exc
+        if not math.isfinite(value):
+            raise HTTPException(400, f"Invalid numeric screener parameter: {name}")
+        return value
+
+    def bounded(name: str, default: float, lower: float, upper: float) -> float:
+        return max(lower, min(upper, query_float(name, default)))
+
+    def query_bool(name: str, default: bool = False) -> bool:
+        value = str(query.get(name, str(default))).strip().lower()
+        return value in {"1", "true", "yes", "on"}
+
+    selected_stop_variant = str(query.get("stop_variant") or "strategy_default").strip().lower()
+    if selected_stop_variant not in {"strategy_default", "behind_level", "behind_signal_bar", "behind_two_bar_structure", "behind_day1"}:
+        selected_stop_variant = "strategy_default"
+
     if not _IBKR_CRYPTO_SCAN_LOCK.acquire(blocking=False):
         raise HTTPException(409, "An IBKR crypto scan is already running")
     broker = None
@@ -2881,7 +2903,33 @@ def ibkr_crypto_market_screener(request: Request, timeframe: str = "1D", anchor_
         broker._attach_error_handler()
         params = ScreenerParams(asset_class="crypto", timeframe=timeframe, anchor_date=anchor_date or None,
             strategies=selected, side_filter=side.upper(), score_min=min_score, rr=rr,
-            risk_pct=risk_pct / 100, equity=equity)
+            risk_pct=risk_pct / 100, equity=equity,
+            entry_atr_pct=bounded("entry_atr_pct", 0.50, 0.20, 0.80),
+            level_tolerance_atr=bounded("level_tolerance_atr", 0.10, 0.05, 0.20),
+            open_tolerance_atr=bounded("open_tolerance_atr", 0.15, 0.05, 0.30),
+            lp1_delta_break=bounded("lp1_delta_break", 0.05, 0.01, 0.30),
+            lp1_delta_close=bounded("lp1_delta_close", 0.03, 0.01, 0.20),
+            lp2_delta_break=bounded("lp2_delta_break", 0.05, 0.01, 0.30),
+            lp2_delta_close=bounded("lp2_delta_close", 0.03, 0.01, 0.20),
+            prb1_delta_break=bounded("prb1_delta_break", 0.05, 0.01, 0.30),
+            prb1_delta_close=bounded("prb1_delta_close", 0.05, 0.01, 0.25),
+            prb2_delta_break=bounded("prb2_delta_break", 0.05, 0.01, 0.30),
+            prb2_delta_close=bounded("prb2_delta_close", 0.05, 0.01, 0.25),
+            lp1_volume_mult=bounded("lp1_volume_mult", 1.0, 0.5, 3.0),
+            lp2_volume_mult=bounded("lp2_volume_mult", 1.0, 0.5, 3.0),
+            prb_volume_mult=bounded("prb_volume_mult", 1.2, 0.5, 3.0),
+            range_cap=bounded("range_cap", 2.5, 1.0, 5.0),
+            two_bar_range_cap=bounded("two_bar_range_cap", 4.0, 1.5, 8.0),
+            stop_buffer_atr=bounded("stop_buffer_atr", 0.25, 0.05, 0.50),
+            stop_variant=selected_stop_variant,
+            approach_lookback=max(2, min(10, int(query_float("approach_lookback", 4)))),
+            approach_min_atr=bounded("approach_min_atr", 0.05, 0.0, 0.50),
+            gap_max_atr=bounded("gap_max_atr", 1.2, 0.20, 3.0),
+            chase_max_atr=bounded("chase_max_atr", 0.30, 0.05, 1.5),
+            lp2_overextended_atr=bounded("lp2_overextended_atr", 1.2, 0.50, 3.0),
+            slippage_per_share=bounded("slippage_per_share", 0.01, 0.0, 5.0),
+            fees_per_share=bounded("fees_per_share", 0.005, 0.0, 5.0),
+            require_complete_quality=query_bool("require_complete_quality"))
         result = scan_with_ibkr(broker, params)
         result["universe_source"] = "ALL_UNIVERSE"
         result["source_scan_id"] = _ibkr_crypto_screener_store().save(result, universe_source="ALL_UNIVERSE")
@@ -3582,6 +3630,9 @@ def api_ai_trade_desk_proposals(request: Request, status: str = ""):
         for proposal in proposals:
             _attach_crypto_ready_check(store, proposal)
             proposal["hermes_review_pending"] = store.crypto_hermes_review_pending(proposal)
+    else:
+        for proposal in proposals:
+            proposal["hermes_review_pending"] = store.stock_review_pending(proposal)
     active_counts = {}
     for proposal in proposals:
         opportunity_id = str(proposal.get("opportunity_id") or "")
@@ -3615,6 +3666,8 @@ def api_ai_trade_desk_proposal(request: Request, proposal_id: str):
     if request.url.path.startswith("/api/ai-crypto-trade-desk/"):
         _attach_crypto_ready_check(store, proposal)
         proposal["hermes_review_pending"] = store.crypto_hermes_review_pending(proposal)
+    else:
+        proposal["hermes_review_pending"] = store.stock_review_pending(proposal)
     return {"proposal": proposal, "events": store.events(proposal_id), "revisions": store.revisions(proposal_id), "observations": store.observations(proposal_id), "review_history": store.review_history(proposal_id), "crypto_order_attempt": store.crypto_order_attempt(proposal_id) if request.url.path.startswith('/api/ai-crypto-trade-desk/') else None, "read_only": True, "orders_submitted": 0}
 
 

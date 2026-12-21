@@ -113,13 +113,34 @@ def _plan(symbol: str) -> dict[str, Any]:
     return plan
 
 
-def _price_and_timestamp(symbol: str) -> tuple[float | None, str | None]:
-    for tf in ("intraday_15m", "intraday_5m", "daily"):
+def _latest_quote(symbol: str):
+    now = datetime.now(_ET)
+    best = None
+    for tf in ("intraday_5m", "intraday_15m", "daily"):
+        if tf == "daily" and best:
+            break
         frame = load_bars(symbol, tf)
-        if not frame.empty:
-            row = frame.iloc[-1]
-            return _json_number(row.get("close")), _iso(row.get("date"))
-    return None, None
+        if frame.empty:
+            continue
+        # Bar store rows are sorted. Prefer 5m on ties and keep daily as fallback.
+        for row in frame.iloc[::-1].itertuples():
+            price = _json_number(row.close)
+            try:
+                stamp = datetime.fromisoformat(_iso(row.date)).astimezone(_ET)
+            except (TypeError, ValueError):
+                continue
+            if price is None or price <= 0 or stamp > now:
+                continue
+            if best is None or stamp > best[0]:
+                best = stamp, price, tf
+            break
+    if best is None:
+        return None, None, None
+    return best[1], best[0].isoformat(), best[2]
+
+
+def _price_and_timestamp(symbol: str) -> tuple[float | None, str | None]:
+    return _latest_quote(symbol)[:2]
 
 
 def _freshness(timestamp: str | None) -> dict[str, Any]:
@@ -164,7 +185,7 @@ def _level_provenance(plan: dict[str, Any]) -> dict[str, Any]:
 def get_symbol_snapshot(symbol: str) -> dict[str, Any]:
     normalized = _symbol(symbol)
     plan = _plan(normalized)
-    current_price, current_timestamp = _price_and_timestamp(normalized)
+    current_price, current_timestamp, current_timeframe = _latest_quote(normalized)
     latest_closed_price, latest_closed_timestamp = _latest_closed_daily(normalized)
     coverage = get_symbol_data_coverage(normalized, "1D", _internal=True)
     if current_price is None and not plan and not coverage["timeframes"]:
@@ -175,6 +196,7 @@ def get_symbol_snapshot(symbol: str) -> dict[str, Any]:
         "security_type": plan.get("security_type", SETTINGS.symbol_security_type(normalized)),
         # Backward-compatible alias: last_price means current_price only.
         "last_price": current_price,
+        "current_price_timeframe": current_timeframe,
         "current_price": current_price,
         "current_price_timestamp": current_timestamp,
         "latest_closed_price": latest_closed_price,

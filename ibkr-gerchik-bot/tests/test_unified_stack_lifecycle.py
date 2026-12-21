@@ -205,7 +205,25 @@ def test_trade_desk_ready_lane_hides_human_reviewed_blocked_card_badge():
 
     assert "const showWorkflowBadge = workflowState!=='HUMAN_REVIEWED_BLOCKED';" in dashboard
     assert "{showWorkflowBadge&&<span" in dashboard
-    assert "detail.proposal.status!=='HUMAN_REVIEWED_BLOCKED'&&<Pill text={detail.proposal.status}" in dashboard
+    assert "<Pill text={detailWorkflowState} color={deskStatusColor(detailWorkflowState)}/>" in dashboard
+
+
+def test_trade_desk_detail_supports_previous_next_navigation():
+    dashboard = _text("dashboard_react/index.html")
+
+    assert "const detailIndex = selected ? filtered.findIndex(p => p.proposal_id === selected) : -1;" in dashboard
+    assert "const navigateDetail = delta =>" in dashboard
+    assert "← PREVIOUS" in dashboard
+    assert "NEXT →" in dashboard
+
+
+def test_trade_desk_invalidated_lane_has_bulk_reject_guard():
+    dashboard = _text("dashboard_react/index.html")
+
+    assert "REJECT ALL" in dashboard
+    assert "Rejected cards move to Historical" in dashboard
+    assert "No INVALIDATED cards are visible with the current filter." in dashboard
+    assert "disabled={busy||scanBusy||reviewing}" in dashboard
 
 
 def test_startup_report_is_read_only_and_requires_heartbeat_lock_ownership():

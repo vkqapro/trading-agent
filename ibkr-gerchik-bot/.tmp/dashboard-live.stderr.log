@@ -1,4 +1,8 @@
-INFO:     Started server process [30680]
+INFO:     Started server process [36812]
 INFO:     Waiting for application startup.
 INFO:     Application startup complete.
 INFO:     Uvicorn running on http://127.0.0.1:8550 (Press CTRL+C to quit)
+2026-12-21 10:06:50 | INFO | ibkr-gerchik-bot | Queued place request f0aa686cd5af for CCL (live=False)
+2026-12-21 10:07:28 | INFO | ibkr-gerchik-bot | Queued place request c5ee51098428 for CCI (live=False)
+2026-12-21 10:08:10 | INFO | ibkr-gerchik-bot | Queued place request 00b73bcb0560 for AJG (live=False)
+2026-12-21 10:08:49 | INFO | ibkr-gerchik-bot | Queued place request a8f3171ca8be for KEYS (live=False)

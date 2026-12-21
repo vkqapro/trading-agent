@@ -10,6 +10,15 @@ import pytest
 from fastapi.testclient import TestClient
 
 from src.decision.ai_trade_desk import AITradeDeskStore, calculate_trade_metrics, opportunity_identity
+
+
+def test_ingest_rejects_universe_marker_as_symbol(tmp_path):
+    store = AITradeDeskStore(tmp_path / "decision.db")
+    with pytest.raises(ValueError, match="unsupported candidate identity"):
+        store.ingest({"symbol": "ALL", "strategy": "PRB1", "side": "LONG",
+                      "source_scan_id": "scan", "entry": 100, "stop": 95,
+                      "target": 110, "rr": 2, "position_size": 1,
+                      "anchor_date": "2026-12-21"}, idempotency_key="all-symbol")
 from src.decision.ai_trade_desk_scan import AITradeDeskScanManager, DISCOVERY_MAX_SYMBOLS, _build_discovery_universe, _run_discovery_stages, _run_market_stages
 
 

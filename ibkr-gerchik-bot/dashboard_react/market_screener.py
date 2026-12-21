@@ -4,10 +4,14 @@ import math
 import re
 from collections import Counter
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import datetime
 from typing import Any, Callable
+from zoneinfo import ZoneInfo
 
 import pandas as pd
+
+
+NEW_YORK = ZoneInfo("America/New_York")
 
 
 @dataclass(frozen=True)
@@ -113,7 +117,7 @@ def _date_value(value: Any) -> object | None:
 
 def _is_current_session_date(value: Any, *, asset_class: str = "stock") -> bool:
     current = _date_value(value)
-    today = datetime.now(timezone.utc).date() if asset_class == "crypto" else datetime.now().astimezone().date()
+    today = datetime.now(NEW_YORK).date()
     return current == today if current is not None else False
 
 
@@ -329,7 +333,7 @@ def _passes_filters(
     split_adjusted = True if bool(plan.get("split_adjusted")) or latest_split_adjusted else None
     corporate_actions_checked = bool(plan.get("corporate_actions_checked")) or bool(split_dates or dividend_dates)
     earnings_checked = "earnings_event" in plan or bool(earnings_dates)
-    today = pd.Timestamp(datetime.now().astimezone()).date()
+    today = pd.Timestamp(datetime.now(NEW_YORK)).date()
     historical_anchor = latest_date.date() < today
     reasons = []
     if not is_crypto and not (5 <= close <= 500):
@@ -578,6 +582,8 @@ def _intraday_event_order(
     first_invalidation = invalidation_times.iloc[0] if not invalidation_times.empty else None
     result = {
         "source": "intraday_5m",
+        "scan_5m_close": _num(bars.iloc[-1].get("close")),
+        "scan_5m_as_of": bars.iloc[-1]["_event_timestamp"].tz_convert(NEW_YORK).isoformat(),
         "event": "NEITHER",
         "entry_touch_time": first_entry.isoformat() if first_entry is not None else None,
         "invalidation_touch_time": first_invalidation.isoformat() if first_invalidation is not None else None,
@@ -693,6 +699,8 @@ def _finalize_candidate_lifecycle(
         "realized_pnl": 0.0 if not triggered else None,
         "realized_r": 0.0 if not triggered else None,
         "chronology_source": chronology["source"],
+        "scan_5m_close": chronology.get("scan_5m_close"),
+        "scan_5m_as_of": chronology.get("scan_5m_as_of"),
         "chronology_event": chronology["event"],
         "entry_touch_time": chronology["entry_touch_time"],
         "invalidation_touch_time": chronology["invalidation_touch_time"],
@@ -848,6 +856,8 @@ def _make_signal(
         "realized_pnl": lifecycle["realized_pnl"],
         "realized_r": lifecycle["realized_r"],
         "chronology_source": lifecycle["chronology_source"],
+        "scan_5m_close": lifecycle["scan_5m_close"],
+        "scan_5m_as_of": lifecycle["scan_5m_as_of"],
         "chronology_event": lifecycle["chronology_event"],
         "entry_touch_time": lifecycle["entry_touch_time"],
         "invalidation_touch_time": lifecycle["invalidation_touch_time"],
@@ -1090,15 +1100,16 @@ def run_market_screener(
     anchor_message = None
     if anchor_warnings:
         latest = max(latest_available_dates) if latest_available_dates else None
+        anchor_label = "IBKR crypto daily bar" if params.asset_class == "crypto" else "stored bar"
         anchor_message = (
-            f"No stored bar for requested anchor {requested_anchor}; latest available data is {latest}."
+            f"No {anchor_label} for requested anchor {requested_anchor}; latest available data is {latest}."
             if latest is not None
-            else f"No stored bar for requested anchor {requested_anchor}."
+            else f"No {anchor_label} for requested anchor {requested_anchor}."
         )
     elif in_progress_symbols:
         anchor_message = "Anchor includes an in-progress session; opening price is usable, but the candle is not complete."
     return {
-        "scan_timestamp": datetime.now().astimezone().isoformat(timespec="seconds"),
+        "scan_timestamp": datetime.now(NEW_YORK).isoformat(timespec="seconds"),
         "asset_class": params.asset_class,
         "timeframe": params.timeframe,
         "anchor_date": params.anchor_date,

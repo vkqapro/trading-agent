@@ -84,9 +84,9 @@
     "semantic_hash": ""
   },
   "dashboard_react/server.py": {
-    "mtime": 1797825014.4826112,
-    "seen": 1797825150.65947,
-    "ast_hash": "3d6d11f5a39f628d9dc81bd01a32281e",
+    "mtime": 1797827808.800112,
+    "seen": 1797827990.9802895,
+    "ast_hash": "08fecc35e78ba481de19fb1ac3f71dc9",
     "semantic_hash": ""
   },
   "design_handoff/trading-bot-dashboard/project/ibkr-gerchik-bot/dashboard/app.py": {
@@ -228,9 +228,9 @@
     "semantic_hash": "83136972f5faaa18eff9b3fc1a2de4e1"
   },
   "src/brokers/ibkr.py": {
-    "mtime": 1797824799.4812188,
-    "seen": 1797824863.1088717,
-    "ast_hash": "fc50e6fa18945ad4456d21b8d2e167d0",
+    "mtime": 1797825640.5947626,
+    "seen": 1797825751.682389,
+    "ast_hash": "7f7a72ccfdc640478d9c2468b220e445",
     "semantic_hash": ""
   },
   "src/config.py": {
@@ -1134,9 +1134,9 @@
     "semantic_hash": ""
   },
   "dashboard_react/index.html": {
-    "mtime": 1797824355.332687,
-    "seen": 1797824643.142274,
-    "ast_hash": "8b4f94f12d6afe05b96d35ae205f990e",
+    "mtime": 1797828160.7139242,
+    "seen": 1797828414.2593715,
+    "ast_hash": "d888faf1d2acb5fd727b2d0ca8b1515a",
     "semantic_hash": ""
   },
   "design_handoff/trading-bot-dashboard/README.md": {
@@ -6354,9 +6354,9 @@
     "semantic_hash": ""
   },
   "tests/test_ibkr_only_crypto.py": {
-    "mtime": 1797824567.1745496,
-    "seen": 1797824643.0991054,
-    "ast_hash": "b66b80fc851854ed5d1e27b1c1af0505",
+    "mtime": 1797826682.1941833,
+    "seen": 1797826934.8546004,
+    "ast_hash": "6be65f9e98574519ebea6b507dc98678",
     "semantic_hash": ""
   },
   ".tmp/ibkr-crypto-readonly-probe.py": {
@@ -6372,15 +6372,27 @@
     "semantic_hash": ""
   },
   "tests/test_ibkr_crypto_feed.py": {
-    "mtime": 1797825020.992848,
-    "seen": 1797825150.758696,
-    "ast_hash": "b434c3684137813b2fdd0d0d0d79093f",
+    "mtime": 1797828172.4744942,
+    "seen": 1797828414.2098904,
+    "ast_hash": "d3141eda346b6ff374c8bbdaa366daa4",
     "semantic_hash": ""
   },
   ".tmp/ibkr-crypto-scan-probe.py": {
     "mtime": 1797825026.2830446,
     "seen": 1797825150.5849206,
     "ast_hash": "99b640790ffc89aa9289ae39b3829dc7",
+    "semantic_hash": ""
+  },
+  ".tmp/ibkr-crypto-five-year-probe.py": {
+    "mtime": 1797825640.5917606,
+    "seen": 1797825751.5401857,
+    "ast_hash": "051a5e6b2a7d1af3fec8b63e2f9465f1",
+    "semantic_hash": ""
+  },
+  ".tmp/live-history.json": {
+    "mtime": 1797827894.4757614,
+    "seen": 1797827990.8649237,
+    "ast_hash": "fa52a2e48df9c04b7cb4d49aed988597",
     "semantic_hash": ""
   }
 }

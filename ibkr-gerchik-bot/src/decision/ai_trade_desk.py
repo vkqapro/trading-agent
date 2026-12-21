@@ -10,6 +10,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import re
 import sqlite3
 import uuid
 from datetime import datetime, timezone
@@ -405,7 +406,9 @@ class AITradeDeskStore:
         direction = str(candidate.get("side") or candidate.get("direction") or "").strip().upper()
         scanner_status = str(candidate.get("scanner_status") or "CANDIDATE").strip().upper()
         lifecycle = str(candidate.get("lifecycle_status") or "UNKNOWN").strip().upper()
-        if not symbol or strategy not in {"LP1", "LP2", "PRB1", "PRB2"} or direction not in {"LONG", "SHORT"}:
+        if (not re.fullmatch(r"[A-Z0-9.-]{1,16}", symbol) or symbol == "ALL"
+                or strategy not in {"LP1", "LP2", "PRB1", "PRB2"}
+                or direction not in {"LONG", "SHORT"}):
             raise ValueError("unsupported candidate identity")
         source_scan_id = str(candidate.get("source_scan_id") or "").strip()
         if not source_scan_id:
@@ -532,7 +535,19 @@ class AITradeDeskStore:
             raise ValueError("SOURCE_PROVENANCE_UNVERIFIED: observation missing " + ",".join(missing))
         return latest
 
+    def stock_review_pending(self, proposal: Mapping[str, Any]) -> bool:
+        if proposal.get("status") != "DISCOVERED":
+            return False
+        if proposal.get("ai_review_status") != "COMPLETED":
+            return True
+        if proposal.get("observation_count", 0) < 2:
+            return False
+        return self.latest_observation_pending(proposal)
+
     def crypto_hermes_review_pending(self, proposal: Mapping[str, Any]) -> bool:
+        return self.latest_observation_pending(proposal)
+
+    def latest_observation_pending(self, proposal: Mapping[str, Any]) -> bool:
         if proposal.get("status") not in {"DISCOVERED", "UNDER_REVIEW", "HUMAN_REVIEWED_BLOCKED", "READY"}:
             return False
         try:

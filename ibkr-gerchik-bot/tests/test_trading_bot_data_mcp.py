@@ -157,6 +157,17 @@ def test_history_excludes_incomplete_by_default(persisted):
     assert result["latest_closed_bar_timestamp"] == result["candles"][-1]["timestamp"]
 
 
+def test_snapshot_prefers_newest_intraday_bar(monkeypatch):
+    bars = {
+        "intraday_15m": ("2025-12-18T15:45:00-05:00", 168.97),
+        "intraday_5m": ("2025-12-19T15:00:00Z", 163.17),
+    }
+    monkeypatch.setattr(service, "load_bars", lambda symbol, tf: pd.DataFrame([bars[tf]], columns=["date", "close"]))
+    assert service._latest_quote("QCOM") == (163.17, "2025-12-19T10:00:00-05:00", "intraday_5m")
+    bars["intraday_15m"] = ("2025-12-19T10:15:00-05:00", 164)
+    assert service._latest_quote("QCOM")[0] == 164
+
+
 def test_snapshot_separates_current_and_latest_closed_prices(persisted):
     result = service.get_symbol_snapshot("AAPL")
     assert result["current_price"] == 12

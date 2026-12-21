@@ -98,3 +98,58 @@ def test_ibkr_scan_endpoint_uses_readonly_session_and_never_places_orders(monkey
     assert calls[0]["readonly"] is True
     assert calls[-1] == "disconnected"
     assert client.post(path + "?timeframe=5M", headers={"X-AI-Trade-Desk-Role": "human"}).status_code == 400
+
+
+def test_ibkr_scan_endpoint_applies_stock_history_screener_parameters(monkeypatch, tmp_path):
+    from types import SimpleNamespace
+    from fastapi.testclient import TestClient
+    from dashboard_react import server
+    from src.crypto_radar import ibkr_feed
+    from src.crypto_radar.screener_store import CryptoScreenerStore
+
+    seen = {}
+
+    class Broker:
+        def __init__(self):
+            self.config = SimpleNamespace(host="127.0.0.1", port=7497, market_data_timeout_seconds=8)
+            self.ib = SimpleNamespace(connect=lambda **kwargs: None)
+        def _attach_error_handler(self):
+            pass
+        def disconnect(self):
+            pass
+
+    def fake_scan(broker, params):
+        seen["params"] = params
+        return {"market_data_source": "IBKR", "orders_submitted": 0, "signals": [], "ready_count": 0}
+
+    monkeypatch.setattr(server, "IBKRClient", Broker)
+    monkeypatch.setattr(server, "_IBKR_CRYPTO_SCREENER_STORE", CryptoScreenerStore(tmp_path / "ibkr.db"))
+    monkeypatch.setattr(ibkr_feed, "scan_with_ibkr", fake_scan)
+    client = TestClient(server.app)
+    response = client.post(
+        "/api/ibkr-crypto/market-screener?anchor_date=2026-12-18&entry_atr_pct=0.8&lp1_delta_break=0.2&require_complete_quality=true",
+        headers={"X-AI-Trade-Desk-Role": "human"},
+    )
+    assert response.status_code == 200, response.text
+    assert seen["params"].anchor_date == "2026-12-18"
+    assert seen["params"].entry_atr_pct == 0.8
+    assert seen["params"].lp1_delta_break == 0.2
+    assert seen["params"].require_complete_quality is True
+
+
+def test_crypto_trade_desk_ui_is_not_hidden_by_the_old_okx_pending_guard():
+    from pathlib import Path
+    from dashboard_react import server
+    html = (Path(server.ROOT) / "dashboard_react" / "index.html").read_text(encoding="utf-8")
+    assert "function TabAITradeDesk({crypto=false})" in html
+    assert "AI Crypto Trade Desk is unavailable until IBKR crypto market data" not in html
+    assert "AI Crypto Trade Desk', sub:'IBKR-only · candidate review · human control'" in html
+
+
+def test_crypto_screener_default_anchor_uses_new_york_time():
+    from pathlib import Path
+    from dashboard_react import server
+    html = (Path(server.ROOT) / "dashboard_react" / "index.html").read_text(encoding="utf-8")
+    assert "const newYorkDateKey = () =>" in html
+    assert "timeZone:'America/New_York'" in html
+    assert "const todayKey = newYorkDateKey();" in html

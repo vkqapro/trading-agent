@@ -108,10 +108,12 @@ class MarketScreenerTests(TestCase):
             entry_day_partial=False,
             intraday_bars=_intraday([
                 {"date": "2026-07-06T09:45:00-04:00", "high": 105.2, "low": 104.0},
-                {"date": "2026-07-06T11:30:00-04:00", "high": 101.0, "low": 97.5},
+                {"date": "2026-07-06T11:30:00-04:00", "high": 101.0, "low": 97.5, "close": 99.25},
             ]),
         )
 
+        self.assertEqual(lifecycle["scan_5m_close"], 99.25)
+        self.assertEqual(lifecycle["scan_5m_as_of"], "2026-07-06T11:30:00-04:00")
         self.assertEqual(lifecycle["chronology_event"], "ENTRY_FIRST")
         self.assertEqual(lifecycle["lifecycle_status"], "ENTRY_TRIGGERED")
         self.assertTrue(lifecycle["entry_triggered"])
@@ -533,6 +535,18 @@ class MarketScreenerTests(TestCase):
         self.assertEqual(result["anchor_status"], "MISSING")
         self.assertEqual(result["latest_available_date"], "2026-02-14")
         self.assertEqual(result["anchor_warnings"][0]["reason"], "anchor_data_unavailable")
+
+    def test_crypto_missing_anchor_identifies_ibkr_daily_bar(self) -> None:
+        rows = [
+            {"date": "2026-12-18", "open": 20.0, "high": 20.5, "low": 19.5, "close": 20.0, "volume": 1_500_000}
+        ] * 45
+        result = run_market_screener(
+            symbols=["BTC-USD@PAXOS:1"],
+            bars_loader=lambda _symbol, _timeframe: pd.DataFrame(rows),
+            watchlist={},
+            params=ScreenerParams(asset_class="crypto", anchor_date="2026-12-20"),
+        )
+        self.assertIn("No IBKR crypto daily bar", result["anchor_message"])
 
     def test_prb1_rejects_a_downward_approach_to_resistance(self) -> None:
         rows = [

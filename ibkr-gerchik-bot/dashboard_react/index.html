@@ -126,6 +126,11 @@ const themedColor = (value, fallback) => {
   return mapped ? C[mapped] : (value || fallback);
 };
 const API = `${window.location.origin}/api`;
+const newYorkDateKey = () => {
+  const parts = new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+  const value = type => parts.find(part=>part.type===type)?.value || '';
+  return `${value('year')}-${value('month')}-${value('day')}`;
+};
 const S = {
   input: {background:R('#000',0.18), color:C.onSurf, border:`1px solid ${R(C.outline,0.28)}`, borderRadius:6, padding:'8px 10px', fontSize:12, outline:'none'},
   secondaryBtn: {background:R(C.cyan,0.08), color:C.cyan, border:`1px solid ${R(C.cyan,0.35)}`, borderRadius:6, padding:'8px 11px', fontSize:11, fontWeight:700, letterSpacing:'.04em', cursor:'pointer'},
@@ -4569,7 +4574,7 @@ function OrdersPnlChart({rows=[]}) {
 }
 
 function TabInefficiencyReclaim({refreshKey=0}) {
-  const todayKey = (isCrypto ? new Date() : new Date(Date.now() - new Date().getTimezoneOffset()*60000)).toISOString().slice(0,10);
+  const todayKey = newYorkDateKey();
   const empty = {signals:[],rejected:[],reason_counts:{},data_readiness:{},active_setups:[],signals_found:0,universe_size:0,anchor_date:todayKey,idle:true,strategy_enabled:false,analysis_only:true};
   const [data,setData]=useState(empty);
   const [anchorDate,setAnchorDate]=useState(todayKey);
@@ -4896,7 +4901,7 @@ function TabMarketScreener({refreshKey=0,asset='stock'}) {
   const isCrypto = asset === 'crypto';
   const assetLabel = isCrypto ? 'Crypto' : 'Stock';
   const screenerApi = isCrypto ? `${API}/ibkr-crypto/market-screener` : `${API}/market-screener`;
-  const todayKey = new Date(Date.now() - new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+  const todayKey = newYorkDateKey();
   const emptyScreener = {asset_class:asset,signals:[],rejected:[],near_misses:[],reason_counts:{},reason_log:[],signals_found:0,universe_size:0,timeframe:'1D',anchor_date:todayKey,idle:true};
   const [data,setData]=useState(emptyScreener);
   const [scanUniverse,setScanUniverse]=useState('ALL_UNIVERSE');
@@ -7471,7 +7476,8 @@ const deskWarningLabel = (warning) => ({
   existing_order:'EXISTING ORDER', radar_conflict:'RADAR CONFLICT', data_quality:'DATA QUALITY'
 }[String(warning||'').toLowerCase()] || String(warning||'').replaceAll('_',' ').toUpperCase());
 function HermesOpinion({review,expanded=false}){
-  if(review?.model_provider!=='Hermes · trading-analyst'||!Number.isInteger(review.rating)) return null;
+  const modelProvider = String(review?.model_provider || '').replaceAll('Â·', '·');
+  if(modelProvider!=='Hermes · trading-analyst'||!Number.isInteger(review.rating)) return null;
   return <div style={{marginTop:8,fontSize:12,lineHeight:1.5,overflowWrap:'anywhere'}}>
     <b style={{color:C.ocean}}>HERMES · {review.rating}/100 · advisory</b>
     {review.review_block&&<div style={{color:C.lemon}}>{String(review.review_block)} · {String(review.evidence?.preview||'')}</div>}
@@ -7494,8 +7500,12 @@ const hermesReviewColumns = {
 function tradeDeskBoardStatus(proposal) {
   if (proposal.board_column) return proposal.board_column;
   const review = proposal.ai_review;
+  // Older Hermes reviews were persisted with a mojibake middle-dot in the
+  // model label. Normalize it so their advisory verdict still projects into
+  // the correct Kanban lane without changing the human lifecycle status.
+  const modelProvider = String(review?.model_provider || '').replaceAll('Â·', '·');
   if (proposal.status === 'DISCOVERED' && !proposal.hermes_review_pending && proposal.ai_review_status === 'COMPLETED' &&
-      review?.model_provider === 'Hermes · trading-analyst') {
+      modelProvider === 'Hermes · trading-analyst') {
     return hermesReviewColumns[review.review_result] || proposal.status;
   }
   return proposal.status;
@@ -7612,7 +7622,6 @@ const TradeDeskManualSetup = ({detail,source,edit,setEdit,previewValues,busy,act
 };
 
 function TabAITradeDesk({crypto=false}){
-  if(crypto) return <div role="status" style={{padding:20,color:C.lemon,border:'1px solid '+R(C.lemon,0.35)}}>IBKR-only mode · AI Crypto Trade Desk is unavailable until IBKR crypto market data and paper execution are connected. Earlier OKX candidates are not used.</div>;
   const deskApi=crypto?'/api/ai-crypto-trade-desk':'/api/ai-trade-desk';
   const [items,setItems] = React.useState([]);
   const [selected,setSelected] = React.useState(null);
@@ -7670,7 +7679,7 @@ function TabAITradeDesk({crypto=false}){
   const hermesUrl=deskApi+'/hermes-review';
   const [hermes,setHermes]=React.useState(null);
   const reviewing=hermes?.status==='RUNNING';
-  const pendingReviews=items.filter(p=>crypto?p.hermes_review_pending:(p.status==='DISCOVERED'&&p.ai_review_status!=='COMPLETED')).length;
+  const pendingReviews=items.filter(p=>p.hermes_review_pending).length;
   const startHermes=async()=>{
     if(!window.confirm((crypto?'Review active crypto cards with new observations':'Review all unreviewed DISCOVERED cards')+' across filters ('+pendingReviews+' currently)? Scanner data will go to the configured Hermes trading-analyst model. No human status changes or orders.')) return;
     const job=await act(hermesUrl,{method:'POST'});
@@ -7725,9 +7734,8 @@ function TabAITradeDesk({crypto=false}){
   };
   const submitScan = async(type, body={}) => { setScanBusy(true); setScanNotice(''); try { const r=await fetch(deskApi+'/scans/'+type,{method:'POST',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify(body)}); const j=await r.json(); if(!r.ok) throw new Error(j.detail||'Scan request failed'); const poll=async()=>{ const s=await fetch(deskApi+'/scans/'+j.scan_id).then(x=>x.json()); setScanRuns(prev=>[s,...prev.filter(item=>item.scan_id!==s.scan_id)]); if(['QUEUED','RUNNING','CANCEL_REQUESTED'].includes(s.status)){setTimeout(poll,800);} else {setScanBusy(false);setScanNotice(s.status==='REVIEW_PENDING'?'Review pending: candidates are prepared for an external GPT review. Use RUN HERMES REVIEW for Hermes.':`${s.job_type||type}: ${s.status}`);await load();} }; await poll(); } catch(e){setScanBusy(false);setScanNotice(e.message);} };
   const waitForPlacedOrder = async(requestId, proposalId) => { for(let attempt=0;attempt<20;attempt+=1){ try { const trades=await fetch('/api/trades').then(r=>r.json()); const request=(trades.order_requests||[]).find(item=>String(item.id)===String(requestId)); if(request && ['done','simulated','rejected','error','reconciliation_required'].includes(String(request.status||'').toLowerCase())){ await load(); if(selected===proposalId){ const d=await fetch(deskApi+'/proposals/'+proposalId).then(r=>r.json()); setDetail(d); } return request; } } catch(error) { /* The worker may still be processing; keep the request visible. */ } await new Promise(resolve=>setTimeout(resolve,750)); } await load(); return null; };
-   const visibleItems = showHistorical ? items : items.filter(p => p.board_column ? p.board_column !== 'HISTORICAL' : p.kanban_projection !== 'HISTORICAL_ARCHIVED');
-   const filtered = visibleItems.filter(p => !query || [p.symbol,p.strategy,p.direction,p.status,tradeDeskBoardStatus(p),p.source_scan_id,p.opportunity_id].join(' ').toLowerCase().includes(query.toLowerCase()));
-  const columns = [{id:'DISCOVERED',statuses:['DISCOVERED'],label:'DISCOVERED',hint:'Authoritative scanner candidates'}, {id:'UNDER_REVIEW',statuses:['UNDER_REVIEW'],label:'UNDER REVIEW',hint:'Awaiting or undergoing human review'}, {id:'READY',statuses:['READY','HUMAN_REVIEWED_BLOCKED'],label:'READY',hint:'Hermes-approved or human-reviewed cards. Trading requires human review.'}, {id:'INVALIDATED',statuses:['INVALIDATED'],label:'INVALIDATED',hint:'Hermes-rejected or manually invalidated cards'}, ...(showHistorical?[{id:'HISTORICAL',statuses:['HISTORICAL','APPROVED','SUBMITTED','FILLED','CANCELLED','EXPIRED','REJECTED'],label:'HISTORICAL',hint:'Archived proposals and cards moved here'}]:[])];
+  const boardColumns = [{id:'DISCOVERED',statuses:['DISCOVERED'],label:'DISCOVERED',hint:'Authoritative scanner candidates'}, {id:'UNDER_REVIEW',statuses:['UNDER_REVIEW'],label:'UNDER REVIEW',hint:'Awaiting or undergoing human review'}, {id:'READY',statuses:['READY','HUMAN_REVIEWED_BLOCKED'],label:'READY',hint:'Hermes-approved or human-reviewed cards. Trading requires human review.'}, {id:'INVALIDATED',statuses:['INVALIDATED'],label:'INVALIDATED',hint:'Hermes-rejected or manually invalidated cards'}, {id:'HISTORICAL',statuses:['HISTORICAL','APPROVED','SUBMITTED','FILLED','CANCELLED','EXPIRED','REJECTED'],label:'HISTORICAL',hint:'Archived proposals and cards moved here'}];
+  const columns = showHistorical ? boardColumns : boardColumns.filter(column=>column.id!=='HISTORICAL');
   const transition = (id,status,reason='') => act(deskApi+'/proposals/'+id+'/status',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({status,reason})});
   const [draggingCard,setDraggingCard] = React.useState(null);
   const [dropColumn,setDropColumn] = React.useState(null);
@@ -7747,14 +7755,15 @@ function TabAITradeDesk({crypto=false}){
     event.dataTransfer.dropEffect = 'move';
     setDropColumn(column);
   };
+  const moveCard = (id,column) => act(deskApi+'/proposals/'+encodeURIComponent(id)+'/board-column',{
+    method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({column}),
+  });
   const dropCard = async (event, column) => {
     event.preventDefault();
     const id = event.dataTransfer.getData('text/plain');
     endCardDrag();
     if(busy || !draggingCard || draggingCard.id!==id || draggingCard.column===column) return;
-    await act(deskApi+'/proposals/'+encodeURIComponent(id)+'/board-column',{
-      method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({column}),
-    });
+    await moveCard(id,column);
   };
   const startReview = proposal => transition(proposal.proposal_id,'UNDER_REVIEW','Human started review from the Kanban card.');
   const runAiReviewForCard = async proposal => { if(crypto) return startCryptoCardHermes(proposal.proposal_id); const result=await act(deskApi+'/proposals/'+proposal.proposal_id+'/ai-review/prepare',{method:'POST'}); if(result?.review_payload) setNotice('AI review payload prepared for the authenticated review operator.'); };
@@ -7763,7 +7772,46 @@ function TabAITradeDesk({crypto=false}){
     if(check.eligible){ transition(proposal.proposal_id,'READY','Human marked the current source-verified setup READY from the Kanban card.'); return; }
     setReadyBlockPrompt({...check,proposal_id:proposal.proposal_id});
   };
-  const rejectProposal = proposal => act(deskApi+'/proposals/'+proposal.proposal_id+'/reject',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({reason:'Human rejected from the Kanban card.'})});
+  const rejectUrl = proposal => deskApi+'/proposals/'+encodeURIComponent(proposal.proposal_id)+'/reject';
+  const rejectOptions = reason => ({method:'POST',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify({reason})});
+  const rejectProposal = proposal => act(rejectUrl(proposal),rejectOptions('Human rejected from the Kanban card.'));
+  const canRejectInvalidated = p => tradeDeskBoardStatus(p)==='INVALIDATED' &&
+    ['DISCOVERED','UNDER_REVIEW','HUMAN_REVIEWED_BLOCKED','READY'].includes(p.status);
+  const [rejectSummary,setRejectSummary] = React.useState('');
+  const rejectAllInvalidated = async () => {
+    if(busy || reviewing || scanBusy) return;
+    if(!invalidatedItems.length){
+      setRejectSummary('No INVALIDATED cards are visible with the current filter.');
+      return;
+    }
+    const names = rejectable.map(p=>p.symbol+' '+p.strategy).join(', ');
+    const alreadyRejected = invalidatedItems.length-rejectable.length;
+    if(!window.confirm(`Reject all ${invalidatedItems.length} cards in INVALIDATED${query?' matching the current filter':''}?\n\n${names || 'All cards are already rejected'}\n\nAlready rejected: ${alreadyRejected}. New rejections: ${rejectable.length}.\nRejected cards move to Historical. This cannot be undone. Orders are unchanged.`)) return;
+    setBusy(true);
+    setRejectSummary('Rejecting…');
+    let rejected=0;
+    const skipped=[], failed=[];
+    try {
+      for(const card of rejectable){
+        try {
+          const detailResponse=await fetch(deskApi+'/proposals/'+encodeURIComponent(card.proposal_id),{cache:'no-store'});
+          if(!detailResponse.ok) throw new Error('Refresh failed');
+          const {proposal:current}=await detailResponse.json();
+          if(current?.proposal_id!==card.proposal_id || !canRejectInvalidated(current) ||
+             current.status!==card.status || current.revision!==card.revision ||
+             current.updated_at!==card.updated_at || current.observation_count!==card.observation_count){
+            skipped.push(card.symbol);
+            continue;
+          }
+          const response=await fetch(rejectUrl(card),rejectOptions('Human rejected all visible INVALIDATED cards.'));
+          if(!response.ok || (await response.json()).proposal?.status!=='REJECTED') throw new Error('Reject unconfirmed');
+          rejected++;
+        } catch { failed.push(card.symbol); }
+      }
+      await load();
+      setRejectSummary([`Rejected ${rejected}/${rejectable.length}`,alreadyRejected?`Already rejected: ${alreadyRejected}`:'',skipped.length?'Changed: '+skipped.join(', '):'',failed.length?'Unconfirmed: '+failed.join(', '):''].filter(Boolean).join(' · '));
+    } finally { setBusy(false); }
+  };
   const requestReady = () => {
     if(!detail?.proposal) return;
     requestReadyForProposal(detail.proposal);
@@ -7813,6 +7861,17 @@ function TabAITradeDesk({crypto=false}){
   },[chartBars,chartSource.signal?.signal_bar_date]);
   const strategyOverlay = showStrategy||showStrategy2 ? [showStrategy?sliceOverlayPoints(buildBmsbStrategyOverlay(chartBarsForSignal),9999):null,showStrategy2?sliceOverlayPoints(buildBmsbStrategy2Overlay(chartBarsForSignal),9999):null].filter(Boolean) : null;
   const gaussianOverlay = (showGaussian||showGaussianSignals) ? (()=>{const full=buildGaussianChannelOverlay(chartBarsForSignal); return full?{...full,showChannel:showGaussian,showSignals:showGaussianSignals}:null;})() : null;
+  const visibleItems = showHistorical ? items : items.filter(p => p.board_column ? p.board_column !== 'HISTORICAL' : p.kanban_projection !== 'HISTORICAL_ARCHIVED');
+  const filtered = visibleItems.filter(p => !query || [p.symbol,p.strategy,p.direction,p.status,tradeDeskBoardStatus(p),p.source_scan_id,p.opportunity_id].join(' ').toLowerCase().includes(query.toLowerCase()));
+  const invalidatedItems = filtered.filter(p => tradeDeskBoardStatus(p)==='INVALIDATED');
+  const rejectable = filtered.filter(canRejectInvalidated);
+  const detailIndex = selected ? filtered.findIndex(p => p.proposal_id === selected) : -1;
+  const detailWorkflowState = detail?.proposal ? (tradeDeskBoardStatus(detail.proposal) || 'DISCOVERED') : 'DISCOVERED';
+  const detailColumn = boardColumns.find(column=>column.statuses.includes(detailWorkflowState))?.id || detailWorkflowState;
+  const navigateDetail = delta => {
+    const next = detailIndex + delta;
+    if(next >= 0 && next < filtered.length) setSelected(filtered[next].proposal_id);
+  };
   return <div style={{padding:'4px 0 36px'}}>
     <section className="trade-desk-toolbar" aria-label="Candidate management">
       <div className="trade-desk-toolbar__steps">
@@ -7869,7 +7928,12 @@ function TabAITradeDesk({crypto=false}){
       <div className={'trade-desk-board'+(showHistorical?' trade-desk-board--historical':'')}>
         {columns.map(col=><div key={col.id} className="trade-desk-lane" onDragOver={event=>dragOverColumn(event,col.id)} onDragLeave={event=>{if(!event.currentTarget.contains(event.relatedTarget)) setDropColumn(current=>current===col.id?null:current);}} onDrop={event=>dropCard(event,col.id)} style={{background:R(C.surf,0.32),border:`1px solid ${dropColumn===col.id?C.ocean:R(C.outline,0.2)}`}}>
           <div className="trade-desk-lane__header">
-          <div style={{display:'flex',justifyContent:'space-between',alignItems:'baseline',borderBottom:`1px solid ${R(C.outline,0.18)}`,padding:'5px 3px 10px',marginBottom:10}}><b style={{fontFamily:"'JetBrains Mono',monospace",fontSize:11,letterSpacing:'.1em',color:deskStatusColor(col.id)}}>{col.label}</b><span style={{fontFamily:"'JetBrains Mono',monospace",fontSize:11,color:C.onVar}}>{filtered.filter(p=>col.statuses.includes(tradeDeskBoardStatus(p))).length}</span></div>
+          <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',gap:6,flexWrap:'wrap',borderBottom:`1px solid ${R(C.outline,0.18)}`,padding:'5px 3px 10px',marginBottom:10}}><b style={{fontFamily:"'JetBrains Mono',monospace",fontSize:11,letterSpacing:'.1em',color:deskStatusColor(col.id)}}>{col.label}</b>
+            {col.id==='INVALIDATED'&&<button type="button" style={{...S.dangerBtn,padding:'5px 8px',marginLeft:'auto'}}
+              disabled={busy||scanBusy||reviewing} onClick={rejectAllInvalidated}
+              title="Reject all eligible cards shown in this column">REJECT ALL</button>}
+            <span style={{fontFamily:"'JetBrains Mono',monospace",fontSize:11,color:C.onVar}}>{filtered.filter(p=>col.statuses.includes(tradeDeskBoardStatus(p))).length}</span></div>
+          {col.id==='INVALIDATED'&&rejectSummary&&<div role="status" style={{fontSize:11,color:C.onVar,marginBottom:8}}>{rejectSummary}</div>}
           <div style={{fontSize:11,color:C.muted,margin:'0 3px 11px',lineHeight:1.4}}>{col.hint}</div>
           </div>
           <div className="trade-desk-lane__cards">
@@ -7879,7 +7943,18 @@ function TabAITradeDesk({crypto=false}){
       </div>
     </div>
      {detail && detail.proposal && <div onClick={closeDetail} style={{position:'fixed',inset:0,zIndex:30,width:'100vw',height:'100vh',maxHeight:'100dvh',background:'rgba(0,0,0,.72)',display:'flex',alignItems:'stretch',overflow:'hidden'}}><div className="trade-desk-detail__surface" onClick={e=>e.stopPropagation()} style={{width:'100%',height:'100%',minHeight:'100dvh',overflowY:'auto',background:C.bg,padding:'clamp(14px,2vw,28px)',display:'flex',flexDirection:'column'}}>
-      <div className="trade-desk-detail__header" style={{display:'flex',justifyContent:'space-between',alignItems:'flex-start',gap:16,position:'sticky',top:0,zIndex:2,paddingBottom:12,background:C.bg}}><div style={{minWidth:0}}><div style={{fontSize:11,color:C.ocean,letterSpacing:1.4}}>PROPOSAL DETAIL</div><h2 style={{margin:'6px 0',fontSize:27}}>{detail.proposal.symbol} <span style={{fontSize:13,color:detail.proposal.direction==='LONG'?C.lime:C.chartDown2}}>{detail.proposal.direction}</span></h2><div style={{display:'flex',alignItems:'center',gap:8,flexWrap:'wrap',fontSize:12,color:C.muted}}><span>{detail.proposal.strategy}</span>{detail.proposal.status!=='HUMAN_REVIEWED_BLOCKED'&&<Pill text={detail.proposal.status} color={deskStatusColor(detail.proposal.status)}/>}<Pill text={`AI ${detail.proposal.ai_review_status||'NOT_REVIEWED'}`} color={detail.proposal.ai_review_status==='COMPLETED'?C.lime:C.ocean}/><span>REV {detail.proposal.revision}</span></div></div><button onClick={closeDetail} style={S.iconBtn} title="Close detail" aria-label="Close proposal detail">×</button></div>
+      <div className="trade-desk-detail__header" style={{display:'flex',justifyContent:'space-between',alignItems:'flex-start',flexWrap:'wrap',gap:12,position:'sticky',top:0,zIndex:2,paddingBottom:12,background:C.bg}}><div style={{minWidth:0}}><div style={{fontSize:11,color:C.ocean,letterSpacing:1.4}}>PROPOSAL DETAIL</div><h2 style={{margin:'6px 0',fontSize:27}}>{detail.proposal.symbol} <span style={{fontSize:13,color:detail.proposal.direction==='LONG'?C.lime:C.chartDown2}}>{detail.proposal.direction}</span></h2><div style={{display:'flex',alignItems:'center',gap:8,flexWrap:'wrap',fontSize:12,color:C.muted}}><span>{detail.proposal.strategy}</span><Pill text={detailWorkflowState} color={deskStatusColor(detailWorkflowState)}/><Pill text={`AI ${detail.proposal.ai_review_status||'NOT_REVIEWED'}`} color={detail.proposal.ai_review_status==='COMPLETED'?C.lime:C.ocean}/><span>REV {detail.proposal.revision}</span></div></div>
+        <div style={{display:'flex',alignItems:'center',flexWrap:'wrap',gap:8}}>
+          <select aria-label="Move card to column" title="Move card to column" value={detailColumn}
+            disabled={busy||orderBusy||selected!==detail.proposal.proposal_id}
+            onChange={event=>moveCard(detail.proposal.proposal_id,event.target.value)}
+            style={{...S.input,width:'auto',height:34,fontSize:11,fontWeight:700,color:deskStatusColor(detailColumn)}}>
+            {boardColumns.map(column=><option key={column.id} value={column.id}>{column.label}</option>)}
+          </select>
+          <button onClick={()=>navigateDetail(-1)} disabled={busy||orderBusy||detailIndex<=0} style={S.secondaryBtn} title="Previous card" aria-label="Previous card">← PREVIOUS</button><button onClick={()=>navigateDetail(1)} disabled={busy||orderBusy||detailIndex<0||detailIndex>=filtered.length-1} style={S.secondaryBtn} title="Next card" aria-label="Next card">NEXT →</button><button onClick={closeDetail} style={S.iconBtn} title="Close detail" aria-label="Close proposal detail">×</button>
+        </div>
+        {notice&&<div role="status" style={{width:'100%',fontSize:12,color:C.onVar}}>{notice}</div>}
+      </div>
       {detail.proposal.hermes_review_pending&&<div style={{marginTop:8,padding:10,border:'1px solid '+R(C.lemon,0.3),color:C.lemon,fontSize:11}}>NEW OBSERVATION · HERMES REVIEW PENDING.{detail.proposal.ai_review?.review_result?' The opinion below describes a previous observation.':''}</div>}
       <HermesOpinion review={detail.proposal.ai_review} expanded/>
        <details style={{marginTop:8,border:'1px solid '+C.border,background:'rgba(255,255,255,.025)',fontSize:12}}><summary style={{cursor:'pointer',padding:'11px 12px',fontWeight:700,color:C.onSurf}}>SOURCE INTEGRITY <span style={{fontWeight:400,color:C.muted}}>· verify scanner provenance and reviewed observation</span></summary><div style={{padding:'0 12px 12px'}}><div style={{color:C.muted,marginTop:7}}>Scanner: {detail.proposal.scanner_status} · lifecycle: {detail.proposal.scanner_lifecycle} · AI review: {detail.proposal.ai_review_status||'NOT_REVIEWED'}</div><div style={{color:C.muted,marginTop:4}}>Source run: {detail.proposal.source_scan_id||'—'} · timestamp: {detail.proposal.source_timestamp||'—'}</div><div style={{color:C.muted,marginTop:4}}>Authoritative signal: Entry {deskNumber(source.entry??source.planned_entry??detail.proposal.entry)} · Stop {deskNumber(source.stop??detail.proposal.stop)} · Target {deskNumber(source.target??detail.proposal.target)} · R:R {deskNumber(source.rr??detail.proposal.rr,2)} · source quantity {source.position_size??'—'} · effective quantity {detail.proposal.quantity}</div></div></details>
@@ -7981,7 +8056,7 @@ const PAGE_META = {
   screener:  {title:'Market Screener Stocks', sub:'LP1 / LP2 / PRB1 / PRB2 patterns · saved stock OHLCV · IBKR paper flow', crumb:'Screener Stocks'},
   radar:     {title:'Trend Radar',              sub:'Deterministic daily trend discovery · ranked market candidates · read-only', crumb:'Trend Radar'},
   crypto_trade_radar:{title:'Crypto Trade Radar',sub:'OKX Demo account instruments · confirmed UTC candles · read-only discovery',crumb:'Crypto Trade Radar'},
-  crypto_screener:{title:'Market Screener Crypto',sub:'IBKR-only · crypto data integration pending',crumb:'Screener Crypto'},
+  crypto_screener:{title:'Market Screener Crypto',sub:'IBKR-only · historical screener · read-only',crumb:'Screener Crypto'},
   irs:       {title:'Inefficiency Reclaim',   sub:'1H displacement · 15m reclaim · deterministic paper controls', crumb:'IRS'},
   intraday:  {title:'Intraday Monitor',       sub:'Live decision loop · paper execution', crumb:'Intraday'},
   strategy:  {title:'Strategy Monitor',       sub:'BMSB weekly EMA/SMA cross scanner', crumb:'Strategy'},
@@ -7991,7 +8066,7 @@ const PAGE_META = {
   trades:    {title:'Trades & Positions',     sub:'Open paper positions and trade journal', crumb:'Trades'},
   forecast:  {title:'Risk Forecast Calculator',sub:'Scenario-only · replays saved data · no live orders', crumb:'Forecast'},
   ai_trade_desk:{title:'AI Trade Desk',          sub:'Candidate review · deterministic risk · human approval only', crumb:'AI Trade Desk'},
-  ai_crypto_trade_desk:{title:'AI Crypto Trade Desk', sub:'IBKR-only · integration pending', crumb:'AI Crypto Trade Desk'},
+  ai_crypto_trade_desk:{title:'AI Crypto Trade Desk', sub:'IBKR-only · candidate review · human control', crumb:'AI Crypto Trade Desk'},
   reports:   {title:'Reports',               sub:'Generated session workbooks', crumb:'Reports'},
   decision_lab:{title:'Decision Lab',        sub:'LLM decisions Â· deterministic risk Â· isolated paper evidence', crumb:'Decision Lab'},
 };
