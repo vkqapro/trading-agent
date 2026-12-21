@@ -84,9 +84,9 @@
     "semantic_hash": ""
   },
   "dashboard_react/server.py": {
-    "mtime": 1797710265.2433937,
-    "seen": 1797710432.906378,
-    "ast_hash": "9a1e1721377a17959504fedf78338864",
+    "mtime": 1797712839.7678697,
+    "seen": 1797712981.0537577,
+    "ast_hash": "5d91bba6ea3f62eb48611584c7fe3764",
     "semantic_hash": ""
   },
   "design_handoff/trading-bot-dashboard/project/ibkr-gerchik-bot/dashboard/app.py": {
@@ -156,9 +156,9 @@
     "semantic_hash": "a47f92efff8d7a388062745b50785c68"
   },
   "memory/order_requests.json": {
-    "mtime": 1797711703.969661,
-    "seen": 1797711709.4684634,
-    "ast_hash": "8f49a1dd0dc71dbd9385c6af9069abca",
+    "mtime": 1797714917.5163586,
+    "seen": 1797714920.555929,
+    "ast_hash": "f0fd12a9b3ead6a7ce0d08227146278d",
     "semantic_hash": ""
   },
   "migrations/001_inefficiency_reclaim_down.sql": {
@@ -1134,9 +1134,9 @@
     "semantic_hash": ""
   },
   "dashboard_react/index.html": {
-    "mtime": 1797711649.2396152,
-    "seen": 1797711709.5924993,
-    "ast_hash": "f198f8783d1fc78ad88f80510641fb59",
+    "mtime": 1797714843.6563442,
+    "seen": 1797714920.6888669,
+    "ast_hash": "a1d754b76b31ab6e2aab48fb2e8c63f1",
     "semantic_hash": ""
   },
   "design_handoff/trading-bot-dashboard/README.md": {
@@ -1170,9 +1170,9 @@
     "semantic_hash": ""
   },
   "memory/TRADE_LOG.md": {
-    "mtime": 1797628204.6475701,
-    "seen": 1797702408.422313,
-    "ast_hash": "d7eab9f9dbd2d74cb99abac29e2a9fff",
+    "mtime": 1797714294.9793797,
+    "seen": 1797714675.1178217,
+    "ast_hash": "78f10109f17103384210df5b10259192",
     "semantic_hash": ""
   },
   "memory/TRADING_STRATEGY.md": {
@@ -1872,9 +1872,9 @@
     "semantic_hash": ""
   },
   "tests/test_unified_stack_lifecycle.py": {
-    "mtime": 1792694030.19115,
-    "seen": 1792694085.633178,
-    "ast_hash": "25240cf6a60a5a020f492ffea0fe1b5c",
+    "mtime": 1797714683.0646594,
+    "seen": 1797714752.249609,
+    "ast_hash": "68842aa5836613b3053dda718f08e617",
     "semantic_hash": ""
   },
   "docs/UNIFIED_DASHBOARD_STACK_IMPLEMENTATION_REPORT.md": {
@@ -4686,15 +4686,15 @@
     "semantic_hash": ""
   },
   "src/decision/ai_trade_desk.py": {
-    "mtime": 1797710263.9141862,
-    "seen": 1797710432.922571,
-    "ast_hash": "e9071d57bfaa39c6fddfe48a5b2b54ad",
+    "mtime": 1797714067.122964,
+    "seen": 1797714142.0735242,
+    "ast_hash": "c4a48784859ea8d304b13ad402fa034b",
     "semantic_hash": ""
   },
   "tests/test_ai_trade_desk.py": {
-    "mtime": 1792690730.394403,
-    "seen": 1792690795.9094014,
-    "ast_hash": "39ffd647cfeb6efcbd4e1d7c1ac5e3d7",
+    "mtime": 1797714067.1249652,
+    "seen": 1797714142.1323447,
+    "ast_hash": "1c2179672a10c1e0895ff595a65a3ebe",
     "semantic_hash": ""
   },
   "docs/chatgpt-integration-audit/07-AI-TRADE-DESK.md": {

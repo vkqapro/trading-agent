@@ -163,7 +163,7 @@ def test_trade_desk_place_uses_two_step_ready_lane_proposal_flow():
 def test_trade_desk_cards_expose_existing_review_and_reject_actions():
     dashboard = _text("dashboard_react/index.html")
 
-    assert "const TradeDeskCard = ({proposal,onOpen,onPlace,onStartReview,onReject,onRunReview,onMarkReady})" in dashboard
+    assert "const TradeDeskCard = ({proposal,onOpen,onPlace,onStartReview,onReject," in dashboard
     assert "START REVIEW" in dashboard
     assert "REJECT" in dashboard
     assert "onStartReview(proposal)" in dashboard
@@ -178,7 +178,8 @@ def test_trade_desk_under_review_cards_expose_review_and_ready_actions():
     dashboard = _text("dashboard_react/index.html")
 
     assert "onRunReview,onMarkReady" in dashboard
-    assert "proposal.status==='UNDER_REVIEW'&&<><button type=\"button\"" in dashboard
+    assert "const showReviewActions = inReadyColumn || proposal.status === 'UNDER_REVIEW';" in dashboard
+    assert "showReviewActions&&<><button" in dashboard
     assert ">RUN AI REVIEW</button>" in dashboard
     assert ">MARK READY</button>" in dashboard
     assert "const runAiReviewForCard = async proposal" in dashboard
@@ -196,7 +197,7 @@ def test_trade_desk_archives_only_after_worker_submission():
     assert '"SUBMITTED", "INVALIDATED", "REJECTED"' in store
     assert "waitForPlacedOrder" in dashboard
     assert "SHOW HISTORICAL" in dashboard
-    assert "id:'HISTORICAL',statuses:['APPROVED','SUBMITTED','FILLED','CANCELLED','EXPIRED','REJECTED']" in dashboard
+    assert "id:'HISTORICAL',statuses:['HISTORICAL','APPROVED','SUBMITTED','FILLED','CANCELLED','EXPIRED','REJECTED']" in dashboard
 
 
 def test_trade_desk_ready_lane_hides_human_reviewed_blocked_card_badge():

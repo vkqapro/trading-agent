@@ -559,8 +559,8 @@ class IBKRClient:
         if provider in self._crypto_historical_blocked_providers:
             LOGGER.info("Skipping crypto historical request for provider=%s after IBKR permission denial.", provider)
             return util.df([])
-        bar_settings = {"1D": ("2 Y", "1 day"), "4H": ("180 D", "4 hours"), "1H": ("90 D", "1 hour"), "5m": ("5 D", "5 mins")}
-        duration, bar_size = bar_settings.get(str(timeframe).upper(), ("2 Y", "1 day"))
+        bar_settings = {"1D": ("5 Y", "1 day"), "4H": ("180 D", "4 hours"), "1H": ("90 D", "1 hour"), "5M": ("5 D", "5 mins")}
+        duration, bar_size = bar_settings.get(str(timeframe).upper(), ("5 Y", "1 day"))
         contract = Crypto(str(contract_data["symbol"]), provider, str(contract_data.get("currency") or "USD"))
         contract.conId = int(contract_data.get("conId") or 0)
         # IBKR crypto historical data uses the aggregated-trades feed; the

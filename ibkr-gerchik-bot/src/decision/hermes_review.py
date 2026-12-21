@@ -115,7 +115,8 @@ def review_batch(rows, progress):
 
 
 class HermesReview:
-    def __init__(self):
+    def __init__(self, crypto_evidence=None):
+        self.crypto_evidence = crypto_evidence
         self.lock = threading.Lock()
         self.progress = {"status": "IDLE"}
 
@@ -127,11 +128,27 @@ class HermesReview:
         with self.lock:
             self.progress.update(fields)
 
-    def start(self, store):
+    def start(self, store, proposal_id=None):
         with self.lock:
             if self.progress["status"] == "RUNNING":
+                if proposal_id:
+                    raise ValueError("Hermes review is already running")
                 return dict(self.progress)
-            cards = [p for p in store.list(status="DISCOVERED") if p["ai_review_status"] != "COMPLETED"]
+            if proposal_id:
+                card = store.get(proposal_id)
+                if card is None:
+                    raise KeyError("proposal_not_found")
+                if card["status"] not in {"DISCOVERED", "UNDER_REVIEW", "HUMAN_REVIEWED_BLOCKED", "READY"}:
+                    raise ValueError("Only active proposals can be reviewed")
+                observation = store.latest_reviewable_observation(proposal_id)
+                if any(item.get("reviewed_observation_id") == observation["observation_id"] for item in store.review_history(proposal_id)):
+                    raise ValueError("Latest observation was already reviewed; import a newer scan first")
+                cards = [card]
+            else:
+                if self.crypto_evidence:
+                    cards = [p for p in store.list() if store.crypto_hermes_review_pending(p)]
+                else:
+                    cards = [p for p in store.list(status="DISCOVERED") if p["ai_review_status"] != "COMPLETED"]
             self.progress = dict(status="RUNNING" if cards else "EMPTY", total=len(cards),
                                  published=0, failed=0, errors=[])
             if cards:
@@ -148,15 +165,22 @@ class HermesReview:
                     self.update(stage="MCP", symbol=symbol)
                     try:
                         payload = store.direct_review_payload(card["proposal_id"])
-                        if payload["human_status"] != "DISCOVERED":
+                        if payload["human_status"] != card["status"]:
                             raise ValueError("Status changed")
                         if symbol not in cache:
-                            cache[symbol] = asyncio.run(evidence(symbol))
+                            cache[symbol] = (self.crypto_evidence(symbol) if self.crypto_evidence
+                                             else asyncio.run(evidence(symbol)))
                         context = cache[symbol]
                         source = payload["source"]
-                        gate = store.ready_transition_check(card)
+                        gate = store.ready_transition_check({**card, "source": source,
+                            "source_scan_id": payload["source_scan_id"],
+                            "source_timestamp": payload["source_timestamp"],
+                            "scanner_lifecycle": payload["lifecycle_status"]})
                         blocked = gate["reason_code"]
-                        if (context["session"].get("freshness") != "FRESH"
+                        if self.crypto_evidence:
+                            if not context.get("current") or source.get("data_quality_complete") is not True:
+                                blocked = blocked or "CRYPTO_EVIDENCE_INCOMPLETE"
+                        elif (context["session"].get("freshness") != "FRESH"
                                 or context["snapshot"].get("freshness") != "current"
                                 or context["preview"] not in ("WATCH", "READY")
                                 or not any(str(s["strategy_id"]).upper() == payload["strategy"]
@@ -199,7 +223,8 @@ class HermesReview:
                         review[field] = payload[field]
                     try:
                         store.publish_ai_review(card["proposal_id"], review, actor="hermes-trading-analyst",
-                                                expected_revision=card["revision"])
+                                                expected_revision=card["revision"], expected_status=card["status"],
+                                                expected_review_status=card["ai_review_status"])
                         published += 1
                     except Exception:
                         errors.append(card["symbol"] + " · card changed or publication failed")

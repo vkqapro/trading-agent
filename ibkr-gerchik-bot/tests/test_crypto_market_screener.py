@@ -227,7 +227,9 @@ class CryptoMarketScreenerTests(unittest.TestCase):
         html = (Path(server.ROOT) / "dashboard_react" / "index.html").read_text(encoding="utf-8")
 
         self.assertIn("{id:'crypto_screener',label:'Screener Crypto'", html)
-        self.assertIn('tab===\'crypto_screener\' && <TabMarketScreener refreshKey={refreshKey} asset="crypto"/>', html)
+        self.assertIn('<ErrBound key="persistent-crypto-screener">', html)
+        self.assertIn('<TabMarketScreener refreshKey={refreshKey} asset="crypto"/>', html)
+        self.assertNotIn('tab===\'crypto_screener\' && <TabMarketScreener', html)
         self.assertIn("`${API}/crypto/market-screener`", html)
         self.assertIn("`${API}/crypto/market-screener/radar-universe`", html)
         self.assertIn("['ALL_UNIVERSE','ALL UNIVERSE']", html)

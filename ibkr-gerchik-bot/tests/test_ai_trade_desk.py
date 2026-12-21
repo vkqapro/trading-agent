@@ -254,12 +254,16 @@ def test_human_reviewed_blocked_opportunity_is_reused_without_duplicate_card(tmp
     assert reused["observation_count"] == 2
 
 
-def test_human_reviewed_blocked_status_route_has_no_execution_side_effects(tmp_path: Path):
+@pytest.mark.parametrize("start_in_review", [False, True])
+def test_human_reviewed_blocked_status_route_has_no_execution_side_effects(tmp_path: Path, start_in_review: bool):
     from dashboard_react import server
 
     store = AITradeDeskStore(tmp_path / "decision.db")
     proposal = store.ingest(candidate(), idempotency_key="blocked-route")
-    store.transition(proposal["proposal_id"], "UNDER_REVIEW", actor="fixture-human")
+    if start_in_review:
+        store.transition(proposal["proposal_id"], "UNDER_REVIEW", actor="fixture-human")
+    else:
+        store.move_board_card(proposal["proposal_id"], "READY", actor="fixture-human")
     old_store = server._AI_TRADE_DESK_STORE
     try:
         server._AI_TRADE_DESK_STORE = store

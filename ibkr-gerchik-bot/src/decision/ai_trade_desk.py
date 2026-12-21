@@ -65,6 +65,7 @@ def calculate_trade_metrics(
     quantity: Any | None = None,
     keep_target: bool = False,
     calculation_driver: str = "rr",
+    fractional: bool = False,
 ) -> dict[str, Any]:
     """Calculate a proposal preview using direction-aware whole-share math."""
     side = str(direction or "").strip().upper()
@@ -109,12 +110,15 @@ def calculate_trade_metrics(
     risk_pct_value = _finite_number(max_risk_pct, "max_risk_pct") if max_risk_pct not in (None, "") else 0.0
     if cash_value < 0 or risk_pct_value < 0:
         raise ValueError("cash_allocation and max_risk_pct cannot be negative")
-    requested_quantity = int(_finite_number(quantity, "quantity")) if quantity not in (None, "") else 0
+    def size(value):
+        return math.floor(value * 100_000_000) / 100_000_000 if fractional else int(value)
+
+    requested_quantity = size(_finite_number(quantity, "quantity")) if quantity not in (None, "") else 0
     if requested_quantity < 0:
         raise ValueError("quantity cannot be negative")
-    qty_by_cash = math.floor(cash_value / entry_value) if cash_value > 0 else requested_quantity
+    qty_by_cash = size(cash_value / entry_value) if cash_value > 0 else requested_quantity
     risk_budget = cash_value * risk_pct_value / 100.0
-    qty_by_risk = math.floor(risk_budget / risk_per_share) if risk_budget > 0 else requested_quantity
+    qty_by_risk = size(risk_budget / risk_per_share) if risk_budget > 0 else requested_quantity
     calculated_quantity = min(qty_by_cash, qty_by_risk) if cash_value > 0 and risk_budget > 0 else requested_quantity
     actual_risk = calculated_quantity * risk_per_share
     potential_profit = calculated_quantity * reward_per_share
@@ -128,7 +132,7 @@ def calculate_trade_metrics(
         "cash_allocation": round(cash_value, 2),
         "max_risk_pct": round(risk_pct_value, 6),
         "risk_budget": round(risk_budget, 2),
-        "quantity": int(calculated_quantity),
+        "quantity": calculated_quantity,
         "actual_risk": round(actual_risk, 2),
         "potential_profit": round(potential_profit, 2),
         "notional_exposure": round(calculated_quantity * entry_value, 2),
@@ -210,6 +214,14 @@ class AITradeDeskStore:
                 """
                 CREATE TABLE IF NOT EXISTS stock_screener_snapshots (
                     scan_id TEXT PRIMARY KEY, snapshot_json TEXT NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS crypto_desk_order_attempts (
+                    proposal_id TEXT PRIMARY KEY,
+                    revision INTEGER NOT NULL,
+                    state TEXT NOT NULL,
+                    result_json TEXT,
+                    created_at TEXT NOT NULL,
+                    updated_at TEXT NOT NULL
                 );
                 CREATE TABLE IF NOT EXISTS ai_trade_proposals (
                     proposal_id TEXT PRIMARY KEY,
@@ -352,12 +364,17 @@ class AITradeDeskStore:
         return json.loads(row[0]) if row else None
 
     def import_stock_scan(self, snapshot: Mapping[str, Any]) -> dict[str, Any]:
+        return self.import_screener_scan(snapshot, asset="stock")
+
+    def import_screener_scan(self, snapshot: Mapping[str, Any], *, asset: str) -> dict[str, Any]:
+        if asset not in {"stock", "crypto"}:
+            raise ValueError("Unsupported screener asset")
         active, ids, skipped = [], [], {}
         for index, row in enumerate(snapshot["signals"]):
             try:
                 if row["status"] != "READY" or row["lifecycle_status"] in TERMINAL_LIFECYCLES:
                     raise ValueError("Skipped or terminal signal")
-                candidate = dict(row, symbol=row["ticker"], level=row["level_price"],
+                candidate = dict(row, symbol=row["ticker"], asset_class=asset, level=row["level_price"],
                     entry=row["entry_price"], planned_entry=row["planned_entry_price"],
                     stop=row["stop_price"], target=row["take_profit_price"],
                     position_size=row["position_size_shares"], risk_pct=row["risk_per_trade_pct"],
@@ -365,8 +382,8 @@ class AITradeDeskStore:
                     stock_signal_index=index, source_scan_id=snapshot["source_scan_id"],
                     scan_timestamp=snapshot["scan_timestamp"], timeframe=snapshot["timeframe"],
                     requested_anchor=snapshot["anchor_date"], anchor_message=snapshot["anchor_message"])
-                proposal = self.ingest(candidate, idempotency_key="stock:" + candidate_identity(candidate),
-                                       ai_review_status="PENDING", ai_model="stock-screener")
+                proposal = self.ingest(candidate, idempotency_key=asset + ":" + candidate_identity(candidate),
+                                       ai_review_status="PENDING", ai_model=asset + "-screener")
                 if proposal["status"] not in ACTIVE_PROPOSAL_STATUSES:
                     raise ValueError("Previously archived")
             except (ValueError, KeyError, TypeError) as exc:
@@ -403,10 +420,12 @@ class AITradeDeskStore:
         quantity = candidate.get("position_size")
         cash = candidate.get("cash_allocation")
         if cash in (None, "") and entry not in (None, "") and quantity not in (None, ""):
-            cash = _finite_number(entry, "entry") * int(_finite_number(quantity, "quantity"))
+            units = _finite_number(quantity, "quantity")
+            cash = _finite_number(entry, "entry") * (units if candidate.get("asset_class") == "crypto" else int(units))
         risk_pct = candidate.get("risk_pct") or 0.5
         metrics = calculate_trade_metrics(direction=direction, entry=entry, stop=stop, target=target, rr=rr, cash_allocation=cash, max_risk_pct=risk_pct, quantity=quantity,
-                                          calculation_driver="target" if "stock_signal_index" in candidate else "rr")
+                                          calculation_driver="target" if "stock_signal_index" in candidate else "rr",
+                                          fractional=candidate.get("asset_class") == "crypto")
         timestamp = _now()
         proposal_id = "aitd-" + uuid.uuid4().hex
         warnings = list(candidate.get("missing_quality_data") or [])
@@ -455,7 +474,7 @@ class AITradeDeskStore:
 
     def observations(self, proposal_id: str) -> list[dict[str, Any]]:
         with self._connection() as con:
-            rows = con.execute("SELECT * FROM ai_trade_observations WHERE proposal_id=? ORDER BY observed_at, observation_id", (proposal_id,)).fetchall()
+            rows = con.execute("SELECT * FROM ai_trade_observations WHERE proposal_id=? ORDER BY observed_at, rowid", (proposal_id,)).fetchall()
             result = []
             for row in rows:
                 item = dict(row)
@@ -499,10 +518,7 @@ class AITradeDeskStore:
         observations = self.observations(proposal_id)
         if not observations:
             raise ValueError("NO_ATTACHED_OBSERVATION: proposal has no persisted scanner observation")
-        latest = max(
-            observations,
-            key=lambda item: (str(item.get("observed_at") or ""), str(item.get("observation_id") or "")),
-        )
+        latest = observations[-1]
         candidate = latest.get("candidate") if isinstance(latest.get("candidate"), Mapping) else {}
         scanner_status = str(candidate.get("scanner_status") or "").upper()
         lifecycle = str(candidate.get("lifecycle_status") or "").upper()
@@ -515,6 +531,17 @@ class AITradeDeskStore:
         if missing:
             raise ValueError("SOURCE_PROVENANCE_UNVERIFIED: observation missing " + ",".join(missing))
         return latest
+
+    def crypto_hermes_review_pending(self, proposal: Mapping[str, Any]) -> bool:
+        if proposal.get("status") not in {"DISCOVERED", "UNDER_REVIEW", "HUMAN_REVIEWED_BLOCKED", "READY"}:
+            return False
+        try:
+            observation_id = self.latest_reviewable_observation(str(proposal["proposal_id"]))["observation_id"]
+        except (KeyError, ValueError):
+            return False
+        if any(item.get("reviewed_observation_id") == observation_id for item in self.review_history(str(proposal["proposal_id"]))):
+            return False
+        return (proposal.get("ai_review") or {}).get("reviewed_observation_id") != observation_id
 
     def direct_review_payload(self, proposal_id: str) -> dict[str, Any]:
         """Build an authenticated, proposal-scoped review envelope."""
@@ -589,6 +616,7 @@ class AITradeDeskStore:
             cash_allocation=changes.get("cash_allocation", current["cash_allocation"]),
             max_risk_pct=changes.get("max_risk_pct", current["max_risk_pct"]),
             quantity=changes.get("quantity", current["quantity"]),
+            fractional=(current.get("source") or {}).get("asset_class") == "crypto",
             keep_target=bool(changes.get("keep_target", False)),
             calculation_driver=str(changes.get("calculation_driver") or "rr"),
         )
@@ -596,11 +624,15 @@ class AITradeDeskStore:
         now = _now()
         with self._connection() as con:
             con.execute("BEGIN IMMEDIATE")
-            latest = con.execute("SELECT revision FROM ai_trade_proposals WHERE proposal_id=?", (proposal_id,)).fetchone()
+            if con.execute("SELECT 1 FROM crypto_desk_order_attempts WHERE proposal_id=? AND state != 'NOT_SUBMITTED'", (proposal_id,)).fetchone():
+                raise ValueError("order attempt exists; proposal cannot be edited")
+            latest = con.execute("SELECT revision,status FROM ai_trade_proposals WHERE proposal_id=?", (proposal_id,)).fetchone()
             if latest is None:
                 raise KeyError("proposal_not_found")
             if int(latest["revision"]) != int(current["revision"]):
                 raise ValueError("revision_conflict")
+            if latest["status"] != current["status"]:
+                raise ValueError("status_conflict")
             con.execute(
                 """UPDATE ai_trade_proposals SET direction=?,entry=?,stop=?,target=?,rr=?,order_type=?,cash_allocation=?,max_risk_pct=?,quantity=?,risk_per_share=?,actual_risk=?,potential_profit=?,notional_exposure=?,manual_override_status=?,revision=?,updated_at=? WHERE proposal_id=? AND revision=?""",
                 (updated["direction"], updated["entry"], updated["stop"], updated["target"], updated["rr"], updated["order_type"], updated["cash_allocation"], updated["max_risk_pct"], updated["quantity"], updated["risk_per_share"], updated["actual_risk"], updated["potential_profit"], updated["notional_exposure"], updated["manual_override_status"], updated["revision"], now, proposal_id, current["revision"]),
@@ -610,7 +642,7 @@ class AITradeDeskStore:
             row = con.execute("SELECT * FROM ai_trade_proposals WHERE proposal_id=?", (proposal_id,)).fetchone()
             return self._decode(row)
 
-    def publish_ai_review(self, proposal_id: str, review: Mapping[str, Any], *, actor: str, expected_revision: int | None = None) -> dict[str, Any]:
+    def publish_ai_review(self, proposal_id: str, review: Mapping[str, Any], *, actor: str, expected_revision: int | None = None, expected_status: str = "DISCOVERED", expected_review_status: str | None = None) -> dict[str, Any]:
         current = self.get(proposal_id)
         if current is None:
             raise KeyError("proposal_not_found")
@@ -724,11 +756,11 @@ class AITradeDeskStore:
             if expected_revision is not None:
                 con.execute("BEGIN IMMEDIATE")
                 if not con.execute(
-                    """SELECT 1 FROM ai_trade_proposals WHERE proposal_id=? AND status='DISCOVERED'
-                       AND revision=? AND ai_review_status!='COMPLETED'
+                    """SELECT 1 FROM ai_trade_proposals WHERE proposal_id=? AND status=?
+                       AND revision=? AND ((? IS NULL AND ai_review_status!='COMPLETED') OR ai_review_status=?)
                        AND (SELECT observation_id FROM ai_trade_observations WHERE proposal_id=?
-                            ORDER BY observed_at DESC, observation_id DESC LIMIT 1)=?""",
-                    (proposal_id, expected_revision, proposal_id, reviewed_observation_id),
+                            ORDER BY observed_at DESC, rowid DESC LIMIT 1)=?""",
+                    (proposal_id, expected_status, expected_revision, expected_review_status, expected_review_status, proposal_id, reviewed_observation_id),
                 ).fetchone():
                     raise ValueError("Proposal changed during review")
             con.execute("UPDATE ai_trade_proposals SET ai_reasoning=?,ai_model=?,ai_review_status='COMPLETED',ai_review_json=?,updated_at=? WHERE proposal_id=?", (str(normalized["ai_reasoning"]), str(normalized["model_provider"]), _json(normalized), normalized["review_timestamp"], proposal_id))
@@ -769,13 +801,16 @@ class AITradeDeskStore:
         current = self.get(proposal_id)
         if current is None:
             raise KeyError("proposal_not_found")
-        if normalized == "READY":
+        latest_observation_id = None
+        if normalized in {"READY", "HUMAN_REVIEWED_BLOCKED"} and (current.get("source") or {}).get("asset_class") == "crypto":
+            ready_check, latest_observation_id = self.crypto_latest_ready_check(current)
+        else:
             ready_check = self.ready_transition_check(current)
+        if normalized == "READY":
             if not ready_check["eligible"]:
                 raise ValueError(f"READY transition blocked: {ready_check['reason_code']}: {ready_check['reason']}")
         transition_details = dict(details or {})
         if normalized == "HUMAN_REVIEWED_BLOCKED":
-            ready_check = self.ready_transition_check(current)
             if ready_check["eligible"]:
                 raise ValueError("current setup is READY-eligible and should not be marked execution-blocked")
             transition_details.update({
@@ -784,7 +819,7 @@ class AITradeDeskStore:
                 "ready_block_reason": ready_check["reason"],
             })
         allowed = {
-            "DISCOVERED": {"UNDER_REVIEW", "READY", "INVALIDATED", "REJECTED"},
+            "DISCOVERED": {"UNDER_REVIEW", "HUMAN_REVIEWED_BLOCKED", "READY", "INVALIDATED", "REJECTED"},
             "UNDER_REVIEW": {"DISCOVERED", "HUMAN_REVIEWED_BLOCKED", "READY", "INVALIDATED", "REJECTED"},
             "HUMAN_REVIEWED_BLOCKED": {"UNDER_REVIEW", "SUBMITTED", "INVALIDATED", "REJECTED"},
             "READY": {"UNDER_REVIEW", "SUBMITTED", "APPROVED", "INVALIDATED", "REJECTED"},
@@ -794,10 +829,63 @@ class AITradeDeskStore:
             raise ValueError(f"invalid transition {current['status']}->{normalized}")
         now = _now()
         with self._connection() as con:
+            con.execute("BEGIN IMMEDIATE")
+            if latest_observation_id and con.execute("SELECT observation_id FROM ai_trade_observations WHERE proposal_id=? ORDER BY observed_at DESC, rowid DESC LIMIT 1", (proposal_id,)).fetchone()[0] != latest_observation_id:
+                raise ValueError("latest observation changed; review again")
+            if normalized != "SUBMITTED" and con.execute("SELECT 1 FROM crypto_desk_order_attempts WHERE proposal_id=? AND state != 'NOT_SUBMITTED'", (proposal_id,)).fetchone():
+                raise ValueError("order attempt exists; proposal cannot change status")
             con.execute("UPDATE ai_trade_proposals SET status=?,updated_at=?,board_column=NULL WHERE proposal_id=?", (normalized, now, proposal_id))
             con.execute("INSERT INTO ai_trade_proposal_events(proposal_id,event_type,actor,details_json,created_at) VALUES(?,?,?,?,?)", (proposal_id, "STATUS_CHANGED", actor, _json({"from": current["status"], "to": normalized, **transition_details}), now))
             row = con.execute("SELECT * FROM ai_trade_proposals WHERE proposal_id=?", (proposal_id,)).fetchone()
             return self._decode(row)
+
+    def claim_crypto_order(self, proposal_id: str, revision: int, status: str, *, client_order_id: str | None = None, expected_observation_id: str | None = None) -> dict[str, Any] | None:
+        """Atomically reserve one submission per proposal; never retry an uncertain result."""
+        now = _now()
+        with self._connection() as con:
+            con.execute("BEGIN IMMEDIATE")
+            existing = con.execute("SELECT * FROM crypto_desk_order_attempts WHERE proposal_id=?", (proposal_id,)).fetchone()
+            if existing and existing["state"] != "NOT_SUBMITTED":
+                return dict(existing)
+            row = con.execute("SELECT revision,status FROM ai_trade_proposals WHERE proposal_id=?", (proposal_id,)).fetchone()
+            if row is None or int(row["revision"]) != revision or row["status"] != status:
+                raise ValueError("proposal changed; reopen the confirmation")
+            if expected_observation_id:
+                latest = con.execute("SELECT observation_id FROM ai_trade_observations WHERE proposal_id=? ORDER BY observed_at DESC, rowid DESC LIMIT 1", (proposal_id,)).fetchone()
+                if latest is None or latest[0] != expected_observation_id:
+                    raise ValueError("latest observation changed; reopen the confirmation")
+            con.execute("INSERT OR REPLACE INTO crypto_desk_order_attempts VALUES(?,?,?,?,?,?)",
+                        (proposal_id, revision, "SUBMITTING", _json({"client_order_id": client_order_id}) if client_order_id else None, now, now))
+            con.execute("INSERT INTO ai_trade_proposal_events(proposal_id,event_type,actor,details_json,created_at) VALUES(?,?,?,?,?)",
+                        (proposal_id, "CRYPTO_ORDER_ATTEMPT", "human", _json({"revision": revision}), now))
+            return None
+
+    def crypto_order_attempt(self, proposal_id: str) -> dict[str, Any] | None:
+        with self._connection() as con:
+            row = con.execute("SELECT * FROM crypto_desk_order_attempts WHERE proposal_id=?", (proposal_id,)).fetchone()
+        if row is None:
+            return None
+        attempt = dict(row)
+        attempt["result"] = json.loads(attempt.pop("result_json") or "{}")
+        return attempt
+
+    def finish_crypto_order(self, proposal_id: str, result: Mapping[str, Any]) -> None:
+        now = _now()
+        state = ("SUBMITTED" if result.get("ok") and result.get("status") == "submitted" else
+                 "NOT_SUBMITTED" if result.get("submission_attempted") is False else "RECONCILIATION_REQUIRED")
+        with self._connection() as con:
+            con.execute("BEGIN IMMEDIATE")
+            existing = con.execute("SELECT state FROM crypto_desk_order_attempts WHERE proposal_id=?", (proposal_id,)).fetchone()
+            if existing is None:
+                raise ValueError("order attempt not found")
+            if existing["state"] == "SUBMITTED":
+                return
+            con.execute("UPDATE crypto_desk_order_attempts SET state=?,result_json=?,updated_at=? WHERE proposal_id=?",
+                        (state, _json(dict(result)), now, proposal_id))
+            if state == "SUBMITTED":
+                con.execute("UPDATE ai_trade_proposals SET status='SUBMITTED',board_column=NULL,updated_at=? WHERE proposal_id=?", (now, proposal_id))
+            con.execute("INSERT INTO ai_trade_proposal_events(proposal_id,event_type,actor,details_json,created_at) VALUES(?,?,?,?,?)",
+                        (proposal_id, "CRYPTO_ORDER_" + state, "system", _json(dict(result)), now))
 
     def attach_approval(self, proposal_id: str, approval_id: str, *, actor: str) -> dict[str, Any]:
         current = self.get(proposal_id)
@@ -823,6 +911,14 @@ class AITradeDeskStore:
             rows = con.execute("SELECT * FROM ai_trade_proposal_revisions WHERE proposal_id=? ORDER BY revision", (proposal_id,)).fetchall()
             return [dict(row) for row in rows]
 
+    def crypto_latest_ready_check(self, proposal: Mapping[str, Any]) -> tuple[dict[str, Any], str]:
+        observation = self.latest_reviewable_observation(str(proposal["proposal_id"]))
+        source = observation["candidate"]
+        current = {**proposal, "source": source, "source_scan_id": observation["source_scan_id"],
+                   "source_timestamp": source.get("scan_timestamp"),
+                   "scanner_lifecycle": source.get("lifecycle_status")}
+        return self.ready_transition_check(current), str(observation["observation_id"])
+
     @staticmethod
     def ready_transition_check(proposal: Mapping[str, Any]) -> dict[str, Any]:
         """Return the fail-closed gate for the human READY lane."""
@@ -831,7 +927,17 @@ class AITradeDeskStore:
             return {"eligible": False, "reason_code": "SOURCE_PROVENANCE_UNVERIFIED", "reason": "Authoritative source_scan_id is missing."}
         if "stock_signal_index" in source:
             day = source.get("entry_day")
-            if not day or day != str(source.get("scan_timestamp") or "")[:10] or source.get("requested_anchor") not in (None, "", day):
+            if source.get("asset_class") == "crypto":
+                try:
+                    scan_time = datetime.fromisoformat(str(source.get("scan_timestamp") or "").replace("Z", "+00:00"))
+                    if scan_time.tzinfo is None:
+                        raise ValueError("missing timezone")
+                    session_day = scan_time.astimezone(timezone.utc).date().isoformat()
+                except (TypeError, ValueError):
+                    session_day = None
+                if not day or day != session_day or source.get("requested_anchor") not in (None, "", day):
+                    return {"eligible": False, "reason_code": "HISTORICAL_CRYPTO_SIGNAL", "reason": "Crypto signal is from a different UTC day. Review only."}
+            elif not day or day != str(source.get("scan_timestamp") or "")[:10] or source.get("requested_anchor") not in (None, "", day):
                 return {"eligible": False, "reason_code": "HISTORICAL_STOCK_SIGNAL", "reason": "Stock signal is from a different session. Review only."}
         lifecycle = str(proposal.get("scanner_lifecycle") or source.get("lifecycle_status") or "").upper()
         if lifecycle in {"ENTRY_TRIGGERED", "INVALIDATED", "EXPIRED", "AMBIGUOUS_INTRABAR_ORDER", "NO_SETUP"}:

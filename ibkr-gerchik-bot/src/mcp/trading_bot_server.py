@@ -6,6 +6,9 @@ import json
 import logging
 import os
 import re
+import urllib.error
+import urllib.parse
+import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable, Mapping
@@ -55,6 +58,155 @@ def _safe(call: Callable[..., dict[str, Any]], **kwargs: Any) -> dict[str, Any]:
     except Exception:
         LOGGER.exception("MCP data request failed")
         return {"error": {"code": "DATA_SOURCE_UNAVAILABLE", "message": "Persisted Trading Bot data is unavailable"}}
+
+
+def _dashboard_request(path: str, *, method: str = "GET", query: Mapping[str, Any] | None = None,
+                       body: Mapping[str, Any] | None = None) -> dict[str, Any]:
+    params = urllib.parse.urlencode({key: value for key, value in (query or {}).items() if value not in (None, "")})
+    url = "http://127.0.0.1:8550" + path + (f"?{params}" if params else "")
+    payload = json.dumps(dict(body)).encode("utf-8") if body is not None else None
+    request = urllib.request.Request(
+        url,
+        data=payload,
+        method=method,
+        headers={
+            "Content-Type": "application/json",
+            "X-AI-Trade-Desk-Role": "human",
+            "X-AI-Trade-Desk-Actor": "hermes-trading-analyst-mcp",
+        },
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=300) as response:
+            result = json.loads(response.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        detail = exc.read().decode("utf-8", errors="replace")
+        raise ValueError(f"Dashboard returned HTTP {exc.code}: {detail[:400]}") from exc
+    if not isinstance(result, dict):
+        raise ValueError("Dashboard returned an invalid JSON object")
+    return result
+
+
+def _desk_store():
+    from src.decision.ai_trade_desk import AITradeDeskStore
+
+    return AITradeDeskStore(SETTINGS.decision_agent.database_path)
+
+
+@mcp.tool()
+def run_stock_market_screener(
+    anchor_date: str,
+    strategies: str = "LP1,LP2,PRB1,PRB2",
+    side: str = "ALL",
+    scan_universe: str = "all",
+) -> dict[str, Any]:
+    """Run the Dashboard Stock Screener and persist its snapshot for AI Trade Desk import.
+
+    anchor_date must be YYYY-MM-DD. This is a paper, analysis-only operation.
+    """
+    if not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", str(anchor_date or "")):
+        raise ValueError("anchor_date must use YYYY-MM-DD")
+    result = _dashboard_request(
+        "/api/market-screener",
+        method="POST",
+        query={"anchor_date": anchor_date, "strategies": strategies, "side": side, "scan_universe": scan_universe},
+    )
+    scan = result.get("scan") if isinstance(result.get("scan"), dict) else result
+    signals = scan.get("signals") or []
+    return {
+        "source_scan_id": scan.get("source_scan_id"),
+        "anchor_date": scan.get("anchor_date"),
+        "latest_available_date": scan.get("latest_available_date"),
+        "anchor_message": scan.get("anchor_message"),
+        "universe_size": scan.get("universe_size"),
+        "signal_count": len(signals),
+        "ready_count": sum(row.get("status") == "READY" for row in signals),
+        "orders_submitted": 0,
+    }
+
+
+@mcp.tool()
+def send_stock_scan_to_ai_trade_desk(source_scan_id: str) -> dict[str, Any]:
+    """Import a completed persisted Stock Screener snapshot into AI Trade Desk."""
+    if not re.fullmatch(r"stock-[a-f0-9]{32}", str(source_scan_id or "")):
+        raise ValueError("source_scan_id must be a Stock Screener snapshot id")
+    result = _dashboard_request(
+        f"/api/ai-trade-desk/stock-scans/{urllib.parse.quote(source_scan_id, safe='')}/import",
+        method="POST",
+    )
+    proposal_ids = result.get("proposal_ids") or []
+    return {
+        "source_scan_id": result.get("source_scan_id", source_scan_id),
+        "proposal_ids": proposal_ids,
+        "imported_count": len(proposal_ids),
+        "skipped": result.get("skipped") or {},
+        "orders_submitted": 0,
+        "approvals_created": 0,
+        "execution_intents_created": 0,
+    }
+
+
+@mcp.tool()
+def get_ai_trade_desk_review_queue(limit: int = 50) -> dict[str, Any]:
+    """Return persisted AI Trade Desk cards ready for Hermes to review.
+
+    Use the Trading Bot Data and Strategy Scanner MCP tools for current
+    evidence, then submit JSON verdicts with publish_hermes_trade_desk_review.
+    """
+    if not 1 <= int(limit) <= 100:
+        raise ValueError("limit must be between 1 and 100")
+    store = _desk_store()
+    cards = [
+        card for card in store.list(status="DISCOVERED")
+        if card.get("ai_review_status") != "COMPLETED"
+    ][:int(limit)]
+    queue = []
+    for card in cards:
+        payload = store.direct_review_payload(card["proposal_id"])
+        payload["revision"] = card["revision"]
+        payload["ai_review_status"] = card["ai_review_status"]
+        queue.append(payload)
+    return {"count": len(queue), "cards": queue, "orders_submitted": 0}
+
+
+@mcp.tool()
+def publish_hermes_trade_desk_review(reviews: list[Mapping[str, Any]]) -> dict[str, Any]:
+    """Persist Hermes JSON verdicts without changing human workflow state.
+
+    Each item must contain proposal_id, revision, review_result, rating,
+    ai_reasoning, strengths, weaknesses, and risk_observations.
+    """
+    if not reviews or len(reviews) > 100:
+        raise ValueError("reviews must contain between 1 and 100 items")
+    store = _desk_store()
+    published = []
+    errors = []
+    for item in reviews:
+        try:
+            proposal_id = str(item.get("proposal_id") or "")
+            expected_revision = int(item.get("revision"))
+            if not proposal_id:
+                raise ValueError("proposal_id is required")
+            review = dict(item)
+            review.pop("revision", None)
+            review["model_provider"] = "Hermes · trading-analyst"
+            payload = store.direct_review_payload(proposal_id)
+            for key, value in payload.items():
+                review.setdefault(key, value)
+            store.publish_ai_review(
+                proposal_id, review, actor="hermes-trading-analyst-mcp",
+                expected_revision=expected_revision,
+            )
+            published.append(proposal_id)
+        except Exception as exc:
+            errors.append({"proposal_id": item.get("proposal_id"), "error": str(exc)})
+    return {
+        "published_count": len(published),
+        "published_proposal_ids": published,
+        "errors": errors,
+        "orders_submitted": 0,
+        "approvals_created": 0,
+        "execution_intents_created": 0,
+    }
 
 
 @mcp.tool()

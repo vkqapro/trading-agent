@@ -16,6 +16,8 @@ import requests
 
 from src.crypto.config import CRYPTO_SETTINGS
 
+# User-selected operating boundary: both market data and orders use IBKR only.
+IBKR_ONLY_CRYPTO = True
 
 OKX_BAR_BY_TIMEFRAME = {
     # Use UTC-anchored daily candles so the active 24/7 crypto day displays
@@ -46,6 +48,8 @@ class OKXClient:
         self.timeout = timeout or CRYPTO_SETTINGS.request_timeout_seconds
 
     def _request(self, method: str, path: str, *, params: Optional[dict] = None, body: Optional[dict] = None, private: bool = False) -> Dict[str, Any]:
+        if IBKR_ONLY_CRYPTO:
+            raise RuntimeError("IBKR-only mode: OKX market data and execution are disabled")
         url = f"{self.base_url}{path}"
         headers: Dict[str, str] = {"Content-Type": "application/json"}
         payload = json.dumps(body or {}, separators=(",", ":")) if body else ""
@@ -250,10 +254,14 @@ class OKXClient:
 
         return self._request("POST", "/api/v5/trade/order", body=body, private=True)
 
-    def order_details(self, *, inst_id: str, order_id: str) -> Dict[str, Any]:
+    def order_details(self, *, inst_id: str, order_id: str | None = None, client_order_id: str | None = None) -> Dict[str, Any]:
+        if bool(order_id) == bool(client_order_id):
+            raise ValueError("Provide exactly one order ID or client order ID")
+        params = {"instId": inst_id}
+        params["ordId" if order_id else "clOrdId"] = str(order_id or client_order_id)
         return self._request(
             "GET",
             "/api/v5/trade/order",
-            params={"instId": inst_id, "ordId": str(order_id)},
+            params=params,
             private=True,
         )

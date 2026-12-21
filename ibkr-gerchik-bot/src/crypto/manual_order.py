@@ -70,7 +70,9 @@ def _floor_to_step(value: Any, step: Any) -> Decimal:
 
 
 def _decimal_text(value: Decimal) -> str:
-    rendered = format(value, "f").rstrip("0").rstrip(".")
+    rendered = format(value, "f")
+    if "." in rendered:
+        rendered = rendered.rstrip("0").rstrip(".")
     return rendered or "0"
 
 
@@ -98,6 +100,8 @@ def execute_manual_demo_order(
     *,
     order_type: str,
     client: OKXClient | None = None,
+    strict_quantity: bool = False,
+    client_order_id: str | None = None,
 ) -> Dict[str, Any]:
     """Validate, persist, and submit one OKX demo SPOT order.
 
@@ -126,8 +130,9 @@ def execute_manual_demo_order(
         "quantity": plan.get("quantity"),
         "plan": plan,
         "okx_order_id": None,
-        "client_order_id": None,
+        "client_order_id": client_order_id,
         "attached_algo_client_order_id": None,
+        "submission_attempted": False,
         "message": "Order passed local risk validation." if plan.get("ok") else (
             f"Crypto order rejected: {', '.join(plan.get('reasons') or ['invalid setup'])}."
         ),
@@ -137,6 +142,11 @@ def execute_manual_demo_order(
     _save_state(state)
 
     if not plan.get("ok"):
+        return {"ok": False, **record}
+
+    if strict_quantity and request.quantity is not None and abs(float(plan["quantity"]) - float(request.quantity)) > 1e-8:
+        record.update(status="rejected", message="Risk limits changed the confirmed quantity; review the setup before submitting.")
+        _save_state(state)
         return {"ok": False, **record}
 
     try:
@@ -164,7 +174,9 @@ def execute_manual_demo_order(
         entry = _floor_to_step(plan["entry"], instrument.tick_sz)
         stop = _floor_to_step(plan["stop"], instrument.tick_sz)
         target = _floor_to_step(plan["target"], instrument.tick_sz) if plan.get("target") is not None else None
-        client_order_id = _client_order_id("buy", instrument.inst_id)
+        if strict_quantity and (entry <= 0 or stop <= 0 or target is None or not stop < entry < target):
+            raise ValueError("Exchange price increments make the confirmed levels invalid.")
+        client_order_id = client_order_id or _client_order_id("buy", instrument.inst_id)
         algo_client_order_id = _client_order_id("protect", instrument.inst_id)
 
         record.update({
@@ -180,6 +192,9 @@ def execute_manual_demo_order(
         })
         _save_state(state)
 
+        # Mark before the network call: a timeout cannot prove the order was not accepted.
+        record["submission_attempted"] = True
+        _save_state(state)
         response = okx.place_spot_order(
             inst_id=instrument.inst_id,
             side="buy",

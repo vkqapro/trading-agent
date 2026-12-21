@@ -33,7 +33,7 @@ import pandas as pd
 import uvicorn
 from fastapi import BackgroundTasks, FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, StreamingResponse
+from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from openpyxl import Workbook
 from openpyxl.styles import Alignment, Font, PatternFill
@@ -41,7 +41,7 @@ from pydantic import BaseModel, Field
 from zoneinfo import ZoneInfo
 
 from dashboard import data_access as da, forecast as fc
-from src.config import SETTINGS
+from src.config import LOGGER, SETTINGS
 from src.data.bar_store import load_bars
 from src.data.chart_history import REQUIRED_CHART_HISTORY, build_partial_daily_frame, daily_bars_from_intraday
 from src.crypto.analysis import account_crypto_symbols, run_crypto_analysis
@@ -99,6 +99,7 @@ from src.decision.hermes_review import HermesReview
 from src.decision.ai_trade_desk_scan import AITradeDeskScanManager
 
 app = FastAPI(title="Vitaly's Trading Bot Dashboard API", docs_url=None, redoc_url=None)
+IBKR_ONLY_CRYPTO = True
 app.include_router(pre_trade_reviewer_router)
 app.add_middleware(
     CORSMiddleware,
@@ -111,6 +112,7 @@ app.add_middleware(
 _SPARKLINE_SYMBOL_RE = re.compile(r"^[A-Z0-9][A-Z0-9._/-]{0,19}$")
 _SPARKLINE_LIMIT = 500
 _AI_TRADE_DESK_STORE: AITradeDeskStore | None = None
+_CRYPTO_DESK_STORE: AITradeDeskStore | None = None
 _AI_TRADE_DESK_SCAN_JOBS: AITradeDeskScanManager | None = None
 _AI_TRADE_DESK_SCAN_LOCK = threading.Lock()
 
@@ -120,6 +122,20 @@ def _ai_trade_desk_store() -> AITradeDeskStore:
     if _AI_TRADE_DESK_STORE is None:
         _AI_TRADE_DESK_STORE = AITradeDeskStore(SETTINGS.decision_agent.database_path)
     return _AI_TRADE_DESK_STORE
+
+
+def _crypto_desk_store() -> AITradeDeskStore:
+    global _CRYPTO_DESK_STORE
+    if _CRYPTO_DESK_STORE is None:
+        path = Path(SETTINGS.decision_agent.database_path)
+        _CRYPTO_DESK_STORE = AITradeDeskStore(path.with_name(path.stem + "_crypto_desk.db"))
+    return _CRYPTO_DESK_STORE
+
+
+def _request_desk_store(request: Request) -> AITradeDeskStore:
+    if request.url.path.startswith("/api/ai-crypto-trade-desk/"):
+        return _crypto_desk_store()
+    return _ai_trade_desk_store()
 
 
 def _ai_trade_desk_role(request: Request, expected: str) -> str:
@@ -238,6 +254,9 @@ def _price_sparkline_payload(symbols: list[str], cutoff_date: str = "") -> dict[
 
 @app.middleware("http")
 async def disable_dashboard_cache(request: Request, call_next):
+    if IBKR_ONLY_CRYPTO and (request.url.path == "/api/crypto" or request.url.path.startswith("/api/crypto/")
+            or request.url.path == "/api/webhook/tradingview/crypto"):
+        return JSONResponse(status_code=503, content={"detail": "IBKR-only mode: crypto integration is not connected yet"}, headers={"Cache-Control": "no-store"})
     response = await call_next(request)
     if request.url.path == "/" or request.url.path.startswith("/api/"):
         response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
@@ -2815,6 +2834,219 @@ def _ai_trade_desk_scan_jobs() -> AITradeDeskScanManager:
         return _AI_TRADE_DESK_SCAN_JOBS
 
 
+_CRYPTO_DESK_SCAN_JOBS: AITradeDeskScanManager | None = None
+_IBKR_CRYPTO_SCAN_LOCK = threading.Lock()
+_IBKR_CRYPTO_SCREENER_STORE: CryptoScreenerStore | None = None
+
+
+def _ibkr_crypto_screener_store() -> CryptoScreenerStore:
+    global _IBKR_CRYPTO_SCREENER_STORE
+    if _IBKR_CRYPTO_SCREENER_STORE is None:
+        path = Path(SETTINGS.decision_agent.database_path)
+        _IBKR_CRYPTO_SCREENER_STORE = CryptoScreenerStore(path.with_name(path.stem + "_ibkr_crypto_scans.db"))
+    return _IBKR_CRYPTO_SCREENER_STORE
+
+
+@app.post("/api/ibkr-crypto/market-screener")
+def ibkr_crypto_market_screener(request: Request, timeframe: str = "1D", anchor_date: str = "",
+                                strategies: str = "LP1,LP2,PRB1,PRB2", side: str = "ALL",
+                                min_score: float = 0.0, rr: float = 2.0, risk_pct: float = 0.5,
+                                equity: float = 100000.0):
+    """Read IBKR crypto contracts and bars only; no fallback and no orders."""
+    from src.crypto_radar.ibkr_feed import scan_with_ibkr
+
+    _ai_trade_desk_role(request, "human")
+    timeframe = str(timeframe).upper()
+    if timeframe not in {"1D", "4H", "1H"}:
+        raise HTTPException(400, "Unsupported crypto timeframe")
+    if side.upper() not in {"ALL", "LONG", "SHORT"}:
+        raise HTTPException(400, "Unsupported side")
+    selected = tuple(x.strip().upper() for x in strategies.split(",") if x.strip())
+    if not selected or any(x not in {"LP1", "LP2", "PRB1", "PRB2"} for x in selected):
+        raise HTTPException(400, "Unsupported strategy")
+    if anchor_date:
+        try:
+            datetime.strptime(anchor_date, "%Y-%m-%d")
+        except ValueError as exc:
+            raise HTTPException(400, "anchor_date must be YYYY-MM-DD") from exc
+    if not all(math.isfinite(value) for value in (min_score, rr, risk_pct, equity)) or not (0 <= min_score <= 1 and 1 <= rr <= 3 and 0 < risk_pct <= 5 and equity > 0):
+        raise HTTPException(400, "Invalid risk or score parameters")
+    if not _IBKR_CRYPTO_SCAN_LOCK.acquire(blocking=False):
+        raise HTTPException(409, "An IBKR crypto scan is already running")
+    broker = None
+    try:
+        broker = IBKRClient()
+        broker.ib.connect(host=broker.config.host, port=broker.config.port, clientId=19001,
+                          timeout=broker.config.market_data_timeout_seconds, readonly=True)
+        broker._attach_error_handler()
+        params = ScreenerParams(asset_class="crypto", timeframe=timeframe, anchor_date=anchor_date or None,
+            strategies=selected, side_filter=side.upper(), score_min=min_score, rr=rr,
+            risk_pct=risk_pct / 100, equity=equity)
+        result = scan_with_ibkr(broker, params)
+        result["universe_source"] = "ALL_UNIVERSE"
+        result["source_scan_id"] = _ibkr_crypto_screener_store().save(result, universe_source="ALL_UNIVERSE")
+        result["read_only"] = True
+        return result
+    except Exception as exc:
+        LOGGER.warning("IBKR crypto screener unavailable: %s", exc)
+        raise HTTPException(503, "IBKR crypto scan unavailable; verify connectivity and market-data permissions") from exc
+    finally:
+        if broker is not None:
+            broker.disconnect()
+        _IBKR_CRYPTO_SCAN_LOCK.release()
+
+
+def _crypto_desk_scan_jobs() -> AITradeDeskScanManager:
+    global _CRYPTO_DESK_SCAN_JOBS
+    with _AI_TRADE_DESK_SCAN_LOCK:
+        if _CRYPTO_DESK_SCAN_JOBS is None:
+            _CRYPTO_DESK_SCAN_JOBS = AITradeDeskScanManager(_crypto_desk_store().path, _run_crypto_desk_pipeline)
+        return _CRYPTO_DESK_SCAN_JOBS
+
+
+def _run_crypto_desk_pipeline(scan_id, stage, cancelled):
+    from src.decision.ai_trade_desk_scan import _review_checkpoint
+    manager = _crypto_desk_scan_jobs()
+    job = manager.status(scan_id)
+    kind = job["job_type"]
+    market = {}
+    if kind in {"FULL_MARKET_SCAN", "FULL_AI_SCAN"}:
+        if cancelled():
+            return {"status": "CANCELLED", "orders_submitted": 0}
+        scope = {"type": "http", "method": "POST", "scheme": "http",
+                 "server": ("127.0.0.1", 8550), "path": "/api/ibkr-crypto/market-screener",
+                 "headers": [(b"x-ai-trade-desk-role", b"human")], "query_string": b""}
+        universe = job["parameters"]["universe"]
+        result = ibkr_crypto_market_screener(Request(scope), side="LONG", scan_universe=universe)
+        source_id = result["source_scan_id"]
+        stage("PRODUCTION_SCANNER", {"status": "COMPLETED",
+              "symbols_processed": result["universe_size"], "candidate_count": result["ready_count"]})
+        if cancelled():
+            return {"status": "CANCELLED", "orders_submitted": 0}
+        imported = _crypto_desk_store().import_screener_scan(_ibkr_crypto_screener_store().snapshot(source_id), asset="crypto")
+        stage("PROPOSALS", {"status": "COMPLETED", "created_or_reused_count": len(imported["proposal_ids"]),
+              "proposal_ids": imported["proposal_ids"], "skipped": imported["skipped"]})
+        market = {"scan_id": scan_id, "source_scan_id": source_id,
+                  "candidate_count": len(imported["proposal_ids"]), "proposal_ids": imported["proposal_ids"],
+                  "result": imported, "orders_submitted": 0}
+        if kind == "FULL_MARKET_SCAN":
+            return {**market, "status": "COMPLETED"}
+    parent_id = str(job.get("parent_scan_id") or scan_id)
+    parent = {"result": market} if market else manager.status(parent_id) or {}
+    candidates = _review_checkpoint(scan_id, job, parent, proposal_store=_crypto_desk_store())
+    if not candidates:
+        stage("GPT_ANALYSIS", {"status": "SKIPPED_NO_CANDIDATES", "candidate_count": 0})
+        return {**market, "status": "SKIPPED_NO_CANDIDATES", "candidate_count": 0, "orders_submitted": 0}
+    stage("GPT_ANALYSIS", {"status": "REVIEW_PENDING", "candidate_count": len(candidates),
+          "reason_code": "CHATGPT_REVIEW_IMPORT_REQUIRED", "review_payload_available": True})
+    stage("KANBAN_PUBLICATION", {"status": "PENDING_AI_REVIEW", "published_count": 0})
+    return {**market, "status": "REVIEW_PENDING", "parent_scan_id": parent_id,
+            "candidate_count": len(candidates), "review_required": True, "orders_submitted": 0}
+
+
+@app.post("/api/ai-crypto-trade-desk/scans/{scan_type}")
+def start_crypto_desk_scan(scan_type: str, request: Request, body: dict):
+    _ai_trade_desk_role(request, "human")
+    kinds = {"full-market": "FULL_MARKET_SCAN", "full-ai": "FULL_AI_SCAN", "review": "GPT_REVIEW"}
+    if scan_type not in kinds:
+        raise HTTPException(404, "Unknown scan type")
+    try:
+        return _crypto_desk_scan_jobs().submit(job_type=kinds[scan_type],
+            parent_scan_id=body.get("parent_scan_id"), parameters={"universe": body.get("universe", "RADAR_SETUPS")})
+    except ValueError as exc:
+        raise HTTPException(400, str(exc)) from exc
+
+
+@app.get("/api/ai-crypto-trade-desk/scans")
+def crypto_desk_scans(limit: int = 20):
+    manager = _crypto_desk_scan_jobs()
+    with manager._connection() as con:
+        rows = con.execute("SELECT * FROM ai_trade_desk_scans ORDER BY updated_at DESC LIMIT ?",
+                           (max(1, min(limit, 100)),)).fetchall()
+    return {"runs": [manager._decode(row) for row in rows]}
+
+
+@app.get("/api/ai-crypto-trade-desk/scans/{scan_id}")
+def crypto_desk_scan(scan_id: str):
+    result = _crypto_desk_scan_jobs().status(scan_id)
+    if result is None:
+        raise HTTPException(404, "scan not found")
+    return result
+
+
+@app.post("/api/ai-crypto-trade-desk/scans/{scan_id}/cancel")
+def cancel_crypto_desk_scan(scan_id: str, request: Request):
+    _ai_trade_desk_role(request, "human")
+    result = _crypto_desk_scan_jobs().cancel(scan_id)
+    if result is None:
+        raise HTTPException(404, "scan not found")
+    return result
+
+
+def _crypto_review_checkpoint(scan_id, include_completed=False):
+    from src.decision.ai_trade_desk_scan import _review_checkpoint
+    manager = _crypto_desk_scan_jobs()
+    job = manager.status(scan_id)
+    if job is None:
+        raise HTTPException(404, "scan not found")
+    parent_id = str(job.get("parent_scan_id") or scan_id)
+    parent = manager.status(parent_id) or job
+    return _review_checkpoint(scan_id, job, parent, include_completed=include_completed,
+                              proposal_store=_crypto_desk_store())
+
+
+@app.get("/api/ai-crypto-trade-desk/scans/{scan_id}/review-payload")
+def crypto_desk_review_payload(scan_id: str, request: Request):
+    _ai_trade_desk_role(request, "human")
+    candidates = _crypto_review_checkpoint(scan_id)
+    return {"scan_id": scan_id, "candidates": candidates,
+            "reviewable_count": sum(bool(row.get("proposal_id")) for row in candidates),
+            "read_only": True, "orders_submitted": 0}
+
+
+@app.post("/api/ai-crypto-trade-desk/scans/{scan_id}/review-import")
+def crypto_desk_review_import(scan_id: str, request: Request, body: dict):
+    actor = _ai_trade_desk_role(request, "ai")
+    reviews = body.get("reviews")
+    if not isinstance(reviews, list):
+        raise HTTPException(400, "reviews must be a list")
+    checkpoint = {str(row.get("proposal_id")): row
+                  for row in _crypto_review_checkpoint(scan_id, include_completed=True)
+                  if row.get("proposal_id")}
+    fields = ("gpt_review_job_id", "parent_market_scan_id", "opportunity_id",
+              "proposal_origin_source_scan_id", "reviewed_observation_id",
+              "reviewed_source_candidate_id", "source_scan_id", "symbol", "strategy", "lifecycle_status")
+    published = []
+    for review in reviews:
+        if not isinstance(review, dict):
+            raise HTTPException(422, "review must be an object")
+        proposal_id = str(review.get("proposal_id") or "")
+        expected = checkpoint.get(proposal_id)
+        if expected is None:
+            raise HTTPException(422, "review proposal is not a parent-scan checkpoint candidate")
+        for field in fields:
+            if str(review.get(field) or "").upper() != str(expected.get(field) or "").upper():
+                raise HTTPException(422, f"review {field} does not match checkpoint")
+        if str(review.get("direction") or review.get("side") or "").upper() != str(expected.get("side") or expected.get("direction") or "").upper():
+            raise HTTPException(422, "review direction does not match checkpoint")
+        try:
+            published.append(_crypto_desk_store().publish_ai_review(proposal_id, review, actor=actor))
+        except (KeyError, ValueError) as exc:
+            raise HTTPException(422, str(exc)) from exc
+    aggregate = _crypto_desk_scan_jobs().reconcile_review_job(scan_id, proposal_store=_crypto_desk_store())
+    return {"scan_id": scan_id, "published": published, "count": len(published),
+            "aggregate": aggregate, "orders_submitted": 0}
+
+
+@app.post("/api/ai-crypto-trade-desk/scans/{scan_id}/review-reconcile")
+def crypto_desk_review_reconcile(scan_id: str, request: Request):
+    _ai_trade_desk_role(request, "human")
+    try:
+        return _crypto_desk_scan_jobs().reconcile_review_job(scan_id, proposal_store=_crypto_desk_store())
+    except (KeyError, ValueError) as exc:
+        raise HTTPException(422, str(exc)) from exc
+
+
 def _stock_universe():
     from src.symbol_universe import load_stock_symbols
 
@@ -2824,6 +3056,7 @@ def _stock_universe():
 
 @app.post("/api/market-screener")
 @app.get("/api/market-screener")
+@app.post("/api/crypto/market-screener")
 @app.get("/api/crypto/market-screener")
 def api_market_screener(
     request: Request,
@@ -2867,6 +3100,8 @@ def api_market_screener(
         _ai_trade_desk_role(request, "human")
     started = time.perf_counter()
     selected_asset = "crypto" if request.url.path.startswith("/api/crypto/") else "stock"
+    if selected_asset == "crypto" and IBKR_ONLY_CRYPTO:
+        raise HTTPException(503, "IBKR-only mode: crypto scanner is unavailable until IBKR market data is connected")
     universe_source = _normalize_scan_universe(scan_universe)
     if selected_asset == "crypto":
         crypto_state = _safe(da.load_crypto_dashboard_state, {})
@@ -2995,8 +3230,8 @@ def api_market_screener(
     result["radar_universe"] = universe_metadata if universe_source == "RADAR_SETUPS" else None
     if selected_asset == "stock" and request.method == "POST":
         result["source_scan_id"] = _ai_trade_desk_store().save_stock_scan(result)
-    if selected_asset == "crypto" and universe_source == "ALL_UNIVERSE" and result.get("scan_timestamp"):
-        result["source_scan_id"] = _crypto_screener_store().save(result, universe_source="ALL_UNIVERSE")
+    if selected_asset == "crypto" and result.get("scan_timestamp") and (request.method == "POST" or universe_source == "ALL_UNIVERSE"):
+        result["source_scan_id"] = _crypto_screener_store().save(result, universe_source=universe_source)
     result["orders_submitted"] = 0
     return result
 
@@ -3278,6 +3513,49 @@ def api_daily_trader_setups(side: str = ""):
 _hermes_review = HermesReview()
 
 
+def _crypto_review_evidence(symbol):
+    frame = da.get_crypto_bars(symbol, "intraday_5m")
+    if frame.empty:
+        return {"source": "OKX", "symbol": symbol, "current": False}
+    bar = frame.sort_values("date").iloc[-1]
+    stamp = pd.to_datetime(bar["date"], utc=True)
+    age = (pd.Timestamp.now(tz="UTC") - stamp).total_seconds()
+    return {"source": "OKX", "symbol": symbol, "timeframe": "5m",
+            "timestamp": stamp.isoformat(), "close": float(bar["close"]),
+            "current": 0 <= age <= 600}
+
+
+_crypto_hermes_review = HermesReview(crypto_evidence=_crypto_review_evidence)
+
+
+@app.get("/api/ai-crypto-trade-desk/hermes-review")
+def crypto_hermes_review_status():
+    return _crypto_hermes_review.status()
+
+
+@app.post("/api/ai-crypto-trade-desk/hermes-review")
+def start_crypto_hermes_review(request: Request):
+    _ai_trade_desk_role(request, "human")
+    origin = request.headers.get("origin")
+    if origin and origin != f"{request.url.scheme}://{request.url.netloc}":
+        raise HTTPException(403, "Same origin required")
+    return _crypto_hermes_review.start(_crypto_desk_store())
+
+
+@app.post("/api/ai-crypto-trade-desk/proposals/{proposal_id}/hermes-review")
+def start_crypto_card_hermes_review(request: Request, proposal_id: str):
+    _ai_trade_desk_role(request, "human")
+    origin = request.headers.get("origin")
+    if origin and origin != f"{request.url.scheme}://{request.url.netloc}":
+        raise HTTPException(403, "Same origin required")
+    try:
+        return _crypto_hermes_review.start(_crypto_desk_store(), proposal_id=proposal_id)
+    except KeyError as exc:
+        raise HTTPException(404, "proposal not found") from exc
+    except ValueError as exc:
+        raise HTTPException(409, str(exc)) from exc
+
+
 @app.get("/api/ai-trade-desk/hermes-review")
 def hermes_review_status():
     return _hermes_review.status()
@@ -3292,12 +3570,18 @@ def start_hermes_review(request: Request):
     return _hermes_review.start(_ai_trade_desk_store())
 
 
+@app.get("/api/ai-crypto-trade-desk/proposals")
 @app.get("/api/ai-trade-desk/proposals")
-def api_ai_trade_desk_proposals(status: str = ""):
+def api_ai_trade_desk_proposals(request: Request, status: str = ""):
     normalized = str(status or "").strip().upper() or None
     if normalized and normalized not in {"DISCOVERED", "UNDER_REVIEW", "HUMAN_REVIEWED_BLOCKED", "READY", "INVALIDATED", "APPROVED", "REJECTED", "SUBMITTED", "FILLED", "CANCELLED", "EXPIRED"}:
         raise HTTPException(400, "unsupported proposal status")
-    proposals = _ai_trade_desk_store().list(status=normalized)
+    store = _request_desk_store(request)
+    proposals = store.list(status=normalized)
+    if request.url.path.startswith("/api/ai-crypto-trade-desk/"):
+        for proposal in proposals:
+            _attach_crypto_ready_check(store, proposal)
+            proposal["hermes_review_pending"] = store.crypto_hermes_review_pending(proposal)
     active_counts = {}
     for proposal in proposals:
         opportunity_id = str(proposal.get("opportunity_id") or "")
@@ -3314,21 +3598,33 @@ def api_ai_trade_desk_proposals(status: str = ""):
     return {"proposals": proposals, "active_opportunities": [p for p in proposals if p["kanban_projection"] == "ACTIVE_OPPORTUNITY"], "historical_archived": [p for p in proposals if p["kanban_projection"] == "HISTORICAL_ARCHIVED"], "counts": counts, "read_only": True, "orders_submitted": 0, "approvals_created": 0, "execution_intents_created": 0}
 
 
+def _attach_crypto_ready_check(store, proposal):
+    try:
+        proposal["ready_check"], proposal["ready_observation_id"] = store.crypto_latest_ready_check(proposal)
+    except ValueError as exc:
+        proposal["ready_check"] = {"eligible": False, "reason_code": "LATEST_OBSERVATION_UNAVAILABLE", "reason": str(exc)}
+
+
+@app.get("/api/ai-crypto-trade-desk/proposals/{proposal_id}")
 @app.get("/api/ai-trade-desk/proposals/{proposal_id}")
-def api_ai_trade_desk_proposal(proposal_id: str):
-    proposal = _ai_trade_desk_store().get(proposal_id)
+def api_ai_trade_desk_proposal(request: Request, proposal_id: str):
+    proposal = _request_desk_store(request).get(proposal_id)
     if proposal is None:
         raise HTTPException(404, "proposal not found")
-    store = _ai_trade_desk_store()
-    return {"proposal": proposal, "events": store.events(proposal_id), "revisions": store.revisions(proposal_id), "observations": store.observations(proposal_id), "review_history": store.review_history(proposal_id), "read_only": True, "orders_submitted": 0}
+    store = _request_desk_store(request)
+    if request.url.path.startswith("/api/ai-crypto-trade-desk/"):
+        _attach_crypto_ready_check(store, proposal)
+        proposal["hermes_review_pending"] = store.crypto_hermes_review_pending(proposal)
+    return {"proposal": proposal, "events": store.events(proposal_id), "revisions": store.revisions(proposal_id), "observations": store.observations(proposal_id), "review_history": store.review_history(proposal_id), "crypto_order_attempt": store.crypto_order_attempt(proposal_id) if request.url.path.startswith('/api/ai-crypto-trade-desk/') else None, "read_only": True, "orders_submitted": 0}
 
 
+@app.post("/api/ai-crypto-trade-desk/proposals/{proposal_id}/ai-review/prepare")
 @app.post("/api/ai-trade-desk/proposals/{proposal_id}/ai-review/prepare")
 def api_ai_trade_desk_prepare_review(request: Request, proposal_id: str):
     """Prepare a proposal-scoped review payload; no model or mutation is performed."""
     _ai_trade_desk_role(request, "human")
     try:
-        payload = _ai_trade_desk_store().direct_review_payload(proposal_id)
+        payload = _request_desk_store(request).direct_review_payload(proposal_id)
     except KeyError as exc:
         raise HTTPException(404, str(exc)) from exc
     except ValueError as exc:
@@ -3336,6 +3632,7 @@ def api_ai_trade_desk_prepare_review(request: Request, proposal_id: str):
     return {"review_payload": payload, "review_status": "READY_FOR_AI_REVIEW", "read_only": True, "orders_submitted": 0, "approvals_created": 0, "execution_intents_created": 0}
 
 
+@app.post("/api/ai-crypto-trade-desk/proposals/{proposal_id}/ai-review")
 @app.post("/api/ai-trade-desk/proposals/{proposal_id}/ai-review")
 def api_ai_trade_desk_submit_review(request: Request, proposal_id: str, body: dict):
     """Persist a model-generated direct review through the existing AI boundary."""
@@ -3347,7 +3644,7 @@ def api_ai_trade_desk_submit_review(request: Request, proposal_id: str, body: di
     if decision not in {"AI_APPROVED", "AI_REJECTED", "HUMAN_REVIEW_REQUIRED"}:
         raise HTTPException(422, "review_result must be AI_APPROVED, AI_REJECTED, or HUMAN_REVIEW_REQUIRED")
     try:
-        authoritative = _ai_trade_desk_store().direct_review_payload(proposal_id)
+        authoritative = _request_desk_store(request).direct_review_payload(proposal_id)
         # Identity fields come only from the persisted proposal/observation;
         # model reasoning and decision fields remain caller-supplied.
         enriched = dict(review)
@@ -3358,7 +3655,7 @@ def api_ai_trade_desk_submit_review(request: Request, proposal_id: str, body: di
             "strategy", "direction", "lifecycle_status", "source_scan_id",
         ):
             enriched[key] = authoritative.get(key)
-        result = _ai_trade_desk_store().publish_ai_review(proposal_id, enriched, actor=actor)
+        result = _request_desk_store(request).publish_ai_review(proposal_id, enriched, actor=actor)
     except KeyError as exc:
         raise HTTPException(404, str(exc)) from exc
     except ValueError as exc:
@@ -3366,7 +3663,7 @@ def api_ai_trade_desk_submit_review(request: Request, proposal_id: str, body: di
     return {
         "proposal": result,
         "analytical_decision": enriched.get("review_result"),
-        "review_history": _ai_trade_desk_store().review_history(proposal_id),
+        "review_history": _request_desk_store(request).review_history(proposal_id),
         "read_only": True,
         "orders_submitted": 0,
         "approvals_created": 0,
@@ -3376,7 +3673,43 @@ def api_ai_trade_desk_submit_review(request: Request, proposal_id: str, body: di
 
 @app.get("/api/ai-trade-desk/stock-scans/latest")
 def latest_stock_scan():
-    snapshot = _ai_trade_desk_store().stock_scan()
+    return _desk_scan_summary(_ai_trade_desk_store().stock_scan())
+
+
+@app.get("/api/ai-crypto-trade-desk/crypto-scans/latest")
+def latest_crypto_desk_scan():
+    return _desk_scan_summary(_ibkr_crypto_screener_store().snapshot())
+
+
+@app.post("/api/ai-crypto-trade-desk/preview")
+def preview_crypto_desk(request: Request, body: dict):
+    _ai_trade_desk_role(request, "human")
+    from src.decision.ai_trade_desk import calculate_trade_metrics
+    try:
+        preview = calculate_trade_metrics(
+            direction=body.get("direction"), entry=body.get("entry"),
+            stop=body.get("stop"), target=body.get("target"), rr=body.get("rr"),
+            cash_allocation=body.get("cash_allocation"), max_risk_pct=body.get("max_risk_pct"),
+            quantity=body.get("quantity"), keep_target=bool(body.get("keep_target", False)),
+            calculation_driver=str(body.get("calculation_driver") or "rr"), fractional=True,
+        )
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    return {"preview": preview}
+
+
+@app.post("/api/ai-crypto-trade-desk/crypto-scans/{scan_id}/import")
+def import_crypto_desk_scan(request: Request, scan_id: str):
+    _ai_trade_desk_role(request, "human")
+    snapshot = _ibkr_crypto_screener_store().snapshot(scan_id)
+    if snapshot is None:
+        raise HTTPException(404, "Crypto scan unavailable")
+    result = _crypto_desk_store().import_screener_scan(snapshot, asset="crypto")
+    result.pop("active")
+    return result
+
+
+def _desk_scan_summary(snapshot):
     if not snapshot:
         return {"scan": None}
     rows = snapshot.pop("signals")
@@ -3425,13 +3758,14 @@ def api_ai_trade_desk_ingest(request: Request, body: dict):
     return {"proposal": proposal, "read_only": True, "orders_submitted": 0}
 
 
+@app.patch("/api/ai-crypto-trade-desk/proposals/{proposal_id}")
 @app.patch("/api/ai-trade-desk/proposals/{proposal_id}")
 def api_ai_trade_desk_update(request: Request, proposal_id: str, body: dict):
     actor = _ai_trade_desk_role(request, "human")
     if not isinstance(body, dict):
         raise HTTPException(400, "proposal update must be an object")
     try:
-        proposal = _ai_trade_desk_store().update(proposal_id, body, actor=actor, reason=str(body.get("reason") or ""))
+        proposal = _request_desk_store(request).update(proposal_id, body, actor=actor, reason=str(body.get("reason") or ""))
     except KeyError as exc:
         raise HTTPException(404, str(exc)) from exc
     except ValueError as exc:
@@ -3439,11 +3773,12 @@ def api_ai_trade_desk_update(request: Request, proposal_id: str, body: dict):
     return {"proposal": proposal, "read_only": True, "orders_submitted": 0}
 
 
+@app.post("/api/ai-crypto-trade-desk/proposals/{proposal_id}/board-column")
 @app.post("/api/ai-trade-desk/proposals/{proposal_id}/board-column")
 def api_ai_trade_desk_board_column(request: Request, proposal_id: str, body: dict):
     actor = _ai_trade_desk_role(request, "human")
     try:
-        _ai_trade_desk_store().move_board_card(proposal_id, str(body.get("column") or ""), actor=actor)
+        _request_desk_store(request).move_board_card(proposal_id, str(body.get("column") or ""), actor=actor)
     except KeyError as exc:
         raise HTTPException(404, "proposal_not_found") from exc
     except ValueError as exc:
@@ -3451,16 +3786,120 @@ def api_ai_trade_desk_board_column(request: Request, proposal_id: str, body: dic
     return {"column": body["column"]}
 
 
+@app.post("/api/ai-crypto-trade-desk/proposals/{proposal_id}/status")
 @app.post("/api/ai-trade-desk/proposals/{proposal_id}/status")
 def api_ai_trade_desk_status(request: Request, proposal_id: str, body: dict):
     actor = _ai_trade_desk_role(request, "human")
     try:
-        proposal = _ai_trade_desk_store().transition(proposal_id, str(body.get("status") or ""), actor=actor, details={"reason": str(body.get("reason") or "")})
+        proposal = _request_desk_store(request).transition(proposal_id, str(body.get("status") or ""), actor=actor, details={"reason": str(body.get("reason") or "")})
     except KeyError as exc:
         raise HTTPException(404, str(exc)) from exc
     except ValueError as exc:
         raise HTTPException(409, str(exc)) from exc
     return {"proposal": proposal, "read_only": True, "orders_submitted": 0, "approvals_created": 0, "execution_intents_created": 0}
+
+
+@app.post("/api/ai-crypto-trade-desk/proposals/{proposal_id}/place")
+def api_ai_crypto_trade_desk_place(request: Request, proposal_id: str, body: dict):
+    """Submit a human-confirmed crypto proposal once, to OKX Demo SPOT only."""
+    _ai_trade_desk_role(request, "human")
+    if IBKR_ONLY_CRYPTO:
+        raise HTTPException(503, "IBKR-only mode: crypto order placement is unavailable until IBKR crypto execution is connected")
+    if not isinstance(body, dict) or body.get("confirmed") is not True:
+        raise HTTPException(400, "explicit order confirmation is required")
+    store = _crypto_desk_store()
+    proposal = store.get(proposal_id)
+    if proposal is None:
+        raise HTTPException(404, "proposal not found")
+    status = str(proposal.get("status") or "")
+    if status not in {"READY", "HUMAN_REVIEWED_BLOCKED"}:
+        raise HTTPException(409, "order placement requires a proposal in the READY lane")
+    try:
+        readiness, observation_id = store.crypto_latest_ready_check(proposal)
+    except ValueError as exc:
+        raise HTTPException(409, str(exc)) from exc
+    if body.get("observation_id") != observation_id:
+        raise HTTPException(409, "latest observation changed; reopen the confirmation")
+    if status == "HUMAN_REVIEWED_BLOCKED" and body.get("acknowledge_blocked_signal") is not True:
+        raise HTTPException(409, "manual lifecycle override acknowledgment is required")
+    if status == "READY" and not readiness["eligible"]:
+        raise HTTPException(409, f"READY gate failed: {readiness['reason_code']}: {readiness['reason']}")
+    try:
+        revision = int(body["revision"])
+    except (KeyError, TypeError, ValueError):
+        raise HTTPException(400, "proposal revision is required")
+    if revision != int(proposal["revision"]):
+        raise HTTPException(409, "proposal revision changed; reopen the confirmation")
+    if not CRYPTO_SETTINGS.okx_simulated_trading or CRYPTO_SETTINGS.okx_account_mode != "spot":
+        raise HTTPException(409, "Crypto Desk requires OKX Demo SPOT mode")
+    direction = str(proposal.get("direction") or "").upper()
+    order_type = str(proposal.get("order_type") or "LIMIT").upper()
+    if direction != "LONG" or order_type not in {"LIMIT", "MARKET"}:
+        raise HTTPException(422, "OKX Demo SPOT supports LONG entries with LIMIT or MARKET orders")
+    try:
+        entry, stop, target, quantity, cash, risk, rr = (float(proposal[k]) for k in
+            ("entry", "stop", "target", "quantity", "cash_allocation", "max_risk_pct", "rr"))
+    except (KeyError, TypeError, ValueError):
+        raise HTTPException(422, "proposal order parameters are incomplete")
+    if not all(math.isfinite(x) and x > 0 for x in (entry, stop, target, quantity, cash, risk, rr)) or not stop < entry < target or risk > 100:
+        raise HTTPException(422, "proposal order parameters are invalid")
+    crypto_request = CryptoOrderRequest(symbol=normalize_okx_instrument(proposal["symbol"]), side="BUY",
+        entry=entry, stop=stop, target=target, quantity=quantity, account_equity=cash,
+        cash_available=cash, max_risk_pct=risk / 100, min_reward_risk_ratio=rr)
+    client_order_id = "cd" + proposal_id.replace("-", "")[-30:]
+    try:
+        previous = store.claim_crypto_order(proposal_id, revision, status, client_order_id=client_order_id, expected_observation_id=observation_id)
+    except ValueError as exc:
+        raise HTTPException(409, str(exc)) from exc
+    if previous:
+        raise HTTPException(409, f"An order attempt already exists ({previous['state']}); verify it before taking further action")
+    try:
+        result = execute_manual_demo_order(crypto_request, order_type=order_type, strict_quantity=True, client_order_id=client_order_id)
+    except Exception as exc:
+        result = {"ok": False, "status": "error", "message": str(exc)}
+    result.setdefault("client_order_id", client_order_id)
+    store.finish_crypto_order(proposal_id, result)
+    if not result.get("ok") or result.get("status") != "submitted":
+        if result.get("submission_attempted") is False:
+            raise HTTPException(422, "Order was not submitted: " + str(result.get("message") or "validation failed"))
+        raise HTTPException(409, "Order attempt needs reconciliation before retry: " + str(result.get("message") or "unknown result"))
+    return {"ok": True, "id": result.get("okx_order_id"), "created": True,
+            "message": result.get("message"), "quantity": result.get("quantity"),
+            "proposal_id": proposal_id, "proposal_revision": revision, "demo": True}
+
+
+@app.post("/api/ai-crypto-trade-desk/proposals/{proposal_id}/reconcile-order")
+def reconcile_crypto_desk_order(request: Request, proposal_id: str):
+    """Look up an uncertain attempt on OKX Demo; never create or retry an order."""
+    _ai_trade_desk_role(request, "human")
+    if IBKR_ONLY_CRYPTO:
+        raise HTTPException(503, "IBKR-only mode: OKX order lookup is disabled")
+    store = _crypto_desk_store()
+    proposal = store.get(proposal_id)
+    attempt = store.crypto_order_attempt(proposal_id)
+    if proposal is None or attempt is None:
+        raise HTTPException(404, "proposal or order attempt not found")
+    if not CRYPTO_SETTINGS.okx_simulated_trading or CRYPTO_SETTINGS.okx_account_mode != "spot":
+        raise HTTPException(409, "Reconciliation requires OKX Demo SPOT mode")
+    client_order_id = attempt["result"].get("client_order_id")
+    if not client_order_id:
+        raise HTTPException(409, "Client order ID unavailable; check OKX Demo order history manually")
+    if attempt["state"] == "SUBMITTED":
+        return {"state": "SUBMITTED", "result": attempt["result"], "orders_submitted": 0}
+    instrument = normalize_okx_instrument(proposal["symbol"])
+    try:
+        response = OKXClient().order_details(inst_id=instrument, client_order_id=client_order_id)
+    except Exception as exc:
+        raise HTTPException(502, "OKX lookup failed; the attempt remains blocked: " + str(exc)) from exc
+    rows = response.get("data") or []
+    row = rows[0] if len(rows) == 1 and isinstance(rows[0], dict) else {}
+    if row.get("instId") != instrument or row.get("clOrdId") != client_order_id or not row.get("ordId"):
+        raise HTTPException(409, "No matching order confirmed; the attempt remains blocked for manual verification")
+    result = {"ok": True, "status": "submitted", "client_order_id": client_order_id,
+              "okx_order_id": str(row["ordId"]), "exchange_state": row.get("state"),
+              "message": "Existing OKX Demo order confirmed by client order ID."}
+    store.finish_crypto_order(proposal_id, result)
+    return {"state": "SUBMITTED", "result": result, "orders_submitted": 0}
 
 
 @app.post("/api/ai-trade-desk/proposals/{proposal_id}/place")
@@ -3553,11 +3992,12 @@ def api_ai_trade_desk_place(request: Request, proposal_id: str, body: dict):
     }
 
 
+@app.post("/api/ai-crypto-trade-desk/proposals/{proposal_id}/reject")
 @app.post("/api/ai-trade-desk/proposals/{proposal_id}/reject")
 def api_ai_trade_desk_reject(request: Request, proposal_id: str, body: dict | None = None):
     actor = _ai_trade_desk_role(request, "human")
     try:
-        proposal = _ai_trade_desk_store().transition(proposal_id, "REJECTED", actor=actor, details={"reason": str((body or {}).get("reason") or "")})
+        proposal = _request_desk_store(request).transition(proposal_id, "REJECTED", actor=actor, details={"reason": str((body or {}).get("reason") or "")})
     except KeyError as exc:
         raise HTTPException(404, str(exc)) from exc
     except ValueError as exc:
@@ -4619,6 +5059,8 @@ def api_crypto_manual_orders():
 @app.post("/api/crypto/order/place")
 async def api_crypto_order_place(body: dict):
     """Submit a manual Strategy Crypto order to OKX Demo only."""
+    if IBKR_ONLY_CRYPTO:
+        raise HTTPException(503, "IBKR-only mode: OKX order placement is disabled")
     try:
         body = body or {}
         symbol = normalize_okx_instrument(str((body or {}).get("symbol", "") or ""))
@@ -4675,6 +5117,8 @@ async def api_crypto_order_place(body: dict):
 @app.post("/api/crypto/tradingview")
 @app.post("/api/webhook/tradingview/crypto")
 async def api_crypto_tradingview_webhook(body: dict, background_tasks: BackgroundTasks):
+    if IBKR_ONLY_CRYPTO:
+        raise HTTPException(503, "IBKR-only mode: OKX crypto webhook execution is disabled")
     try:
         accepted = enqueue_tradingview_webhook(body or {})
         execution_id = str((accepted.get("execution") or {}).get("id") or "")
@@ -4775,6 +5219,8 @@ def api_crypto_symbol(symbol: str):
 
 @app.get("/api/crypto/bars/{symbol}/{timeframe}")
 def api_crypto_bars(symbol: str, timeframe: str):
+    if IBKR_ONLY_CRYPTO:
+        raise HTTPException(503, "IBKR-only mode: legacy OKX bars are unavailable")
     inst_id = normalize_okx_instrument(symbol)
     tf = {
         "daily_live": "daily",

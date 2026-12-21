@@ -78,15 +78,15 @@
     "semantic_hash": "f067bba8e276aab4fd42adf4c1c6c5a1"
   },
   "dashboard_react/market_screener.py": {
-    "mtime": 1791735010.1230185,
-    "seen": 1791736177.403694,
-    "ast_hash": "1e11eb23bb72cb5a2a8e10bbd2d5c9dd",
+    "mtime": 1797820028.8331554,
+    "seen": 1797820144.2537289,
+    "ast_hash": "2856270bb9e826aac4152bd2da3e55b8",
     "semantic_hash": ""
   },
   "dashboard_react/server.py": {
-    "mtime": 1797712839.7678697,
-    "seen": 1797712981.0537577,
-    "ast_hash": "5d91bba6ea3f62eb48611584c7fe3764",
+    "mtime": 1797825014.4826112,
+    "seen": 1797825150.65947,
+    "ast_hash": "3d6d11f5a39f628d9dc81bd01a32281e",
     "semantic_hash": ""
   },
   "design_handoff/trading-bot-dashboard/project/ibkr-gerchik-bot/dashboard/app.py": {
@@ -156,9 +156,9 @@
     "semantic_hash": "a47f92efff8d7a388062745b50785c68"
   },
   "memory/order_requests.json": {
-    "mtime": 1797713802.6577518,
-    "seen": 1797713806.3087158,
-    "ast_hash": "8f49a1dd0dc71dbd9385c6af9069abca",
+    "mtime": 1797723675.7353144,
+    "seen": 1797787474.5104687,
+    "ast_hash": "f0fd12a9b3ead6a7ce0d08227146278d",
     "semantic_hash": ""
   },
   "migrations/001_inefficiency_reclaim_down.sql": {
@@ -228,9 +228,9 @@
     "semantic_hash": "83136972f5faaa18eff9b3fc1a2de4e1"
   },
   "src/brokers/ibkr.py": {
-    "mtime": 1793131349.43508,
-    "seen": 1793144088.5642302,
-    "ast_hash": "7159979f49012613bad57798b6988b4e",
+    "mtime": 1797825640.5947626,
+    "seen": 1797825751.682389,
+    "ast_hash": "7f7a72ccfdc640478d9c2468b220e445",
     "semantic_hash": ""
   },
   "src/config.py": {
@@ -270,9 +270,9 @@
     "semantic_hash": "4985b7214453d7117d353cfe8f4cddb6"
   },
   "src/crypto/okx_client.py": {
-    "mtime": 1793155024.6451292,
-    "seen": 1797308341.8701518,
-    "ast_hash": "5d240f0b1637fba0622e7ae33c85b514",
+    "mtime": 1797824498.166913,
+    "seen": 1797824642.9778929,
+    "ast_hash": "5255859824dcce68f8ab9d1d76c839f2",
     "semantic_hash": ""
   },
   "src/crypto/order_manager.py": {
@@ -1134,9 +1134,9 @@
     "semantic_hash": ""
   },
   "dashboard_react/index.html": {
-    "mtime": 1797713737.164324,
-    "seen": 1797713806.4571886,
-    "ast_hash": "8768afcd6df8e7abd0fecb257fdf15f8",
+    "mtime": 1797824355.332687,
+    "seen": 1797824643.142274,
+    "ast_hash": "8b4f94f12d6afe05b96d35ae205f990e",
     "semantic_hash": ""
   },
   "design_handoff/trading-bot-dashboard/README.md": {
@@ -1170,9 +1170,9 @@
     "semantic_hash": ""
   },
   "memory/TRADE_LOG.md": {
-    "mtime": 1797628204.6475701,
-    "seen": 1797702408.422313,
-    "ast_hash": "d7eab9f9dbd2d74cb99abac29e2a9fff",
+    "mtime": 1797714294.9793797,
+    "seen": 1797714675.1178217,
+    "ast_hash": "78f10109f17103384210df5b10259192",
     "semantic_hash": ""
   },
   "memory/TRADING_STRATEGY.md": {
@@ -1548,21 +1548,21 @@
     "semantic_hash": ""
   },
   "src/crypto/manual_order.py": {
-    "mtime": 1793151869.2588959,
-    "seen": 1797308341.8701494,
-    "ast_hash": "b03811d094ce7a98e6a82ed99cfe8636",
+    "mtime": 1797818574.9070888,
+    "seen": 1797818710.2812946,
+    "ast_hash": "c140ae3b795331a8918ec6eabf2c7c75",
     "semantic_hash": ""
   },
   "tests/test_crypto_manual_order.py": {
-    "mtime": 1793155055.0739524,
-    "seen": 1797308341.9001727,
-    "ast_hash": "b78f1b402158fc7ff27a4bf67d928e5e",
+    "mtime": 1797818602.3280923,
+    "seen": 1797818710.3792145,
+    "ast_hash": "59a1481cc71e367389eee7700326210b",
     "semantic_hash": ""
   },
   "tests/test_crypto_market_screener.py": {
-    "mtime": 1793151634.950113,
-    "seen": 1797308341.9001772,
-    "ast_hash": "2e5ad3cd2ca044d540f42f28599970ef",
+    "mtime": 1797820282.2527716,
+    "seen": 1797820342.0704794,
+    "ast_hash": "88824e6f5182081797106ff7a0f2bb3e",
     "semantic_hash": ""
   },
   "graphify-out/memory/query_20260824_125433_implement_market_screener_crypto_with_the_same_lp1.md": {
@@ -1872,9 +1872,9 @@
     "semantic_hash": ""
   },
   "tests/test_unified_stack_lifecycle.py": {
-    "mtime": 1792694030.19115,
-    "seen": 1792694085.633178,
-    "ast_hash": "25240cf6a60a5a020f492ffea0fe1b5c",
+    "mtime": 1797714683.0646594,
+    "seen": 1797714752.249609,
+    "ast_hash": "68842aa5836613b3053dda718f08e617",
     "semantic_hash": ""
   },
   "docs/UNIFIED_DASHBOARD_STACK_IMPLEMENTATION_REPORT.md": {
@@ -2172,9 +2172,9 @@
     "semantic_hash": ""
   },
   "src/mcp/trading_bot_server.py": {
-    "mtime": 1791168792.6888096,
-    "seen": 1791168905.804437,
-    "ast_hash": "373d4433a0b18d125aa82a1b636d7b9d",
+    "mtime": 1797716780.4196742,
+    "seen": 1797716876.1051831,
+    "ast_hash": "1066122ed7f49bdb431bb8a31764d680",
     "semantic_hash": ""
   },
   "src/mcp/trading_data_service.py": {
@@ -4686,15 +4686,15 @@
     "semantic_hash": ""
   },
   "src/decision/ai_trade_desk.py": {
-    "mtime": 1797712839.764505,
-    "seen": 1797712981.073043,
-    "ast_hash": "60b1d462d7f4ed200d99a233798596df",
+    "mtime": 1797820028.8441565,
+    "seen": 1797820144.2700577,
+    "ast_hash": "1f2ecb66261e1e1575f8d4ceb86da9a1",
     "semantic_hash": ""
   },
   "tests/test_ai_trade_desk.py": {
-    "mtime": 1797712898.5329332,
-    "seen": 1797712981.1344447,
-    "ast_hash": "a73dd0fb0d72d6b3e03fc3a36d090e41",
+    "mtime": 1797714067.1249652,
+    "seen": 1797714142.1323447,
+    "ast_hash": "1c2179672a10c1e0895ff595a65a3ebe",
     "semantic_hash": ""
   },
   "docs/chatgpt-integration-audit/07-AI-TRADE-DESK.md": {
@@ -5214,9 +5214,9 @@
     "semantic_hash": ""
   },
   "src/crypto_radar/screener_store.py": {
-    "mtime": 1793143512.6439562,
-    "seen": 1793144088.5678372,
-    "ast_hash": "287bb953338fde4d6212ad7b1171d7f6",
+    "mtime": 1797787207.9986515,
+    "seen": 1797787474.518759,
+    "ast_hash": "ea1fe2fe94af9ecff56607b5ca0cd503",
     "semantic_hash": ""
   },
   "tests/test_crypto_screener_radar_setups.py": {
@@ -6162,15 +6162,231 @@
     "semantic_hash": ""
   },
   "src/decision/hermes_review.py": {
-    "mtime": 1797711299.1868236,
-    "seen": 1797711365.4795487,
-    "ast_hash": "a749c23f2ab03ecf6498f3c091150fa3",
+    "mtime": 1797819695.261051,
+    "seen": 1797819826.7117147,
+    "ast_hash": "931d1731bfcf692f3a222405fee9a5d7",
     "semantic_hash": ""
   },
   "tests/test_hermes_review.py": {
     "mtime": 1797711299.2013137,
     "seen": 1797711365.5346463,
     "ast_hash": "0a97bd9492b5f4449eb095fe91221430",
+    "semantic_hash": ""
+  },
+  "tests/test_trading_bot_mcp_ai_trade_desk.py": {
+    "mtime": 1797716344.5930026,
+    "seen": 1797716876.1720426,
+    "ast_hash": "44813f10e28ba789a8d5b50b59a5220c",
+    "semantic_hash": ""
+  },
+  "docs/HERMES_AI_TRADE_DESK_MCP_WORKFLOW.md": {
+    "mtime": 1797716780.420674,
+    "seen": 1797716876.1909032,
+    "ast_hash": "d8f34f68dc45b0ff6e3c33155f33c71e",
+    "semantic_hash": ""
+  },
+  "tests/test_crypto_desk_handoff.py": {
+    "mtime": 1797820047.4207425,
+    "seen": 1797820144.3329,
+    "ast_hash": "b731b918af0f303e43e0a5b667f292fa",
+    "semantic_hash": ""
+  },
+  ".tmp/crypto-desk-browser-check.mjs": {
+    "mtime": 1797787788.4881158,
+    "seen": 1797787888.361771,
+    "ast_hash": "99febb83a52051333c29b897124a5120",
+    "semantic_hash": ""
+  },
+  ".tmp/crypto-desk-browser-finish.mjs": {
+    "mtime": 1797787803.1617703,
+    "seen": 1797787888.3617787,
+    "ast_hash": "f4a7c4528c4eaa2fd6ffece1aa942673",
+    "semantic_hash": ""
+  },
+  ".tmp/crypto-desk-browser-round2.mjs": {
+    "mtime": 1797787797.8850899,
+    "seen": 1797787888.361783,
+    "ast_hash": "2afcb6a49a5bc95dcd4f6647b247ead4",
+    "semantic_hash": ""
+  },
+  ".tmp/crypto-desk-modal-fix.py": {
+    "mtime": 1797789553.1240346,
+    "seen": 1797789735.6003556,
+    "ast_hash": "1c5eee30ea75b021bfcb7c34163e84be",
+    "semantic_hash": ""
+  },
+  ".tmp/crypto-desk-fixture-server.py": {
+    "mtime": 1797818097.758353,
+    "seen": 1797818346.9643943,
+    "ast_hash": "894c279d1ab6cbbab80ff1f300a02c50",
+    "semantic_hash": ""
+  },
+  ".tmp/crypto-desk-hermes-smoke.py": {
+    "mtime": 1797789923.5272925,
+    "seen": 1797790159.7822309,
+    "ast_hash": "6be9ffae547a9bda2567ec3482ee7a8b",
+    "semantic_hash": ""
+  },
+  ".tmp/crypto-desk-ui-20261220-round1.mjs": {
+    "mtime": 1797789795.4504511,
+    "seen": 1797790159.7824788,
+    "ast_hash": "497b863ffc574a695ca7caf1882abe84",
+    "semantic_hash": ""
+  },
+  ".tmp/crypto-desk-ui-20261220-round10.mjs": {
+    "mtime": 1797789994.462254,
+    "seen": 1797790159.7824838,
+    "ast_hash": "a16e0da62b3efb8425a8e15fee3cb8f2",
+    "semantic_hash": ""
+  },
+  ".tmp/crypto-desk-ui-20261220-round11.mjs": {
+    "mtime": 1797790007.0750337,
+    "seen": 1797790159.7824872,
+    "ast_hash": "5cf8d2cfd63e8a5d45a6822d1c78cd92",
+    "semantic_hash": ""
+  },
+  ".tmp/crypto-desk-ui-20261220-round12.mjs": {
+    "mtime": 1797790014.2152846,
+    "seen": 1797790159.7824903,
+    "ast_hash": "1888e561dacdbd89191dec6602411cc8",
+    "semantic_hash": ""
+  },
+  ".tmp/crypto-desk-ui-20261220-round13.mjs": {
+    "mtime": 1797790022.4173734,
+    "seen": 1797790159.782493,
+    "ast_hash": "6d51c03ce36cd3213676bbcf9010c12c",
+    "semantic_hash": ""
+  },
+  ".tmp/crypto-desk-ui-20261220-round14.mjs": {
+    "mtime": 1797790029.0408885,
+    "seen": 1797790159.7824967,
+    "ast_hash": "2501ebaa1628df58c32554f6b594dad7",
+    "semantic_hash": ""
+  },
+  ".tmp/crypto-desk-ui-20261220-round15.mjs": {
+    "mtime": 1797790035.9834201,
+    "seen": 1797790159.7825,
+    "ast_hash": "3b04b9c88eb55fa32520f7b15d12cf60",
+    "semantic_hash": ""
+  },
+  ".tmp/crypto-desk-ui-20261220-round16.mjs": {
+    "mtime": 1797790051.2644675,
+    "seen": 1797790159.7825036,
+    "ast_hash": "5cf8d2cfd63e8a5d45a6822d1c78cd92",
+    "semantic_hash": ""
+  },
+  ".tmp/crypto-desk-ui-20261220-round17.mjs": {
+    "mtime": 1797790059.2163725,
+    "seen": 1797790159.7825072,
+    "ast_hash": "331dc19f11065abc7bdf664affc16ba8",
+    "semantic_hash": ""
+  },
+  ".tmp/crypto-desk-ui-20261220-round18.mjs": {
+    "mtime": 1797790066.4642138,
+    "seen": 1797790159.78251,
+    "ast_hash": "2e6bdad1d323fbe5f0bf418983bd5e82",
+    "semantic_hash": ""
+  },
+  ".tmp/crypto-desk-ui-20261220-round2.mjs": {
+    "mtime": 1797789804.6813126,
+    "seen": 1797790159.7825127,
+    "ast_hash": "6d51c03ce36cd3213676bbcf9010c12c",
+    "semantic_hash": ""
+  },
+  ".tmp/crypto-desk-ui-20261220-round3.mjs": {
+    "mtime": 1797789811.8585565,
+    "seen": 1797790159.7825158,
+    "ast_hash": "f7ecc8b48867b48d3a6b70b366a6097d",
+    "semantic_hash": ""
+  },
+  ".tmp/crypto-desk-ui-20261220-round4.mjs": {
+    "mtime": 1797789820.4468665,
+    "seen": 1797790159.7825193,
+    "ast_hash": "5cf8d2cfd63e8a5d45a6822d1c78cd92",
+    "semantic_hash": ""
+  },
+  ".tmp/crypto-desk-ui-20261220-round5.mjs": {
+    "mtime": 1797789827.765462,
+    "seen": 1797790159.7825224,
+    "ast_hash": "854ee04b03f0cb6f27555e8615dbfdc9",
+    "semantic_hash": ""
+  },
+  ".tmp/crypto-desk-ui-20261220-round6.mjs": {
+    "mtime": 1797789852.872923,
+    "seen": 1797790159.7825255,
+    "ast_hash": "5cf8d2cfd63e8a5d45a6822d1c78cd92",
+    "semantic_hash": ""
+  },
+  ".tmp/crypto-desk-ui-20261220-round7.mjs": {
+    "mtime": 1797789880.6424618,
+    "seen": 1797790159.7825284,
+    "ast_hash": "854ee04b03f0cb6f27555e8615dbfdc9",
+    "semantic_hash": ""
+  },
+  ".tmp/crypto-desk-ui-20261220-round8.mjs": {
+    "mtime": 1797789888.742666,
+    "seen": 1797790159.7825315,
+    "ast_hash": "0c25f2205728dd07d8e743b4c7d3212c",
+    "semantic_hash": ""
+  },
+  ".tmp/crypto-desk-ui-20261220-round9.mjs": {
+    "mtime": 1797789896.220175,
+    "seen": 1797790159.7825341,
+    "ast_hash": "6ad98fae1e693ba00a0dad5f817b2b3c",
+    "semantic_hash": ""
+  },
+  ".tmp/crypto-desk-ui-20261220-round19.mjs": {
+    "mtime": 1797790128.1176314,
+    "seen": 1797790339.8813298,
+    "ast_hash": "34f2ba545ab4818e0667c40a81a04bf7",
+    "semantic_hash": ""
+  },
+  ".tmp/crypto-desk-ui-20261220-round20.mjs": {
+    "mtime": 1797818145.442744,
+    "seen": 1797818346.96774,
+    "ast_hash": "5bee03ca65e29657e34f007cfd691576",
+    "semantic_hash": ""
+  },
+  ".tmp/crypto-ready-check-ui.py": {
+    "mtime": 1797819265.7446084,
+    "seen": 1797819442.783023,
+    "ast_hash": "6833310eea1c2f37bcb9113da25781f4",
+    "semantic_hash": ""
+  },
+  "tests/test_ibkr_only_crypto.py": {
+    "mtime": 1797824567.1745496,
+    "seen": 1797824643.0991054,
+    "ast_hash": "b66b80fc851854ed5d1e27b1c1af0505",
+    "semantic_hash": ""
+  },
+  ".tmp/ibkr-crypto-readonly-probe.py": {
+    "mtime": 1797824637.7816987,
+    "seen": 1797824862.9568577,
+    "ast_hash": "d85dc99dea03cf1a9db24403800db804",
+    "semantic_hash": ""
+  },
+  "src/crypto_radar/ibkr_feed.py": {
+    "mtime": 1797825038.6228957,
+    "seen": 1797825150.6751292,
+    "ast_hash": "01f13b348a301c6785a8a947da33af4e",
+    "semantic_hash": ""
+  },
+  "tests/test_ibkr_crypto_feed.py": {
+    "mtime": 1797825640.5957615,
+    "seen": 1797825751.784329,
+    "ast_hash": "b3591629e6bab559098c07171f9b3b31",
+    "semantic_hash": ""
+  },
+  ".tmp/ibkr-crypto-scan-probe.py": {
+    "mtime": 1797825026.2830446,
+    "seen": 1797825150.5849206,
+    "ast_hash": "99b640790ffc89aa9289ae39b3829dc7",
+    "semantic_hash": ""
+  },
+  ".tmp/ibkr-crypto-five-year-probe.py": {
+    "mtime": 1797825640.5917606,
+    "seen": 1797825751.5401857,
+    "ast_hash": "051a5e6b2a7d1af3fec8b63e2f9465f1",
     "semantic_hash": ""
   }
 }

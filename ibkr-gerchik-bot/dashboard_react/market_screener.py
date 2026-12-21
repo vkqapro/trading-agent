@@ -4,7 +4,7 @@ import math
 import re
 from collections import Counter
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Any, Callable
 
 import pandas as pd
@@ -111,9 +111,10 @@ def _date_value(value: Any) -> object | None:
     return None if pd.isna(parsed) else parsed.date()
 
 
-def _is_current_session_date(value: Any) -> bool:
+def _is_current_session_date(value: Any, *, asset_class: str = "stock") -> bool:
     current = _date_value(value)
-    return current == datetime.now().astimezone().date() if current is not None else False
+    today = datetime.now(timezone.utc).date() if asset_class == "crypto" else datetime.now().astimezone().date()
+    return current == today if current is not None else False
 
 
 def _wilder(values: pd.Series, period: int) -> pd.Series:
@@ -910,7 +911,7 @@ def _detect_signals(
         return []
     entry_day = data.iloc[-1]
     if entry_day_partial is None:
-        entry_day_partial = _is_current_session_date(entry_day.get("date"))
+        entry_day_partial = _is_current_session_date(entry_day.get("date"), asset_class=params.asset_class)
     signal_bar = data.iloc[-2]
     first_two_bar = data.iloc[-3]
     atr = _num(entry_day.get("atr_clean_14"))
@@ -1029,7 +1030,7 @@ def run_market_screener(
             reason_log.append(row)
             reason_counts["insufficient_data"] += 1
             continue
-        entry_day_partial = _is_current_session_date(frame.iloc[-1]["date"])
+        entry_day_partial = _is_current_session_date(frame.iloc[-1]["date"], asset_class=params.asset_class)
         if entry_day_partial:
             in_progress_symbols.append(symbol)
         plan = watchlist.get(symbol, {}) if isinstance(watchlist, dict) else {}

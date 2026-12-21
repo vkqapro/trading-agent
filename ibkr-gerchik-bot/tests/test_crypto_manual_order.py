@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+from decimal import Decimal
 from types import SimpleNamespace
 import tempfile
 import unittest
@@ -54,6 +55,12 @@ class FakeOKXClient:
 
 
 class CryptoManualOrderTests(unittest.TestCase):
+    def test_decimal_format_preserves_integer_trailing_zeroes(self) -> None:
+        self.assertEqual(manual_order._decimal_text(Decimal("100")), "100")
+        self.assertEqual(manual_order._decimal_text(Decimal("10")), "10")
+        self.assertEqual(manual_order._decimal_text(Decimal("100.00")), "100")
+        self.assertEqual(manual_order._decimal_text(Decimal("0.0100")), "0.01")
+
     def test_demo_limit_order_submits_attached_stop_target_and_persists_receipt(self) -> None:
         fake = FakeOKXClient()
         with tempfile.TemporaryDirectory() as temp_dir:
@@ -87,8 +94,20 @@ class CryptoManualOrderTests(unittest.TestCase):
 
         self.assertFalse(result["ok"])
         self.assertEqual(result["status"], "error")
+        self.assertFalse(result["submission_attempted"])
         self.assertIn("must stay true", result["message"])
         self.assertFalse(any(name == "place_spot_order" for name, _payload in fake.calls))
+
+    def test_timeout_after_send_is_marked_as_attempted(self) -> None:
+        fake = FakeOKXClient()
+        def timeout(**kwargs):
+            raise TimeoutError("response unavailable")
+        fake.place_spot_order = timeout
+        with tempfile.TemporaryDirectory() as temp_dir:
+            with patch.object(manual_order, "STATE_PATH", Path(temp_dir) / "manual_okx_orders.json"):
+                result = execute_manual_demo_order(_request(), order_type="LIMIT", client=fake)
+        self.assertFalse(result["ok"])
+        self.assertTrue(result["submission_attempted"])
 
     def test_spot_short_is_rejected_before_exchange_submission(self) -> None:
         fake = FakeOKXClient()

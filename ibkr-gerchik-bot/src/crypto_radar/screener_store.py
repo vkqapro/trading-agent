@@ -51,6 +51,15 @@ class CryptoScreenerStore:
             )
         return scan_id
 
+    def snapshot(self, scan_id: str | None = None) -> dict[str, Any] | None:
+        with sqlite3.connect(self.path) as db:
+            row = db.execute(
+                "SELECT scan_id, payload_json FROM crypto_screener_snapshots "
+                "WHERE ? IS NULL OR scan_id=? ORDER BY created_at DESC, rowid DESC LIMIT 1",
+                (scan_id, scan_id),
+            ).fetchone()
+        return {**json.loads(row[1]), "source_scan_id": row[0]} if row else None
+
     def _invalid(self, reason_code: str, reason: str) -> dict[str, Any]:
         return {
             "source": "CRYPTO_SCREENER",

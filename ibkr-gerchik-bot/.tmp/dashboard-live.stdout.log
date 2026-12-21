@@ -1,0 +1,4 @@
+INFO:     127.0.0.1:58594 - "GET /api/crypto/market-screener HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:58593 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58595 - "GET /api/ai-crypto-trade-desk/proposals HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58596 - "POST /api/ibkr-crypto/market-screener?timeframe=5M HTTP/1.1" 400 Bad Request
