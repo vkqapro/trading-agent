@@ -119,9 +119,78 @@ def run_stock_market_screener(
         "anchor_message": scan.get("anchor_message"),
         "universe_size": scan.get("universe_size"),
         "signal_count": len(signals),
-        "ready_count": sum(row.get("status") == "READY" for row in signals),
+        "anchor_status": scan.get("anchor_status"),
+        "missing_anchor_symbols": len(scan.get("anchor_warnings") or []),
+        "ready_count": sum(row.get("status") == "READY" and row.get("entry_day") == anchor_date for row in signals),
         "orders_submitted": 0,
     }
+
+
+def _scan_summary(scan: Mapping[str, Any], anchor_date: str) -> dict[str, Any]:
+    signals = scan.get("signals") or []
+    return {
+        "source_scan_id": scan.get("source_scan_id"),
+        "anchor_date": scan.get("anchor_date"),
+        "latest_available_date": scan.get("latest_available_date"),
+        "anchor_message": scan.get("anchor_message"),
+        "universe_size": scan.get("universe_size"),
+        "signal_count": len(signals),
+        "anchor_status": scan.get("anchor_status"),
+        "missing_anchor_symbols": len(scan.get("anchor_warnings") or []),
+        "ready_count": sum(row.get("status") == "READY" and row.get("entry_day") == anchor_date for row in signals),
+        "orders_submitted": 0,
+    }
+
+
+@mcp.tool()
+def start_stock_trade_desk_run(
+    anchor_date: str,
+    strategies: str = "LP1,LP2,PRB1,PRB2",
+    side: str = "ALL",
+    scan_universe: str = "all",
+) -> dict[str, Any]:
+    """Run stock scan and import its exact snapshot into AI Trade Desk."""
+    if not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", str(anchor_date or "")):
+        raise ValueError("anchor_date must use YYYY-MM-DD")
+    store = _desk_store()
+    run_id = store.create_trade_desk_run(
+        anchor_date=anchor_date,
+        request={"strategies": strategies, "side": side, "scan_universe": scan_universe},
+    )
+    try:
+        scanned = _dashboard_request(
+            "/api/market-screener", method="POST",
+            query={"anchor_date": anchor_date, "strategies": strategies, "side": side, "scan_universe": scan_universe},
+        )
+        scan = scanned.get("scan") if isinstance(scanned.get("scan"), dict) else scanned
+        summary = _scan_summary(scan, anchor_date)
+        if str(summary.get("anchor_date") or "") != anchor_date:
+            raise ValueError("scanner returned a different anchor_date")
+        source_scan_id = str(summary.get("source_scan_id") or "")
+        if not re.fullmatch(r"stock-[a-f0-9]{32}", source_scan_id):
+            raise ValueError("scanner did not return a valid source_scan_id")
+        store.update_trade_desk_run(run_id, source_scan_id=source_scan_id, stage="IMPORTING")
+        imported = _dashboard_request(
+            f"/api/ai-trade-desk/stock-scans/{urllib.parse.quote(source_scan_id, safe='')}/import", method="POST",
+        )
+        proposal_ids = imported.get("proposal_ids") or []
+        skipped = imported.get("skipped") or {}
+        store.update_trade_desk_run(
+            run_id, status="READY_FOR_REVIEW", stage="REVIEW_QUEUE",
+            imported_count=len(proposal_ids), skipped_count=sum(int(value or 0) for value in skipped.values()),
+        )
+        result = store.trade_desk_run_summary(run_id)
+        result.update({"scan": summary, "imported": len(proposal_ids), "skipped": skipped, "orders_submitted": 0})
+        return result
+    except Exception as exc:
+        store.update_trade_desk_run(run_id, status="FAILED", stage="ERROR", errors=[str(exc)])
+        raise
+
+
+@mcp.tool()
+def get_stock_trade_desk_run(run_id: str) -> dict[str, Any]:
+    """Return durable counts and errors for one stock AI Trade Desk run."""
+    return _desk_store().trade_desk_run_summary(str(run_id or ""))
 
 
 @mcp.tool()
@@ -146,7 +215,7 @@ def send_stock_scan_to_ai_trade_desk(source_scan_id: str) -> dict[str, Any]:
 
 
 @mcp.tool()
-def get_ai_trade_desk_review_queue(limit: int = 50) -> dict[str, Any]:
+def get_ai_trade_desk_review_queue(limit: int = 50, run_id: str | None = None) -> dict[str, Any]:
     """Return persisted AI Trade Desk cards ready for Hermes to review.
 
     Use the Trading Bot Data and Strategy Scanner MCP tools for current
@@ -155,21 +224,21 @@ def get_ai_trade_desk_review_queue(limit: int = 50) -> dict[str, Any]:
     if not 1 <= int(limit) <= 100:
         raise ValueError("limit must be between 1 and 100")
     store = _desk_store()
-    cards = [
-        card for card in store.list(status="DISCOVERED")
-        if store.stock_review_pending(card)
-    ][:int(limit)]
+    cards = (store.trade_desk_run_cards(str(run_id), limit=int(limit)) if run_id
+             else [card for card in store.list() if store.stock_review_pending(card)][:int(limit)])
     queue = []
     for card in cards:
         payload = store.direct_review_payload(card["proposal_id"])
         payload["revision"] = card["revision"]
         payload["ai_review_status"] = card["ai_review_status"]
+        if run_id:
+            payload["run_id"] = str(run_id)
         queue.append(payload)
-    return {"count": len(queue), "cards": queue, "orders_submitted": 0}
+    return {"count": len(queue), "cards": queue, "run_id": run_id, "orders_submitted": 0}
 
 
 @mcp.tool()
-def publish_hermes_trade_desk_review(reviews: list[Mapping[str, Any]]) -> dict[str, Any]:
+def publish_hermes_trade_desk_review(reviews: list[Mapping[str, Any]], run_id: str | None = None) -> dict[str, Any]:
     """Persist Hermes JSON verdicts without changing human workflow state.
 
     Each item must contain proposal_id, revision, review_result, rating,
@@ -178,6 +247,8 @@ def publish_hermes_trade_desk_review(reviews: list[Mapping[str, Any]]) -> dict[s
     if not reviews or len(reviews) > 100:
         raise ValueError("reviews must contain between 1 and 100 items")
     store = _desk_store()
+    if run_id and store.trade_desk_run(str(run_id)) is None:
+        raise ValueError("trade_desk_run_not_found")
     published = []
     errors = []
     for item in reviews:
@@ -186,10 +257,21 @@ def publish_hermes_trade_desk_review(reviews: list[Mapping[str, Any]]) -> dict[s
             expected_revision = int(item.get("revision"))
             if not proposal_id:
                 raise ValueError("proposal_id is required")
+            item_run_id = str(item.get("run_id") or run_id or "")
             review = dict(item)
             review.pop("revision", None)
+            review.pop("run_id", None)
             review["model_provider"] = "Hermes · trading-analyst"
             payload = store.direct_review_payload(proposal_id)
+            if item_run_id:
+                item_run = store.trade_desk_run(item_run_id)
+                if item_run is None:
+                    raise ValueError("trade_desk_run_not_found")
+                if str(payload.get("reviewed_source_scan_id") or "") != str(item_run.get("source_scan_id") or ""):
+                    raise ValueError("review source_scan_id does not match trade desk run")
+                if store.trade_desk_run_review_exists(item_run_id, proposal_id, str(payload["reviewed_observation_id"])):
+                    published.append(proposal_id)
+                    continue
             if payload["ai_review_status"] == "COMPLETED" and (
                 review.get("reviewed_observation_id") != payload["reviewed_observation_id"]
                 or not store.stock_review_pending(store.get(proposal_id))
@@ -197,15 +279,20 @@ def publish_hermes_trade_desk_review(reviews: list[Mapping[str, Any]]) -> dict[s
                 raise ValueError("New review requires the pending observation ID")
             for key, value in payload.items():
                 review.setdefault(key, value)
-            store.publish_ai_review(
+            published_card = store.publish_ai_review(
                 proposal_id, review, actor="hermes-trading-analyst-mcp",
                 expected_revision=expected_revision,
                 expected_review_status=payload["ai_review_status"],
             )
             published.append(proposal_id)
+            if item_run_id:
+                store.record_trade_desk_run_review(
+                    item_run_id, proposal_id, str(payload["reviewed_observation_id"]),
+                    str(published_card.get("ai_review", {}).get("review_result") or review.get("review_result")),
+                )
         except Exception as exc:
             errors.append({"proposal_id": item.get("proposal_id"), "error": str(exc)})
-    return {
+    result = {
         "published_count": len(published),
         "published_proposal_ids": published,
         "errors": errors,
@@ -213,6 +300,18 @@ def publish_hermes_trade_desk_review(reviews: list[Mapping[str, Any]]) -> dict[s
         "approvals_created": 0,
         "execution_intents_created": 0,
     }
+    if run_id:
+        summary = store.trade_desk_run_summary(str(run_id))
+        total = int(summary.get("imported_count") or 0)
+        if errors:
+            status, stage = "PARTIAL", "REVIEW_ERRORS"
+        elif total and int(summary.get("reviewed_count") or 0) >= total:
+            status, stage = "COMPLETED", "HUMAN_REVIEW"
+        else:
+            status, stage = "REVIEWING", "REVIEW_QUEUE"
+        store.update_trade_desk_run(str(run_id), status=status, stage=stage, errors=errors)
+        result["run"] = store.trade_desk_run_summary(str(run_id))
+    return result
 
 
 @mcp.tool()

@@ -622,6 +622,32 @@ def _daily_live_frame(symbol: str, asset: str = "stock") -> pd.DataFrame:
     return build_partial_daily_frame(daily, intraday)
 
 
+def _wait_for_market_data_cycle(*, max_wait_seconds: float = 180.0) -> dict[str, Any]:
+    """Wait for an in-flight IBKR collector cycle before a live stock scan."""
+    status_path = Path(SETTINGS.paths.runtime_dir) / "market_data_collector_status.json"
+    try:
+        status = json.loads(status_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {"state": "STATUS_UNAVAILABLE"}
+    initial_cycle = status.get("cycle")
+    state = str(status.get("state") or "").upper()
+    if state not in {"STARTING", "COLLECTING"}:
+        return status
+
+    deadline = time.monotonic() + max_wait_seconds
+    while time.monotonic() < deadline:
+        time.sleep(2.0)
+        try:
+            status = json.loads(status_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        state = str(status.get("state") or "").upper()
+        if status.get("cycle") != initial_cycle and state not in {"STARTING", "COLLECTING"}:
+            return status
+    status["preflight_warning"] = "IBKR collector cycle did not finish before the scan timeout."
+    return status
+
+
 def _weekly_live_frame(symbol: str, asset: str = "stock") -> pd.DataFrame:
     """Return weekly OHLCV with current-week daily/live data stitched in."""
     daily = _daily_live_frame(symbol, asset)
@@ -3260,6 +3286,14 @@ def api_market_screener(
         fees_per_share=max(0.0, min(5.0, float(fees_per_share or 0.0))),
         require_complete_quality=bool(require_complete_quality),
     )
+    market_data_preflight = {"state": "NOT_REQUIRED"}
+    if (
+        selected_asset == "stock"
+        and request.method == "POST"
+        and params.anchor_date == datetime.now(ET).date().isoformat()
+        and params.timeframe == "1D"
+    ):
+        market_data_preflight = _wait_for_market_data_cycle()
     result = run_market_screener(
         symbols=symbols,
         bars_loader=lambda symbol, selected_timeframe: _screener_frame(symbol, selected_timeframe, selected_asset),
@@ -3270,8 +3304,16 @@ def api_market_screener(
     result["eligible_symbol_count"] = len(symbols)
     result["actual_scanned_symbol_count"] = len(symbols)
     result["scan_duration_ms"] = round((time.perf_counter() - started) * 1000.0, 2)
+    result["market_data_preflight"] = {
+        key: market_data_preflight.get(key)
+        for key in ("state", "cycle", "last_cycle_at", "latest_fresh_cycle_at", "preflight_warning")
+        if market_data_preflight.get(key) is not None
+    }
     result["ready_count"] = sum(
-        1 for row in (result.get("signals") or []) if str(row.get("status") or "").upper() == "READY"
+        1
+        for row in (result.get("signals") or [])
+        if str(row.get("status") or "").upper() == "READY"
+        and (not params.anchor_date or str(row.get("entry_day") or "") == params.anchor_date)
     )
     result["rejected_count"] = len(result.get("rejected") or [])
     result["near_miss_count"] = len(result.get("near_misses") or [])
@@ -3727,6 +3769,34 @@ def api_ai_trade_desk_submit_review(request: Request, proposal_id: str, body: di
 @app.get("/api/ai-trade-desk/stock-scans/latest")
 def latest_stock_scan():
     return _desk_scan_summary(_ai_trade_desk_store().stock_scan())
+
+
+@app.get("/api/ai-trade-desk/runs/latest")
+def latest_ai_trade_desk_run():
+    result = _ai_trade_desk_store().latest_trade_desk_run()
+    if result is None:
+        raise HTTPException(404, "No Trade Desk runs found")
+    return result
+
+
+@app.get("/api/ai-trade-desk/runs/{run_id}")
+def ai_trade_desk_run_detail(run_id: str):
+    try:
+        return _ai_trade_desk_store().trade_desk_run_summary(run_id)
+    except KeyError as exc:
+        raise HTTPException(404, "Trade Desk run not found") from exc
+
+
+@app.get("/api/ai-trade-desk/runs/{run_id}/queue")
+def ai_trade_desk_run_queue(run_id: str, limit: int = 100):
+    if not 1 <= int(limit) <= 100:
+        raise HTTPException(400, "limit must be between 1 and 100")
+    try:
+        store = _ai_trade_desk_store()
+        cards = [store.direct_review_payload(card["proposal_id"]) for card in store.trade_desk_run_cards(run_id, limit=int(limit))]
+        return {"run_id": run_id, "count": len(cards), "cards": cards}
+    except KeyError as exc:
+        raise HTTPException(404, "Trade Desk run not found") from exc
 
 
 @app.get("/api/ai-crypto-trade-desk/crypto-scans/latest")

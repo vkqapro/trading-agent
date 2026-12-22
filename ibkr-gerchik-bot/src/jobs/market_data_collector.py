@@ -20,8 +20,8 @@ from src.jobs.session_utils import (
 def _collector_session_bounds(now: datetime) -> tuple[datetime, datetime]:
     """Return the intraday collection window for the date represented by ``now``."""
     start = now.replace(
-        hour=SETTINGS.trading_hours.market_open_hour,
-        minute=SETTINGS.trading_hours.market_open_minute,
+        hour=SETTINGS.trading_hours.market_data_collector_start_hour,
+        minute=SETTINGS.trading_hours.market_data_collector_start_minute,
         second=0,
         microsecond=0,
     )
@@ -54,8 +54,8 @@ def _collector_session_state(now: datetime) -> str:
 
 def _next_collector_open(now: datetime) -> datetime:
     next_open = now.replace(
-        hour=SETTINGS.trading_hours.market_open_hour,
-        minute=SETTINGS.trading_hours.market_open_minute,
+        hour=SETTINGS.trading_hours.market_data_collector_start_hour,
+        minute=SETTINGS.trading_hours.market_data_collector_start_minute,
         second=0,
         microsecond=0,
     )

@@ -308,6 +308,35 @@ class AITradeDeskStore:
                 );
                 CREATE INDEX IF NOT EXISTS idx_ai_trade_review_history_proposal
                     ON ai_trade_review_history(proposal_id, created_at);
+                CREATE TABLE IF NOT EXISTS ai_trade_desk_runs (
+                    run_id TEXT PRIMARY KEY,
+                    asset TEXT NOT NULL,
+                    anchor_date TEXT,
+                    source_scan_id TEXT,
+                    request_json TEXT NOT NULL DEFAULT '{}',
+                    status TEXT NOT NULL,
+                    stage TEXT NOT NULL,
+                    imported_count INTEGER NOT NULL DEFAULT 0,
+                    skipped_count INTEGER NOT NULL DEFAULT 0,
+                    reviewed_count INTEGER NOT NULL DEFAULT 0,
+                    published_count INTEGER NOT NULL DEFAULT 0,
+                    ai_approved_count INTEGER NOT NULL DEFAULT 0,
+                    human_review_required_count INTEGER NOT NULL DEFAULT 0,
+                    ai_rejected_count INTEGER NOT NULL DEFAULT 0,
+                    errors_json TEXT NOT NULL DEFAULT '[]',
+                    created_at TEXT NOT NULL,
+                    updated_at TEXT NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS ai_trade_desk_run_reviews (
+                    run_id TEXT NOT NULL,
+                    proposal_id TEXT NOT NULL,
+                    reviewed_observation_id TEXT NOT NULL,
+                    review_result TEXT NOT NULL,
+                    published_at TEXT NOT NULL,
+                    PRIMARY KEY(run_id, proposal_id, reviewed_observation_id)
+                );
+                CREATE INDEX IF NOT EXISTS idx_ai_trade_desk_runs_scan ON ai_trade_desk_runs(source_scan_id);
+                CREATE INDEX IF NOT EXISTS idx_ai_trade_desk_run_reviews_run ON ai_trade_desk_run_reviews(run_id);
                 """
             )
             columns = {row[1] for row in con.execute("PRAGMA table_info(ai_trade_proposals)").fetchall()}
@@ -330,6 +359,16 @@ class AITradeDeskStore:
                 result[key.removesuffix("_json")] = json.loads(raw)
             except (TypeError, ValueError):
                 result[key.removesuffix("_json")] = {}
+        review = result.get("ai_review") if isinstance(result.get("ai_review"), Mapping) else {}
+        result["ai_verdict"] = str(review.get("review_result") or "PENDING")
+        status = str(result.get("status") or "")
+        result["human_decision"] = (
+            "APPROVED" if status in {"APPROVED", "SUBMITTED", "FILLED"}
+            else "REJECTED" if status in {"INVALIDATED", "REJECTED", "EXPIRED", "CANCELLED"}
+            else "PENDING"
+        )
+        result["workflow_stage"] = result.get("board_column") or status
+        result["execution_eligible"] = False
         return result
 
     def list(self, *, status: str | None = None) -> list[dict[str, Any]]:
@@ -349,13 +388,122 @@ class AITradeDeskStore:
         scan_id = "stock-" + uuid.uuid4().hex
         snapshot = {key: result.get(key) for key in (
             "scan_timestamp", "timeframe", "anchor_date", "latest_available_date",
-            "anchor_message", "universe_source", "universe_size", "params", "signals")}
+            "anchor_message", "anchor_status", "anchor_warnings", "market_data_preflight",
+            "universe_source", "universe_size", "params", "signals")}
         snapshot["source_scan_id"] = scan_id
         with self._connection() as con:
             con.execute("INSERT INTO stock_screener_snapshots VALUES (?,?)", (scan_id, _json(snapshot)))
             con.execute("DELETE FROM stock_screener_snapshots WHERE rowid NOT IN "
                         "(SELECT rowid FROM stock_screener_snapshots ORDER BY rowid DESC LIMIT 50)")
         return scan_id
+
+    def create_trade_desk_run(self, *, anchor_date: str | None, request: Mapping[str, Any] | None = None) -> str:
+        run_id = "aitd-run-" + uuid.uuid4().hex
+        now = _now()
+        with self._connection() as con:
+            con.execute(
+                "INSERT INTO ai_trade_desk_runs(run_id,asset,anchor_date,request_json,status,stage,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?)",
+                (run_id, "stock", anchor_date, _json(dict(request or {})), "RUNNING", "SCANNING", now, now),
+            )
+        return run_id
+
+    def update_trade_desk_run(self, run_id: str, **changes: Any) -> dict[str, Any]:
+        allowed = {
+            "source_scan_id", "status", "stage", "imported_count", "skipped_count",
+            "reviewed_count", "published_count", "ai_approved_count",
+            "human_review_required_count", "ai_rejected_count", "errors_json",
+        }
+        updates = {key: value for key, value in changes.items() if key in allowed}
+        if not updates:
+            return self.trade_desk_run(run_id)
+        if "errors" in changes:
+            updates["errors_json"] = _json(list(changes["errors"] or []))
+        updates["updated_at"] = _now()
+        assignments = ", ".join(f"{key}=?" for key in updates)
+        with self._connection() as con:
+            con.execute(f"UPDATE ai_trade_desk_runs SET {assignments} WHERE run_id=?", (*updates.values(), run_id))
+        result = self.trade_desk_run(run_id)
+        if result is None:
+            raise KeyError("trade_desk_run_not_found")
+        return result
+
+    def trade_desk_run(self, run_id: str) -> dict[str, Any] | None:
+        with self._connection() as con:
+            row = con.execute("SELECT * FROM ai_trade_desk_runs WHERE run_id=?", (run_id,)).fetchone()
+        if row is None:
+            return None
+        result = dict(row)
+        try:
+            result["request"] = json.loads(result.pop("request_json"))
+        except (TypeError, ValueError):
+            result["request"] = {}
+        try:
+            result["errors"] = json.loads(result.pop("errors_json"))
+        except (TypeError, ValueError):
+            result["errors"] = []
+        return result
+
+    def latest_trade_desk_run(self) -> dict[str, Any] | None:
+        with self._connection() as con:
+            row = con.execute("SELECT run_id FROM ai_trade_desk_runs ORDER BY updated_at DESC, created_at DESC LIMIT 1").fetchone()
+        return self.trade_desk_run_summary(str(row[0])) if row else None
+
+    def record_trade_desk_run_review(self, run_id: str, proposal_id: str, observation_id: str, review_result: str) -> None:
+        with self._connection() as con:
+            con.execute(
+                "INSERT OR IGNORE INTO ai_trade_desk_run_reviews(run_id,proposal_id,reviewed_observation_id,review_result,published_at) VALUES(?,?,?,?,?)",
+                (run_id, proposal_id, observation_id, review_result, _now()),
+            )
+
+    def trade_desk_run_review_exists(self, run_id: str, proposal_id: str, observation_id: str) -> bool:
+        with self._connection() as con:
+            return con.execute(
+                "SELECT 1 FROM ai_trade_desk_run_reviews WHERE run_id=? AND proposal_id=? AND reviewed_observation_id=?",
+                (run_id, proposal_id, observation_id),
+            ).fetchone() is not None
+
+    def trade_desk_run_summary(self, run_id: str) -> dict[str, Any]:
+        run = self.trade_desk_run(run_id)
+        if run is None:
+            raise KeyError("trade_desk_run_not_found")
+        with self._connection() as con:
+            rows = con.execute(
+                "SELECT review_result, COUNT(*) AS count FROM ai_trade_desk_run_reviews WHERE run_id=? GROUP BY review_result",
+                (run_id,),
+            ).fetchall()
+        verdicts = {str(row["review_result"]): int(row["count"]) for row in rows}
+        run.update(
+            reviewed_count=sum(verdicts.values()),
+            published_count=sum(verdicts.values()),
+            ai_approved_count=verdicts.get("AI_APPROVED", 0),
+            human_review_required_count=verdicts.get("HUMAN_REVIEW_REQUIRED", 0),
+            ai_rejected_count=verdicts.get("AI_REJECTED", 0),
+        )
+        return run
+
+    def trade_desk_run_cards(self, run_id: str, *, limit: int = 100) -> list[dict[str, Any]]:
+        run = self.trade_desk_run(run_id)
+        if run is None:
+            raise KeyError("trade_desk_run_not_found")
+        source_scan_id = str(run.get("source_scan_id") or "")
+        if not source_scan_id:
+            return []
+        cards = []
+        for proposal in self.list():
+            if proposal.get("status") not in {"DISCOVERED", "UNDER_REVIEW", "HUMAN_REVIEWED_BLOCKED", "READY"}:
+                continue
+            try:
+                observation = self.latest_reviewable_observation(proposal["proposal_id"])
+            except (KeyError, ValueError):
+                continue
+            if str(observation.get("source_scan_id") or "") != source_scan_id:
+                continue
+            if not self.stock_review_pending(proposal):
+                continue
+            cards.append(proposal)
+            if len(cards) >= limit:
+                break
+        return cards
 
     def stock_scan(self, scan_id: str | None = None) -> dict[str, Any] | None:
         with self._connection() as con:
@@ -375,6 +523,8 @@ class AITradeDeskStore:
             try:
                 if row["status"] != "READY" or row["lifecycle_status"] in TERMINAL_LIFECYCLES:
                     raise ValueError("Skipped or terminal signal")
+                if asset == "stock" and snapshot.get("anchor_date") and row.get("entry_day") != snapshot["anchor_date"]:
+                    raise ValueError("Signal entry day differs from requested anchor")
                 candidate = dict(row, symbol=row["ticker"], asset_class=asset, level=row["level_price"],
                     entry=row["entry_price"], planned_entry=row["planned_entry_price"],
                     stop=row["stop_price"], target=row["take_profit_price"],
@@ -406,7 +556,7 @@ class AITradeDeskStore:
         direction = str(candidate.get("side") or candidate.get("direction") or "").strip().upper()
         scanner_status = str(candidate.get("scanner_status") or "CANDIDATE").strip().upper()
         lifecycle = str(candidate.get("lifecycle_status") or "UNKNOWN").strip().upper()
-        if (not re.fullmatch(r"[A-Z0-9.-]{1,16}", symbol) or symbol == "ALL"
+        if (not re.fullmatch(r"[A-Z0-9_.-]{1,16}", symbol) or symbol == "ALL"
                 or strategy not in {"LP1", "LP2", "PRB1", "PRB2"}
                 or direction not in {"LONG", "SHORT"}):
             raise ValueError("unsupported candidate identity")
@@ -449,6 +599,17 @@ class AITradeDeskStore:
             if existing:
                 existing_id = str(existing["proposal_id"])
                 con.execute("INSERT OR IGNORE INTO ai_trade_observations(observation_id,proposal_id,opportunity_id,source_scan_id,source_candidate_id,observed_at,candidate_json) VALUES(?,?,?,?,?,?,?)", (observation_id, existing_id, opportunity_id, source_scan_id, source_candidate_id, timestamp, _json(dict(candidate))))
+                inserted_observation = int(con.execute("SELECT changes()").fetchone()[0] or 0) == 1
+                if inserted_observation:
+                    # A newer scanner observation supersedes the prior AI
+                    # verdict, but never changes the human decision/status.
+                    # The card returns to DISCOVERED until Hermes reviews the
+                    # new observation, while the old verdict remains in the
+                    # immutable review history.
+                    con.execute(
+                        "UPDATE ai_trade_proposals SET board_column='DISCOVERED',updated_at=? WHERE proposal_id=?",
+                        (timestamp, existing_id),
+                    )
                 row = con.execute("SELECT p.*, (SELECT COUNT(*) FROM ai_trade_observations o WHERE o.proposal_id=p.proposal_id) AS observation_count FROM ai_trade_proposals p WHERE p.proposal_id=?", (existing_id,)).fetchone()
                 return self._decode(row)
             con.execute(
@@ -536,7 +697,7 @@ class AITradeDeskStore:
         return latest
 
     def stock_review_pending(self, proposal: Mapping[str, Any]) -> bool:
-        if proposal.get("status") != "DISCOVERED":
+        if proposal.get("status") not in {"DISCOVERED", "UNDER_REVIEW", "HUMAN_REVIEWED_BLOCKED", "READY"}:
             return False
         if proposal.get("ai_review_status") != "COMPLETED":
             return True
@@ -601,6 +762,14 @@ class AITradeDeskStore:
             "source": candidate,
             "human_status": proposal.get("status"),
             "ai_review_status": proposal.get("ai_review_status"),
+            "ai_verdict": proposal.get("ai_verdict"),
+            "workflow_stage": proposal.get("workflow_stage"),
+            "observation_count": proposal.get("observation_count", 0),
+            "observed_at": observation.get("observed_at"),
+            "anchor_date": candidate.get("anchor_date") or proposal.get("anchor_date"),
+            "latest_available_date": candidate.get("latest_available_date"),
+            "anchor_message": candidate.get("anchor_message"),
+            "data_quality_complete": candidate.get("data_quality_complete"),
             "orders_submitted": 0,
             "approvals_created": 0,
             "execution_intents_created": 0,
@@ -730,6 +899,13 @@ class AITradeDeskStore:
         normalized["opportunity_id"] = current.get("opportunity_id")
         normalized["proposal_origin_source_scan_id"] = current["source_scan_id"]
         normalized["proposal_origin_source_candidate_id"] = current["source_candidate_id"]
+        review_result = str(normalized.get("review_result") or "").strip().upper()
+        normalized["review_result"] = review_result
+        board_column = {
+            "AI_APPROVED": "READY",
+            "HUMAN_REVIEW_REQUIRED": "UNDER_REVIEW",
+            "AI_REJECTED": "INVALIDATED",
+        }.get(review_result)
         reviewed_observation_id = str(normalized.get("reviewed_observation_id") or "").strip()
         fingerprint = self._review_fingerprint(normalized)
         legacy_history_seed: tuple[str, str, str, str] | None = None
@@ -778,7 +954,12 @@ class AITradeDeskStore:
                     (proposal_id, expected_status, expected_revision, expected_review_status, expected_review_status, proposal_id, reviewed_observation_id),
                 ).fetchone():
                     raise ValueError("Proposal changed during review")
-            con.execute("UPDATE ai_trade_proposals SET ai_reasoning=?,ai_model=?,ai_review_status='COMPLETED',ai_review_json=?,updated_at=? WHERE proposal_id=?", (str(normalized["ai_reasoning"]), str(normalized["model_provider"]), _json(normalized), normalized["review_timestamp"], proposal_id))
+            if board_column:
+                con.execute("UPDATE ai_trade_proposals SET ai_reasoning=?,ai_model=?,ai_review_status='COMPLETED',ai_review_json=?,board_column=?,updated_at=? WHERE proposal_id=?", (str(normalized["ai_reasoning"]), str(normalized["model_provider"]), _json(normalized), board_column, normalized["review_timestamp"], proposal_id))
+            else:
+                # Keep compatibility with legacy review labels while ensuring
+                # the three canonical Hermes verdicts project to their lanes.
+                con.execute("UPDATE ai_trade_proposals SET ai_reasoning=?,ai_model=?,ai_review_status='COMPLETED',ai_review_json=?,updated_at=? WHERE proposal_id=?", (str(normalized["ai_reasoning"]), str(normalized["model_provider"]), _json(normalized), normalized["review_timestamp"], proposal_id))
             if legacy_history_seed is not None:
                 old_observation_id, old_source_scan_id, old_fingerprint, old_json = legacy_history_seed
                 con.execute(

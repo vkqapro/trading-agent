@@ -567,6 +567,8 @@ class TradingHours:
     timezone: str = _env_str("TRADING_TIMEZONE", "America/New_York")
     market_open_hour: int = _env_int("MARKET_OPEN_HOUR", 9)
     market_open_minute: int = _env_int("MARKET_OPEN_MINUTE", 30)
+    market_data_collector_start_hour: int = _env_int("MARKET_DATA_COLLECTOR_START_HOUR", 9)
+    market_data_collector_start_minute: int = _env_int("MARKET_DATA_COLLECTOR_START_MINUTE", 35)
     open_scan_start_hour: int = _env_int("OPEN_SCAN_START_HOUR", 9)
     open_scan_start_minute: int = _env_int("OPEN_SCAN_START_MINUTE", 35)
     open_scan_end_hour: int = _env_int("OPEN_SCAN_END_HOUR", 10)

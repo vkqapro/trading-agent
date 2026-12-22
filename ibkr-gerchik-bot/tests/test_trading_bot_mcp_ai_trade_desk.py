@@ -41,7 +41,8 @@ def test_mcp_screener_contract_persists_snapshot_metadata(monkeypatch):
                 "latest_available_date": "2026-12-18",
                 "anchor_message": "",
                 "universe_size": 396,
-                "signals": [{"status": "READY"}, {"status": "missed_due_to_gap"}],
+                "signals": [{"status": "READY", "entry_day": "2026-12-18"},
+                            {"status": "READY", "entry_day": "2026-12-17"}, {"status": "missed_due_to_gap"}],
             }
         },
     )
@@ -94,3 +95,37 @@ def test_mcp_import_and_hermes_publish_round_trip(tmp_path: Path, monkeypatch):
 def test_mcp_import_rejects_non_stock_snapshot_id():
     with pytest.raises(ValueError, match="Stock Screener"):
         trading_bot_server.send_stock_scan_to_ai_trade_desk("run-not-stock")
+
+
+def test_mcp_continuous_run_scopes_queue_and_reconciles_verdict_counts(tmp_path: Path, monkeypatch):
+    store = AITradeDeskStore(tmp_path / "continuous.db")
+    source_scan_id = "stock-" + "c" * 32
+    proposal = store.ingest({**stock_candidate(), "source_scan_id": source_scan_id}, idempotency_key="mcp:continuous:qcom")
+    monkeypatch.setattr(trading_bot_server, "_desk_store", lambda: store)
+    calls = []
+
+    def dashboard_request(path, **kwargs):
+        calls.append(path)
+        if path == "/api/market-screener":
+            return {"scan": {"source_scan_id": source_scan_id, "anchor_date": "2026-12-18",
+                              "latest_available_date": "2026-12-18", "anchor_message": "",
+                              "universe_size": 396, "signals": [{"status": "READY", "entry_day": "2026-12-18"}]}}
+        return {"source_scan_id": source_scan_id, "proposal_ids": [proposal["proposal_id"]], "skipped": {}}
+
+    monkeypatch.setattr(trading_bot_server, "_dashboard_request", dashboard_request)
+    run = trading_bot_server.start_stock_trade_desk_run("2026-12-18")
+    run_id = run["run_id"]
+    assert run["imported_count"] == 1
+    queue = trading_bot_server.get_ai_trade_desk_review_queue(limit=100, run_id=run_id)
+    assert queue["count"] == 1
+    card = queue["cards"][0]
+    published = trading_bot_server.publish_hermes_trade_desk_review([{
+        "proposal_id": card["proposal_id"], "revision": card["revision"],
+        "review_result": "AI_REJECTED", "rating": 10,
+        "ai_reasoning": ["The setup is not current"], "strengths": [],
+        "weaknesses": ["Stale entry"], "risk_observations": ["No order"],
+    }], run_id=run_id)
+    assert published["run"]["status"] == "COMPLETED"
+    assert published["run"]["ai_rejected_count"] == 1
+    assert store.get(proposal["proposal_id"])["board_column"] == "INVALIDATED"
+    assert calls == ["/api/market-screener", f"/api/ai-trade-desk/stock-scans/{source_scan_id}/import"]

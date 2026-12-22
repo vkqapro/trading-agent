@@ -1033,6 +1033,12 @@ def run_market_screener(
                     "reason": "anchor_data_unavailable",
                 }
             )
+            if params.asset_class == "stock":
+                warning = anchor_warnings[-1]
+                rejected.append(warning)
+                reason_log.append(warning)
+                reason_counts["anchor_data_unavailable"] += 1
+                continue
         frame = _add_metrics(_apply_anchor_date(raw_frame, params.anchor_date))
         if frame.empty or len(frame) < 40:
             row = {"ticker": symbol, "reason": "insufficient_data"}
@@ -1087,7 +1093,7 @@ def run_market_screener(
     signals.sort(key=lambda item: (-float(item.get("score") or 0.0), -float(item.get("expected_R_multiple") or 0.0), -float(item.get("liquidity_quality") or 0.0), item.get("ticker", "")))
     anchor_status = "UNSPECIFIED"
     if requested_anchor is not None:
-        if anchor_warnings and in_progress_symbols:
+        if anchor_warnings and (in_progress_symbols or (params.asset_class == "stock" and len(anchor_warnings) < len(symbols))):
             anchor_status = "PARTIAL"
         elif anchor_warnings:
             anchor_status = "MISSING"
@@ -1106,6 +1112,11 @@ def run_market_screener(
             if latest is not None
             else f"No {anchor_label} for requested anchor {requested_anchor}."
         )
+        if params.asset_class == "stock":
+            anchor_message = (
+                f"{len(anchor_warnings)} of {len(symbols)} symbols skipped: no bar for {requested_anchor}. "
+                "Stock signals use only the requested session."
+            )
     elif in_progress_symbols:
         anchor_message = "Anchor includes an in-progress session; opening price is usable, but the candle is not complete."
     return {

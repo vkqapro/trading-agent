@@ -206,7 +206,11 @@ class HermesReview:
                 if self.crypto_evidence:
                     cards = [p for p in store.list() if store.crypto_hermes_review_pending(p)]
                 else:
-                    cards = [p for p in store.list(status="DISCOVERED") if store.stock_review_pending(p)]
+                    # Stock cards can carry a new scanner observation while a
+                    # human is reviewing the previous one.  The store's
+                    # observation gate is authoritative; filtering only by
+                    # status silently skipped READY/UNDER_REVIEW cards.
+                    cards = [p for p in store.list() if store.stock_review_pending(p)]
             self.progress = dict(status="RUNNING" if cards else "EMPTY", total=len(cards),
                                  published=0, failed=0, errors=[])
             if cards:
