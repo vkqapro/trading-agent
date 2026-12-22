@@ -461810,3 +461810,24 @@ Reasons:
 - **manual_candidates**: none
 - **scan_count**: 1
 - **skip_reason_summary**: {'no_signal': 383, 'technical_atr_too_low, atr_travel_exhausted': 1, 'missing_live_data': 7, 'missing_required_chart_history': 1, 'technical_atr_too_low': 1}
+
+## Manual Trade KMB (2026-12-22T14:10:44)
+- **status**: executed
+- **dry_run**: False
+- **symbol**: KMB
+- **strategy**: ai_trade_desk_lp1_manual_setup
+- **level_type**: ai_trade_desk_proposal
+- **direction**: long
+- **signal**: BUY
+- **entry**: 103.27
+- **stop_loss**: 100.4577
+- **target**: 108.894701
+- **reward_risk**: 2.000036
+- **partial_targets**: []
+- **quantity**: 4
+- **market_order_id**: 1604
+- **stop_order_id**: 1605
+- **limit_order_id**: 1606
+- **manual_override**: True
+- **entry_order_type**: LIMIT
+- **broker_statuses**: {'market_order': 'Submitted', 'stop_order': 'PreSubmitted', 'limit_order': 'PreSubmitted'}

@@ -258,6 +258,7 @@ class OrderManager:
         allow_extended_hours_order: bool = True,
         time_in_force: str | None = "GTC",
         entry_order_type: str = "MARKET",
+        order_ref: str | None = None,
     ) -> Tuple[bool, Dict[str, object]]:
         """Place a human-initiated (dashboard) order.
 
@@ -332,6 +333,7 @@ class OrderManager:
             return True, payload
 
         limit_price = target
+        order_ref = str(order_ref or f"manual-{signal.symbol}-{uuid.uuid4().hex[:12]}")[:32]
         if entry_order_type == "LIMIT":
             entry_order, stop_order, limit_order = self.broker.place_limit_bracket_order(
                 signal.symbol,
@@ -342,6 +344,7 @@ class OrderManager:
                 limit_price=limit_price,
                 outside_rth=allow_extended_hours_order,
                 tif=time_in_force,
+                order_ref=order_ref,
             )
         elif entry_order_type == "STOP_LIMIT":
             entry_order, stop_order, limit_order = self.broker.place_stop_limit_bracket_order(
@@ -352,7 +355,7 @@ class OrderManager:
                 entry_limit_price=signal.entry,
                 stop_price=signal.stop,
                 target_price=target,
-                order_ref=f"manual-{signal.symbol}-{uuid.uuid4().hex[:12]}",
+                order_ref=order_ref,
                 tif=time_in_force or "GTC",
                 outside_rth=allow_extended_hours_order,
             )
@@ -365,6 +368,7 @@ class OrderManager:
                 limit_price=limit_price,
                 outside_rth=allow_extended_hours_order,
                 tif=time_in_force,
+                order_ref=order_ref,
             )
         broker_statuses = {
             "market_order": entry_order.status,
@@ -379,6 +383,7 @@ class OrderManager:
             )
             if getattr(entry_order, "detail", ""):
                 payload["reasons"] = [entry_order.detail]
+            payload["order_ref"] = order_ref
             LOGGER.warning("Broker cancelled manual bracket order: %s", payload)
             return False, payload
 
@@ -393,6 +398,7 @@ class OrderManager:
         payload["manual_override"] = True
         payload["entry_order_type"] = entry_order_type
         payload["broker_statuses"] = broker_statuses
+        payload["order_ref"] = order_ref
         append_markdown_log(SETTINGS.paths.trade_log, f"Manual Trade {signal.symbol}", payload)
         self.alerter.send_trade_executed(payload)
         return True, payload

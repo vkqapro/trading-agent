@@ -335,6 +335,7 @@ def _process_place(
         allow_extended_hours_order=True,
         time_in_force="GTC",
         entry_order_type=str(request.get("entry_order_type") or "MARKET"),
+        order_ref=str(request.get("order_ref") or request.get("proposal_id") or request.get("id") or "")[:32] or None,
     )
     payload = payload if isinstance(payload, dict) else {"status": "unknown"}
     payload_status = str(payload.get("status", "")).lower()

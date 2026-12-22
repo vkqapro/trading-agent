@@ -160,6 +160,7 @@ def _place_record(
         "confidence": setup.get("confidence"),
         "proposal_id": setup.get("proposal_id"),
         "proposal_revision": setup.get("proposal_revision"),
+        "order_ref": setup.get("order_ref"),
         "idempotency_key": setup.get("idempotency_key"),
         "manual_lifecycle_override": bool(setup.get("manual_lifecycle_override")),
         "scanner_lifecycle": setup.get("scanner_lifecycle"),

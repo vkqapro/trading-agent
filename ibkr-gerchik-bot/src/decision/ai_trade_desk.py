@@ -257,6 +257,7 @@ class AITradeDeskStore:
                     ai_model TEXT,
                     ai_review_status TEXT NOT NULL DEFAULT 'NOT_REVIEWED',
                     ai_review_json TEXT NOT NULL DEFAULT '{}',
+                    order_lifecycle_json TEXT NOT NULL DEFAULT '{}',
                     warnings_json TEXT NOT NULL,
                     source_json TEXT NOT NULL,
                     status TEXT NOT NULL,
@@ -346,6 +347,8 @@ class AITradeDeskStore:
                 con.execute("ALTER TABLE ai_trade_proposals ADD COLUMN ai_review_status TEXT NOT NULL DEFAULT 'NOT_REVIEWED'")
             if "ai_review_json" not in columns:
                 con.execute("ALTER TABLE ai_trade_proposals ADD COLUMN ai_review_json TEXT NOT NULL DEFAULT '{}'")
+            if "order_lifecycle_json" not in columns:
+                con.execute("ALTER TABLE ai_trade_proposals ADD COLUMN order_lifecycle_json TEXT NOT NULL DEFAULT '{}'")
             if "opportunity_id" not in columns:
                 con.execute("ALTER TABLE ai_trade_proposals ADD COLUMN opportunity_id TEXT")
             if "board_column" not in columns:
@@ -355,13 +358,14 @@ class AITradeDeskStore:
     @staticmethod
     def _decode(row: sqlite3.Row) -> dict[str, Any]:
         result = dict(row)
-        for key in ("warnings_json", "source_json", "ai_review_json"):
+        for key in ("warnings_json", "source_json", "ai_review_json", "order_lifecycle_json"):
             raw = result.pop(key, "{}")
             try:
                 result[key.removesuffix("_json")] = json.loads(raw)
             except (TypeError, ValueError):
                 result[key.removesuffix("_json")] = {}
         review = result.get("ai_review") if isinstance(result.get("ai_review"), Mapping) else {}
+        lifecycle = result.get("order_lifecycle") if isinstance(result.get("order_lifecycle"), Mapping) else {}
         result["ai_verdict"] = str(review.get("review_result") or "PENDING")
         status = str(result.get("status") or "")
         result["human_decision"] = (
@@ -370,8 +374,45 @@ class AITradeDeskStore:
             else "PENDING"
         )
         result["workflow_stage"] = result.get("board_column") or status
+        lifecycle_column = str(lifecycle.get("state") or "").upper()
+        if lifecycle_column in {"ORDER_RECONCILIATION", "PLACED_ORDER", "ACTIVE_ORDER", "CLOSED_ORDER"}:
+            result["board_column"] = lifecycle_column
+            result["workflow_stage"] = lifecycle_column
+            result["order_lifecycle"] = dict(lifecycle)
+        else:
+            result.pop("order_lifecycle", None)
         result["execution_eligible"] = False
         return result
+
+    def order_lifecycle(self, proposal_id: str) -> dict[str, Any] | None:
+        proposal = self.get(proposal_id)
+        lifecycle = proposal.get("order_lifecycle") if proposal else None
+        return dict(lifecycle) if isinstance(lifecycle, Mapping) and lifecycle else None
+
+    def set_order_lifecycle(self, request_id: str, proposal_id: str, lifecycle: Mapping[str, Any]) -> None:
+        now = _now()
+        value = {**dict(lifecycle), "request_id": str(request_id), "updated_at": now}
+        with self._connection() as con:
+            con.execute("BEGIN IMMEDIATE")
+            row = con.execute("SELECT status,order_lifecycle_json FROM ai_trade_proposals WHERE proposal_id=?", (proposal_id,)).fetchone()
+            if row is None:
+                raise KeyError("proposal_not_found")
+            try:
+                prior = json.loads(row["order_lifecycle_json"] or "{}")
+            except (TypeError, ValueError):
+                prior = {}
+            prior_state = str(prior.get("state") or "") if isinstance(prior, dict) else ""
+            next_state = str(value.get("state") or "")
+            if prior_state != next_state:
+                con.execute("UPDATE ai_trade_proposals SET order_lifecycle_json=?,updated_at=? WHERE proposal_id=?",
+                            (_json(value), now, proposal_id))
+            else:
+                con.execute("UPDATE ai_trade_proposals SET order_lifecycle_json=? WHERE proposal_id=?",
+                            (_json(value), proposal_id))
+            if prior_state != next_state:
+                con.execute("INSERT INTO ai_trade_proposal_events(proposal_id,event_type,actor,details_json,created_at) VALUES(?,?,?,?,?)",
+                            (proposal_id, "BROKER_ORDER_LIFECYCLE_CHANGED", "ibkr_reconciliation",
+                             _json({"from": prior_state or None, "to": next_state, "request_id": request_id, "reason": value.get("reason")}), now))
 
     def list(self, *, status: str | None = None) -> list[dict[str, Any]]:
         with self._connection() as con:
@@ -781,6 +822,8 @@ class AITradeDeskStore:
         current = self.get(proposal_id)
         if current is None:
             raise KeyError("proposal_not_found")
+        if current.get("order_lifecycle"):
+            raise ValueError("proposal has an IBKR order lifecycle; its trade setup is locked")
         if current["status"] in {"INVALIDATED", "EXPIRED", "REJECTED", "SUBMITTED", "FILLED", "CANCELLED"}:
             raise ValueError("terminal proposal cannot be edited")
         direction = str(changes.get("direction", current["direction"])).upper()
@@ -997,9 +1040,15 @@ class AITradeDeskStore:
             raise ValueError("unsupported board column")
         with self._connection() as con:
             con.execute("BEGIN IMMEDIATE")
-            row = con.execute("SELECT board_column FROM ai_trade_proposals WHERE proposal_id=?", (proposal_id,)).fetchone()
+            row = con.execute("SELECT board_column,order_lifecycle_json FROM ai_trade_proposals WHERE proposal_id=?", (proposal_id,)).fetchone()
             if row is None:
                 raise KeyError("proposal_not_found")
+            try:
+                lifecycle = json.loads(row["order_lifecycle_json"] or "{}")
+            except (TypeError, ValueError):
+                lifecycle = {}
+            if isinstance(lifecycle, dict) and lifecycle.get("state") in {"ORDER_RECONCILIATION", "PLACED_ORDER", "ACTIVE_ORDER", "CLOSED_ORDER"}:
+                raise ValueError("IBKR order lifecycle columns are controlled by broker reconciliation")
             if row["board_column"] == column:
                 return
             con.execute("UPDATE ai_trade_proposals SET board_column=? WHERE proposal_id=?", (column, proposal_id))
@@ -1015,6 +1064,9 @@ class AITradeDeskStore:
         current = self.get(proposal_id)
         if current is None:
             raise KeyError("proposal_not_found")
+        lifecycle = current.get("order_lifecycle") if isinstance(current.get("order_lifecycle"), Mapping) else {}
+        if lifecycle.get("state") in {"ORDER_RECONCILIATION", "PLACED_ORDER", "ACTIVE_ORDER", "CLOSED_ORDER"}:
+            raise ValueError("proposal has an IBKR order lifecycle; reconcile it instead of changing review status")
         latest_observation_id = None
         if normalized in {"READY", "HUMAN_REVIEWED_BLOCKED"} and (current.get("source") or {}).get("asset_class") == "crypto":
             ready_check, latest_observation_id = self.crypto_latest_ready_check(current)

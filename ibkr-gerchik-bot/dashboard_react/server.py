@@ -95,6 +95,7 @@ from src.decision.prompt_presets import disable_preset, duplicate_preset, get_pr
 from src.decision.strategy_definitions import current_strategy_parameters, get_strategy_definition, list_strategy_definitions
 from src.decision.strategy_sources import StrategySnapshot, snapshot_to_candidate
 from src.decision.ai_trade_desk import AITradeDeskStore, ACTIVE_PROPOSAL_STATUSES, TERMINAL_LIFECYCLES
+from src.decision.order_lifecycle import sync_ai_trade_desk_orders
 from src.decision.hermes_review import HermesReview
 from src.decision.ai_trade_desk_scan import AITradeDeskScanManager
 
@@ -3679,17 +3680,25 @@ def api_ai_trade_desk_proposals(request: Request, status: str = ""):
     active_counts = {}
     for proposal in proposals:
         opportunity_id = str(proposal.get("opportunity_id") or "")
-        if opportunity_id and proposal.get("status") in ACTIVE_PROPOSAL_STATUSES:
+        if opportunity_id and not proposal.get("order_lifecycle") and proposal.get("status") in ACTIVE_PROPOSAL_STATUSES:
             active_counts[opportunity_id] = active_counts.get(opportunity_id, 0) + 1
     for proposal in proposals:
         opportunity_id = str(proposal.get("opportunity_id") or "")
         proposal["kanban_projection"] = (
             "ACTIVE_OPPORTUNITY"
-            if opportunity_id and proposal.get("status") in ACTIVE_PROPOSAL_STATUSES and active_counts.get(opportunity_id) == 1
+            if opportunity_id and not proposal.get("order_lifecycle") and proposal.get("status") in ACTIVE_PROPOSAL_STATUSES and active_counts.get(opportunity_id) == 1
             else "HISTORICAL_ARCHIVED"
         )
     counts = {key: sum(1 for proposal in proposals if proposal.get("status") == key) for key in ("DISCOVERED", "UNDER_REVIEW", "HUMAN_REVIEWED_BLOCKED", "READY", "INVALIDATED")}
+    counts.update({key: sum(1 for proposal in proposals if proposal.get("board_column") == key) for key in ("ORDER_RECONCILIATION", "PLACED_ORDER", "ACTIVE_ORDER", "CLOSED_ORDER")})
     return {"proposals": proposals, "active_opportunities": [p for p in proposals if p["kanban_projection"] == "ACTIVE_OPPORTUNITY"], "historical_archived": [p for p in proposals if p["kanban_projection"] == "HISTORICAL_ARCHIVED"], "counts": counts, "read_only": True, "orders_submitted": 0, "approvals_created": 0, "execution_intents_created": 0}
+
+
+@app.post("/api/ai-trade-desk/orders/reconcile")
+def api_ai_trade_desk_reconcile_orders(request: Request):
+    """Refresh local Trade Desk order states from a read-only IBKR snapshot."""
+    _ai_trade_desk_role(request, "human")
+    return sync_ai_trade_desk_orders(_ai_trade_desk_store(), force=True)
 
 
 def _attach_crypto_ready_check(store, proposal):
@@ -4037,6 +4046,15 @@ def api_ai_trade_desk_place(request: Request, proposal_id: str, body: dict):
     proposal = store.get(proposal_id)
     if proposal is None:
         raise HTTPException(404, "proposal not found")
+    lifecycle = store.order_lifecycle(proposal_id)
+    if lifecycle:
+        raise HTTPException(409, f"This proposal already has an order lifecycle ({lifecycle.get('state')}); sync IBKR instead of placing again.")
+    from src.execution import order_requests as oq
+    existing_request = next((row for row in oq.list_requests()
+                             if row.get("proposal_id") == proposal_id and row.get("action") == "place"
+                             and row.get("status") in {oq.PENDING, oq.PROCESSING, oq.DONE, oq.RECONCILIATION_REQUIRED}), None)
+    if existing_request:
+        raise HTTPException(409, f"Order request {existing_request.get('id')} already exists with status {existing_request.get('status')}; sync IBKR instead of placing again.")
     status = str(proposal.get("status") or "")
     manual_lifecycle_override = status == "HUMAN_REVIEWED_BLOCKED"
     if proposal["status"] not in {"READY", "HUMAN_REVIEWED_BLOCKED"}:
@@ -4073,8 +4091,6 @@ def api_ai_trade_desk_place(request: Request, proposal_id: str, body: dict):
     if entry <= 0 or stop <= 0 or target <= 0 or quantity <= 0 or not valid_levels:
         raise HTTPException(422, "proposal order parameters are invalid")
 
-    from src.execution import order_requests as oq
-
     setup = {
         "symbol": proposal["symbol"],
         "signal": "BUY" if direction == "LONG" else "SELL",
@@ -4092,6 +4108,7 @@ def api_ai_trade_desk_place(request: Request, proposal_id: str, body: dict):
         "confidence": proposal.get("ai_confidence") or proposal.get("score") or 1,
         "proposal_id": proposal_id,
         "proposal_revision": int(proposal["revision"]),
+        "order_ref": "AITD-" + proposal_id[-24:],
         "manual_lifecycle_override": manual_lifecycle_override,
         "scanner_lifecycle": proposal.get("scanner_lifecycle"),
         "ready_gate_reason_code": readiness.get("reason_code"),

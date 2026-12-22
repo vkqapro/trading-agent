@@ -909,6 +909,7 @@ class IBKRClient:
         *,
         outside_rth: bool = False,
         tif: str | None = None,
+        order_ref: str | None = None,
     ) -> tuple[OrderResult, OrderResult, OrderResult | None]:
         self.ensure_connection()
         contract = self.create_stock_contract(symbol)
@@ -921,6 +922,8 @@ class IBKRClient:
         parent_order = LimitOrder(action=parent_action, totalQuantity=quantity, lmtPrice=entry_price)
         parent_order.orderId = self.ib.client.getReqId()
         parent_order.transmit = False
+        if order_ref:
+            parent_order.orderRef = str(order_ref)[:32]
         if tif:
             parent_order.tif = tif
         if outside_rth:
@@ -930,6 +933,8 @@ class IBKRClient:
         stop_order.orderId = self.ib.client.getReqId()
         stop_order.parentId = parent_order.orderId
         stop_order.transmit = limit_price is None
+        if order_ref:
+            stop_order.orderRef = f"{str(order_ref)[:27]}-SL"
         if tif:
             stop_order.tif = tif
         if outside_rth:
@@ -941,6 +946,8 @@ class IBKRClient:
             take_profit_order.orderId = self.ib.client.getReqId()
             take_profit_order.parentId = parent_order.orderId
             take_profit_order.transmit = True
+            if order_ref:
+                take_profit_order.orderRef = f"{str(order_ref)[:27]}-TP"
             if tif:
                 take_profit_order.tif = tif
             if outside_rth:
