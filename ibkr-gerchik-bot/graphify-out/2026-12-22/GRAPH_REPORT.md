@@ -1,7 +1,7 @@
 # Graph Report - ibkr-gerchik-bot  (2026-12-22)
 
 ## Corpus Check
-- 992 files · ~40,871,237 words
+- 992 files · ~40,913,900 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 300 file(s) not represented in the graph (top: .db 96, .csv 81, .log 42)
 
@@ -1611,7 +1611,7 @@ _Questions this graph is uniquely positioned to answer:_
 - **Should `typing` be split into smaller, more focused modules?**
   _Cohesion score 0.028915105250983113 - nodes in this community are weakly interconnected._
 - **Why does `TradeSignal` connect `TradeSignal` to `session_utils.py`, `execute_requests.py`, `typing`, `SlackAlerter`, `false_breakout_one_bar.py`, `dataclasses`, `test_live_reconciliation_marks_uncertain_submission_without_retry`, `DecisionAudit`, `AutonomousGerchikAgent`, `Level`, `rebound.py`, `Autonomous LLM Gerchik Agent Architecture`, `order_requests.py`, `typing`, `strategy_sources.py`, `trade_signal_to_candidate`, `AgentMode`, `AccountState`?**
-  _High betweenness centrality (0.010) - this node is a cross-community bridge._
+  _High betweenness centrality (0.011) - this node is a cross-community bridge._
 - **Should `forecast.py` be split into smaller, more focused modules?**
   _Cohesion score 0.13709677419354838 - nodes in this community are weakly interconnected._
 - **Should `false_breakout_one_bar.py` be split into smaller, more focused modules?**
