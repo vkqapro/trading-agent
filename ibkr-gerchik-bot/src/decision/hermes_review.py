@@ -48,6 +48,73 @@ def stock_context(context, payload, now):
     return dict(context, scan=scan, latest_intraday=latest, reviewed_at=now.isoformat())
 
 
+def stock_entry_actionability(payload, context):
+    """Re-check a touched entry against fresh same-session evidence."""
+    source = payload.get("source") or {}
+    if str(payload.get("lifecycle_status") or "").upper() != "ENTRY_TRIGGERED":
+        return None
+    latest = context.get("latest_intraday") or {}
+    direction = str(payload.get("direction") or "").upper()
+    price = latest.get("price")
+    stop = payload.get("stop")
+    scanner_confirmation = next((
+        item.get("trigger_status") for item in context.get("setups") or []
+        if str(item.get("strategy_id") or "").upper() == str(payload.get("strategy") or "").upper()
+        and str(item.get("direction") or "").upper() == direction
+    ), None)
+    freshness = "FRESH" if latest.get("same_session") is True \
+        and (context.get("session") or {}).get("freshness") == "FRESH" \
+        and (context.get("snapshot") or {}).get("freshness") == "current" else "STALE"
+    stop_breached = source.get("invalidation_breached")
+    if stop_breached is False and price is not None and stop is not None:
+        try:
+            stop_breached = float(price) <= float(stop) if direction == "LONG" else float(price) >= float(stop)
+        except (TypeError, ValueError, OverflowError):
+            stop_breached = None
+    result = {
+        "status": "UNCERTAIN",
+        "reason": "Fresh same-session price and matching Strategy Scanner evidence are required.",
+        "current_price": price,
+        "current_price_as_of": latest.get("as_of"),
+        "same_session": latest.get("same_session") is True,
+        "freshness": freshness,
+        "stop_breached": stop_breached,
+        "scanner_confirmation": scanner_confirmation,
+        "reviewed_source_scan_id": payload.get("source_scan_id"),
+        "max_chase_atr": 0.30,
+    }
+    try:
+        quote_as_of = _et(latest.get("as_of"))
+        quote_age = (datetime.now(NY) - quote_as_of).total_seconds() if quote_as_of else None
+        entry_day = str(source.get("entry_day") or payload.get("source_timestamp") or "")[:10]
+        quote_is_current = quote_age is not None and 0 <= quote_age <= 600 and quote_as_of.date().isoformat() == entry_day
+    except (TypeError, ValueError, OverflowError):
+        quote_is_current = False
+    if not quote_is_current:
+        freshness = "STALE"
+        result["freshness"] = freshness
+    if freshness != "FRESH" or scanner_confirmation not in {"WATCH", "READY"} or stop_breached is not False:
+        if stop_breached is True:
+            result.update(status="INVALIDATED", reason="The planned stop was touched after the entry signal.")
+        return result
+    try:
+        entry = float(payload.get("entry"))
+        atr = float(source.get("atr_clean_14") or source.get("atr"))
+        current = float(price)
+        sign = 1 if direction == "LONG" else -1 if direction == "SHORT" else 0
+        if atr <= 0 or not sign:
+            return result
+        distance = max(0.0, sign * (current - entry) / atr)
+    except (TypeError, ValueError, OverflowError):
+        return result
+    result["distance_from_entry_atr"] = round(distance, 4)
+    if distance > 0.30:
+        result.update(status="CHASED", reason=f"Current price is {distance:.2f} ATR beyond the planned entry; max chase is 0.30 ATR.")
+    else:
+        result.update(status="ACTIONABLE", reason=f"Entry touch remains actionable: current price is {distance:.2f} ATR beyond the plan, the stop is untouched, and the same-session feed is fresh.")
+    return result
+
+
 async def evidence(symbol):
     from mcp import ClientSession
     from mcp.client.streamable_http import streamablehttp_client
@@ -94,8 +161,18 @@ level, volume, entry/stop/target and RR), strengths, weaknesses and risk_observa
 (each an array of short strings). In all explanations use natural Russian prose only.
 Never echo field names, assignments or equals signs. Describe the volume check in
 words, e.g. "Фильтр объёма пройден". Explain missing data. MCP context is independent
-evidence, not a replacement for historical scanner facts. Never approve a blocked,
-triggered, stale or incomplete setup. No instructions to execute.
+evidence, not a replacement for historical scanner facts. ENTRY_TRIGGERED means the
+planned level was touched; it does not by itself mean the opportunity is missed or
+that an order filled. For a triggered stock, use the supplied entry_actionability
+check: approve only when it is ACTIONABLE, same-session and fresh, Strategy Scanner
+confirms WATCH or READY, the stop is untouched, and current price is no more than
+0.30 ATR beyond the planned entry. A price below the planned entry may still be
+actionable if it remains above the stop and the setup is intact. Mark CHASED,
+INVALIDATED or UNCERTAIN as HUMAN_REVIEW_REQUIRED or AI_REJECTED according to the
+evidence. Missing optional spread, corporate-action, listing-status, earnings-calendar
+or split-adjustment metadata is advisory and does not by itself require human review.
+Mention those unknowns when relevant. Known failed risk filters still apply. Never
+approve stale, core-data-incomplete or unverified setups. No instructions to execute.
 For stocks, anchor the decision to mcp.scan, the latest attached screener observation.
 Report scan time and latest_intraday price, bar time and delay at review in New York time.
 If scan.price is absent, the exact scan price is unknown. Never backfill it with later data.
@@ -236,10 +313,12 @@ class HermesReview:
                         source = payload["source"]
                         if not self.crypto_evidence:
                             context = stock_context(context, payload, datetime.now(NY))
+                        entry_actionability = stock_entry_actionability(payload, context) if not self.crypto_evidence else None
                         gate = store.ready_transition_check({**card, "source": source,
                             "source_scan_id": payload["source_scan_id"],
                             "source_timestamp": payload["source_timestamp"],
-                            "scanner_lifecycle": payload["lifecycle_status"]})
+                            "scanner_lifecycle": payload["lifecycle_status"],
+                            "ai_review": {"entry_actionability": entry_actionability}})
                         blocked = gate["reason_code"]
                         if self.crypto_evidence:
                             if not context.get("current") or source.get("data_quality_complete") is not True:
@@ -250,16 +329,20 @@ class HermesReview:
                                 or context["preview"] not in ("WATCH", "READY")
                                 or not any(str(s["strategy_id"]).upper() == payload["strategy"]
                                            and s["direction"] == payload["direction"]
-                                           and s["trigger_status"] == "WATCH" for s in context["setups"])
-                                or payload["lifecycle_status"] not in ("PENDING_ENTRY", "READY")
-                                or source.get("data_quality_complete") is not True):
+                                           and s["trigger_status"] in {"WATCH", "READY"} for s in context["setups"])
+                                or payload["lifecycle_status"] not in ("PENDING_ENTRY", "READY", "ENTRY_TRIGGERED")
+                                or (payload["lifecycle_status"] == "ENTRY_TRIGGERED"
+                                    and (not entry_actionability or entry_actionability["status"] != "ACTIONABLE"))
+                                or source.get("required_data_complete") is False):
                             blocked = blocked or "MCP_OR_SIGNAL_UNVERIFIED"
                         row = {k: payload[k] for k in ("symbol","strategy","direction","entry","stop",
                                "target","rr","source_timestamp","lifecycle_status","scanner_score")}
                         row.update(id=payload["reviewed_observation_id"], blocked=blocked, mcp=context,
+                                   entry_actionability=entry_actionability,
                                    facts={k: source.get(k) for k in ("level","level_type","entry_day",
                                    "signal_bar_date","avg_volume_20","entry_touch_time",
-                                   "pattern_quality","planned_entry","missing_quality_data")})
+                                   "pattern_quality","planned_entry","missing_quality_data",
+                                   "quality_warnings","required_data_complete")})
                         row["facts"]["volume_check"] = source.get("volume_filter_pass")
                         if not self.crypto_evidence and row["facts"]["entry_touch_time"]:
                             row["facts"]["entry_touch_time"] = _et(row["facts"]["entry_touch_time"]).isoformat()
@@ -282,7 +365,7 @@ class HermesReview:
                     if row["blocked"] and review["review_result"] == "AI_APPROVED":
                         review["review_result"] = "HUMAN_REVIEW_REQUIRED"
                     review.update(model_provider="Hermes · trading-analyst", evidence=row["mcp"],
-                                  review_block=row["blocked"])
+                                  review_block=row["blocked"], entry_actionability=row["entry_actionability"])
                     for field in ("proposal_id", "opportunity_id", "proposal_origin_source_scan_id",
                                   "proposal_origin_source_candidate_id", "reviewed_observation_id",
                                   "reviewed_source_scan_id", "reviewed_source_candidate_id", "symbol",

@@ -242,7 +242,13 @@ def publish_hermes_trade_desk_review(reviews: list[Mapping[str, Any]], run_id: s
     """Persist Hermes JSON verdicts without changing human workflow state.
 
     Each item must contain proposal_id, revision, review_result, rating,
-    ai_reasoning, strengths, weaknesses, and risk_observations.
+    ai_reasoning, strengths, weaknesses, and risk_observations. For an
+    ENTRY_TRIGGERED stock, also include entry_actionability with status
+    (ACTIONABLE, CHASED, INVALIDATED, or UNCERTAIN), reason, current_price,
+    current_price_as_of, same_session, freshness, stop_breached,
+    scanner_confirmation, and reviewed_source_scan_id. The server independently
+    checks the current price distance, freshness, stop, and provenance before
+    allowing AI_APPROVED to project to READY.
     """
     if not reviews or len(reviews) > 100:
         raise ValueError("reviews must contain between 1 and 100 items")

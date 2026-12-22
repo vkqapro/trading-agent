@@ -3675,6 +3675,7 @@ def api_ai_trade_desk_proposals(request: Request, status: str = ""):
     else:
         for proposal in proposals:
             proposal["hermes_review_pending"] = store.stock_review_pending(proposal)
+            proposal["ready_check"] = store.ready_transition_check(proposal)
     active_counts = {}
     for proposal in proposals:
         opportunity_id = str(proposal.get("opportunity_id") or "")
@@ -3710,6 +3711,7 @@ def api_ai_trade_desk_proposal(request: Request, proposal_id: str):
         proposal["hermes_review_pending"] = store.crypto_hermes_review_pending(proposal)
     else:
         proposal["hermes_review_pending"] = store.stock_review_pending(proposal)
+        proposal["ready_check"] = store.ready_transition_check(proposal)
     return {"proposal": proposal, "events": store.events(proposal_id), "revisions": store.revisions(proposal_id), "observations": store.observations(proposal_id), "review_history": store.review_history(proposal_id), "crypto_order_attempt": store.crypto_order_attempt(proposal_id) if request.url.path.startswith('/api/ai-crypto-trade-desk/') else None, "read_only": True, "orders_submitted": 0}
 
 

@@ -332,7 +332,8 @@ def _passes_filters(
     latest_split_adjusted = str(latest.get("split_adjusted", "")).strip().lower() in {"1", "true", "yes"}
     split_adjusted = True if bool(plan.get("split_adjusted")) or latest_split_adjusted else None
     corporate_actions_checked = bool(plan.get("corporate_actions_checked")) or bool(split_dates or dividend_dates)
-    earnings_checked = "earnings_event" in plan or bool(earnings_dates)
+    # Empty event payload means unknown, not "checked and no earnings".
+    earnings_checked = plan.get("earnings_calendar_checked") is True or bool(earnings_dates)
     today = pd.Timestamp(datetime.now(NEW_YORK)).date()
     historical_anchor = latest_date.date() < today
     reasons = []
@@ -379,6 +380,10 @@ def _passes_filters(
         missing_quality_data.append("earnings_calendar")
     if split_adjusted is not True and not is_crypto:
         missing_quality_data.append("split_adjustment")
+    required_data_complete = all(
+        _num(latest.get(field)) is not None
+        for field in ("open", "high", "low", "close", "volume", "atr_clean_14")
+    )
     metrics = {
         "close": close,
         "avg_volume_20": volume,
@@ -394,8 +399,11 @@ def _passes_filters(
         "event_ok": event_ok,
         "listing_status_ok": listing_status_ok,
         "split_adjusted": split_adjusted,
+        # Optional spread/event/listing/adjustment metadata is advisory.
+        "required_data_complete": required_data_complete,
         "missing_quality_data": missing_quality_data,
-        "data_quality_complete": not missing_quality_data,
+        "quality_warnings": missing_quality_data,
+        "data_quality_complete": not missing_quality_data if is_crypto else required_data_complete,
     }
     return not reasons, reasons, metrics
 
@@ -458,7 +466,7 @@ def _score_signal(
         )
         if any(value is False for value in quality_checks):
             event_quality = 0.0
-        elif any(value is None for value in quality_checks):
+        elif any(value is None for value in quality_checks) and metrics.get("asset_class") != "stock":
             event_quality = 0.75
     score = (
         0.30 * level_strength
@@ -836,8 +844,10 @@ def _make_signal(
         "earnings_filter_pass": event_ok,
         "listing_status_filter_pass": listing_status_ok,
         "split_adjusted": metrics.get("split_adjusted") if metrics else None,
+        "required_data_complete": metrics.get("required_data_complete", False) if metrics else False,
         "data_quality_complete": metrics.get("data_quality_complete", False) if metrics else False,
         "missing_quality_data": list(metrics.get("missing_quality_data") or []) if metrics else [],
+        "quality_warnings": list(metrics.get("quality_warnings") or []) if metrics else [],
         "position_size_shares": shares,
         "position_size_units": shares,
         "price_risk_per_share": _round(per_share_risk),

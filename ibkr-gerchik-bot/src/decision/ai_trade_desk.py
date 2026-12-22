@@ -16,6 +16,7 @@ import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Mapping
+from zoneinfo import ZoneInfo
 
 
 PROPOSAL_STATUSES = {
@@ -33,6 +34,7 @@ PROPOSAL_STATUSES = {
 }
 ACTIVE_PROPOSAL_STATUSES = {"DISCOVERED", "UNDER_REVIEW", "HUMAN_REVIEWED_BLOCKED", "READY"}
 TERMINAL_LIFECYCLES = {"INVALIDATED", "EXPIRED", "NO_SETUP", "AMBIGUOUS_INTRABAR_ORDER"}
+NEW_YORK = ZoneInfo("America/New_York")
 SUPPORTED_ORDER_TYPES = {"LIMIT", "MARKET", "STOP_LIMIT"}
 
 
@@ -841,6 +843,7 @@ class AITradeDeskStore:
         if missing:
             raise ValueError("review missing fields: " + ",".join(missing))
         normalized = dict(review)
+        reviewed_candidate = current.get("source") if isinstance(current.get("source"), Mapping) else {}
         dual_provenance_keys = (
             "opportunity_id",
             "proposal_origin_source_scan_id",
@@ -869,6 +872,7 @@ class AITradeDeskStore:
             if str(normalized["reviewed_source_candidate_id"]) != str(observation.get("source_candidate_id") or ""):
                 raise ValueError("review source candidate does not match reviewed observation")
             candidate = observation.get("candidate") if isinstance(observation.get("candidate"), Mapping) else {}
+            reviewed_candidate = candidate
             reviewed_direction = str(normalized.get("direction") or normalized.get("side") or "").upper()
             candidate_direction = str(candidate.get("side") or candidate.get("direction") or "").upper()
             for field, expected, actual in (
@@ -900,6 +904,20 @@ class AITradeDeskStore:
         normalized["proposal_origin_source_scan_id"] = current["source_scan_id"]
         normalized["proposal_origin_source_candidate_id"] = current["source_candidate_id"]
         review_result = str(normalized.get("review_result") or "").strip().upper()
+        if review_result == "AI_APPROVED" and str(reviewed_candidate.get("asset_class") or "stock").lower() != "crypto":
+            readiness = self.ready_transition_check({
+                **current,
+                "source": reviewed_candidate,
+                "source_scan_id": str(normalized.get("reviewed_source_scan_id") or current["source_scan_id"]),
+                "source_timestamp": reviewed_candidate.get("scan_timestamp") or current.get("source_timestamp"),
+                "scanner_lifecycle": reviewed_candidate.get("lifecycle_status"),
+                "ai_review": normalized,
+            })
+            if not readiness["eligible"]:
+                normalized["model_review_result"] = "AI_APPROVED"
+                normalized["review_result"] = "HUMAN_REVIEW_REQUIRED"
+                normalized["readiness_gate"] = {"reason_code": readiness["reason_code"], "reason": readiness["reason"]}
+                review_result = "HUMAN_REVIEW_REQUIRED"
         normalized["review_result"] = review_result
         board_column = {
             "AI_APPROVED": "READY",
@@ -1136,14 +1154,56 @@ class AITradeDeskStore:
             elif not day or day != str(source.get("scan_timestamp") or "")[:10] or source.get("requested_anchor") not in (None, "", day):
                 return {"eligible": False, "reason_code": "HISTORICAL_STOCK_SIGNAL", "reason": "Stock signal is from a different session. Review only."}
         lifecycle = str(proposal.get("scanner_lifecycle") or source.get("lifecycle_status") or "").upper()
-        if lifecycle in {"ENTRY_TRIGGERED", "INVALIDATED", "EXPIRED", "AMBIGUOUS_INTRABAR_ORDER", "NO_SETUP"}:
+        if lifecycle == "ENTRY_TRIGGERED":
+            review = proposal.get("ai_review") if isinstance(proposal.get("ai_review"), Mapping) else {}
+            entry_check = review.get("entry_actionability") if isinstance(review.get("entry_actionability"), Mapping) else {}
+            if not entry_check:
+                return {"eligible": False, "reason_code": "ENTRY_ACTIONABILITY_UNVERIFIED", "reason": "The entry was touched; a fresh price and current actionability check are required."}
+            actionability = str(entry_check.get("status") or "").upper()
+            if actionability != "ACTIONABLE":
+                reason_code = {"CHASED": "ENTRY_CHASE_EXCEEDED", "INVALIDATED": "ENTRY_STOP_BREACHED"}.get(actionability, "ENTRY_ACTIONABILITY_UNVERIFIED")
+                reason = str(entry_check.get("reason") or "The touched entry is not confirmed as currently actionable.")
+                return {"eligible": False, "reason_code": reason_code, "reason": reason}
+            if str(entry_check.get("scanner_confirmation") or "").upper() not in {"WATCH", "READY"}:
+                return {"eligible": False, "reason_code": "ENTRY_SCANNER_UNCONFIRMED", "reason": "Strategy Scanner does not confirm this setup as WATCH or READY."}
+            if str(entry_check.get("reviewed_source_scan_id") or "") != str(proposal.get("source_scan_id") or ""):
+                return {"eligible": False, "reason_code": "ENTRY_PROVENANCE_MISMATCH", "reason": "Entry actionability evidence does not match the reviewed scan."}
+            if entry_check.get("same_session") is not True or str(entry_check.get("freshness") or "").upper() != "FRESH":
+                return {"eligible": False, "reason_code": "ENTRY_CONTEXT_STALE", "reason": "A same-session fresh intraday price is required after the entry touch."}
+            if entry_check.get("stop_breached") is not False or source.get("invalidation_breached") is not False:
+                return {"eligible": False, "reason_code": "ENTRY_INVALIDATION_UNVERIFIED", "reason": "The stop must be confirmed untouched after the entry signal."}
+            try:
+                entry_price = float(proposal.get("entry") or source.get("planned_entry") or source.get("entry"))
+                current_price = float(entry_check.get("current_price"))
+                atr = float(source.get("atr_clean_14") or source.get("atr"))
+                stamp = datetime.fromisoformat(str(entry_check.get("current_price_as_of") or "").replace("Z", "+00:00"))
+                if stamp.tzinfo is None or current_price <= 0 or atr <= 0:
+                    raise ValueError("invalid entry evidence")
+                age_seconds = (datetime.now(timezone.utc) - stamp.astimezone(timezone.utc)).total_seconds()
+                entry_day = str(source.get("entry_day") or source.get("scan_timestamp") or "")[:10]
+                if age_seconds < 0 or age_seconds > 600 or stamp.astimezone(NEW_YORK).date().isoformat() != entry_day:
+                    return {"eligible": False, "reason_code": "ENTRY_CONTEXT_STALE", "reason": "The entry price must be from the current New York session and no more than ten minutes old."}
+                direction = str(proposal.get("direction") or source.get("side") or source.get("direction") or "").upper()
+                sign = 1 if direction == "LONG" else -1 if direction == "SHORT" else 0
+                stop = float(proposal.get("stop") or source.get("stop_price") or source.get("stop"))
+                if not sign or (sign * (current_price - stop) <= 0):
+                    return {"eligible": False, "reason_code": "ENTRY_STOP_BREACHED", "reason": "Current price is at or through the planned stop."}
+                distance_atr = max(0.0, sign * (current_price - entry_price) / atr)
+                if distance_atr > 0.30:
+                    return {"eligible": False, "reason_code": "ENTRY_CHASE_EXCEEDED", "reason": f"Current price is {distance_atr:.2f} ATR beyond the plan; the chase limit is 0.30 ATR."}
+            except (TypeError, ValueError, OverflowError):
+                return {"eligible": False, "reason_code": "ENTRY_ACTIONABILITY_UNVERIFIED", "reason": "Entry price, ATR, stop, or timestamp evidence is invalid."}
+        elif lifecycle in {"INVALIDATED", "EXPIRED", "AMBIGUOUS_INTRABAR_ORDER", "NO_SETUP"}:
             return {"eligible": False, "reason_code": "SIGNAL_NOT_CURRENTLY_READY", "reason": f"Scanner lifecycle {lifecycle or 'UNKNOWN'} cannot be promoted to READY."}
-        if lifecycle not in {"PENDING_ENTRY", "READY"}:
+        elif lifecycle not in {"PENDING_ENTRY", "READY"}:
             return {"eligible": False, "reason_code": "SIGNAL_LIFECYCLE_UNVERIFIED", "reason": f"Scanner lifecycle {lifecycle or 'UNKNOWN'} is not a current reviewable setup."}
-        if source.get("data_quality_complete") is not True:
+        asset_class = str(source.get("asset_class") or "stock").lower()
+        if asset_class == "crypto" and source.get("data_quality_complete") is not True:
             missing = source.get("missing_quality_data") or []
             suffix = ": " + ", ".join(map(str, missing)) if missing else ""
-            return {"eligible": False, "reason_code": "DATA_QUALITY_INCOMPLETE", "reason": "Authoritative scanner data quality is incomplete" + suffix + "."}
+            return {"eligible": False, "reason_code": "DATA_QUALITY_INCOMPLETE", "reason": "Authoritative crypto scanner data quality is incomplete" + suffix + "."}
+        if asset_class != "crypto" and source.get("required_data_complete") is False:
+            return {"eligible": False, "reason_code": "REQUIRED_MARKET_DATA_INCOMPLETE", "reason": "Required OHLCV or ATR inputs are incomplete."}
         timestamp = proposal.get("source_timestamp") or source.get("scan_timestamp")
         if not timestamp:
             return {"eligible": False, "reason_code": "SOURCE_FRESHNESS_UNVERIFIED", "reason": "Authoritative source timestamp is missing."}

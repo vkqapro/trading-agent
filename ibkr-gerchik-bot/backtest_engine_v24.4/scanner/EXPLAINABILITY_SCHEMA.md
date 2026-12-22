@@ -39,6 +39,19 @@ The structural boundary is the strategy-specific `stop_price` already produced
 by the screener (`behind_signal_bar`, `behind_two_bar_structure`,
 `behind_level`, or `behind_day1`). Invalidation uses a long low breach or a
 short high breach; it does not introduce a separate close-only strategy rule.
+
+`ENTRY_TRIGGERED` records that the planned level was touched. It does not prove
+that a Paper order filled, and it is not by itself a permanent missed-entry
+state. The AI Trade Desk may keep a touched setup actionable only after a fresh
+same-session price and matching Strategy Scanner confirmation: the stop must
+remain untouched and price may be at most 0.30 ATR beyond the planned entry in
+the trade direction. The check rejects evidence older than ten minutes, a
+breached stop, missing scanner confirmation, or a chase beyond 0.30 ATR. Missing
+optional spread, corporate-action, listing, earnings-calendar, or split-adjustment
+metadata is surfaced as a warning and does not by itself block stock AI review or
+READY. Known failed risk filters and incomplete core OHLCV/ATR inputs still block.
+Paper placement remains a separate human action.
+
 The open-session path remains `closed daily + current 5m ->
 build_partial_daily_frame -> run_market_screener`, so an incomplete current
 session is not expired merely because its daily candle is unfinished. The exact

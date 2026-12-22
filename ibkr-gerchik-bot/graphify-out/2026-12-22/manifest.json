@@ -84,9 +84,9 @@
     "semantic_hash": ""
   },
   "dashboard_react/server.py": {
-    "mtime": 1797954703.4180596,
-    "seen": 1797954796.727005,
-    "ast_hash": "b681d5db30edb099307d619f4af60384",
+    "mtime": 1797958941.1225154,
+    "seen": 1797959309.4658508,
+    "ast_hash": "6940ae497315729d436616d876d373d5",
     "semantic_hash": ""
   },
   "design_handoff/trading-bot-dashboard/project/ibkr-gerchik-bot/dashboard/app.py": {
@@ -156,8 +156,8 @@
     "semantic_hash": "a47f92efff8d7a388062745b50785c68"
   },
   "memory/order_requests.json": {
-    "mtime": 1797954944.9272194,
-    "seen": 1797954945.8365302,
+    "mtime": 1797959306.0302906,
+    "seen": 1797959309.4681768,
     "ast_hash": "0111baa0e1b9abaeaf69aa46f16dd051",
     "semantic_hash": ""
   },
@@ -1134,9 +1134,9 @@
     "semantic_hash": ""
   },
   "dashboard_react/index.html": {
-    "mtime": 1797869988.8449118,
-    "seen": 1797870097.0244155,
-    "ast_hash": "45d2e7f003bc628b57386f53920b5c41",
+    "mtime": 1797957534.1970031,
+    "seen": 1797957591.66427,
+    "ast_hash": "190cd1cc3845953757e1b6e08a4cc4b7",
     "semantic_hash": ""
   },
   "design_handoff/trading-bot-dashboard/README.md": {
@@ -2172,9 +2172,9 @@
     "semantic_hash": ""
   },
   "src/mcp/trading_bot_server.py": {
-    "mtime": 1797954725.0199754,
-    "seen": 1797954796.7500098,
-    "ast_hash": "d2f78977a28d670aabae65d78a8790e9",
+    "mtime": 1797958934.4266677,
+    "seen": 1797959309.4914076,
+    "ast_hash": "205dbd7e859f5b2b52b9546ed20d9809",
     "semantic_hash": ""
   },
   "src/mcp/trading_data_service.py": {
@@ -2388,9 +2388,9 @@
     "semantic_hash": ""
   },
   "backtest_engine_v24.4/scanner/EXPLAINABILITY_SCHEMA.md": {
-    "mtime": 1791732994.3843584,
-    "seen": 1791733341.1343837,
-    "ast_hash": "fcf8a4b67014ddf4b135ea70aed7360e",
+    "mtime": 1797959074.1389525,
+    "seen": 1797959309.561309,
+    "ast_hash": "f5f8053dadd96f0e3058faa2a200e4e0",
     "semantic_hash": ""
   },
   "src/risk/order_planner.py": {
@@ -4686,9 +4686,9 @@
     "semantic_hash": ""
   },
   "src/decision/ai_trade_desk.py": {
-    "mtime": 1797954720.5226872,
-    "seen": 1797954796.741382,
-    "ast_hash": "b2f5c420c6f54a82b1936237013cc9d2",
+    "mtime": 1797958810.6040244,
+    "seen": 1797959309.4817986,
+    "ast_hash": "b3dfd112039f4c46dcb7ab3dd62c6e62",
     "semantic_hash": ""
   },
   "tests/test_ai_trade_desk.py": {
@@ -4704,9 +4704,9 @@
     "semantic_hash": ""
   },
   "memory/RESEARCH_LOG.md": {
-    "mtime": 1797951299.30352,
-    "seen": 1797951550.2401087,
-    "ast_hash": "9b550cf2d7cf8529c66c2aebac6d2fbf",
+    "mtime": 1797955309.436758,
+    "seen": 1797956717.6405234,
+    "ast_hash": "2e41249cd57e32b0adf46e26031a90e9",
     "semantic_hash": ""
   },
   "src/decision/ai_trade_desk_scan.py": {
@@ -6162,9 +6162,9 @@
     "semantic_hash": ""
   },
   "src/decision/hermes_review.py": {
-    "mtime": 1797954303.0636177,
-    "seen": 1797954796.7420537,
-    "ast_hash": "d4dec01392e193379cde18ff0ee838f5",
+    "mtime": 1797959206.0931993,
+    "seen": 1797959309.4824586,
+    "ast_hash": "996a0445d57fac6648d6c5e6c43c8d4f",
     "semantic_hash": ""
   },
   "tests/test_hermes_review.py": {
@@ -6393,6 +6393,12 @@
     "mtime": 1797827894.4757614,
     "seen": 1797827990.8649237,
     "ast_hash": "fa52a2e48df9c04b7cb4d49aed988597",
+    "semantic_hash": ""
+  },
+  "scripts/refresh_missing_screener_symbols.py": {
+    "mtime": 1797956621.9250128,
+    "seen": 1797956717.543168,
+    "ast_hash": "327182c9fdce38be7f7a937909bf5887",
     "semantic_hash": ""
   }
 }
