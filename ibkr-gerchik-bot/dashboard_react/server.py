@@ -1027,6 +1027,12 @@ def index():
     return FileResponse(HERE / "index.html")
 
 
+@app.get("/mobile/ai-trade-desk")
+def mobile_ai_trade_desk():
+    """Serve the restricted mobile shell; the frontend enforces the view mode."""
+    return FileResponse(HERE / "index.html")
+
+
 @app.get("/api/meta")
 def api_meta():
     now = datetime.now(ET)
@@ -5660,4 +5666,9 @@ async def api_forecast_run(body: dict):
 
 
 if __name__ == "__main__":
-    uvicorn.run("dashboard_react.server:app", host="127.0.0.1", port=8550, reload=False)
+    uvicorn.run(
+        "dashboard_react.server:app",
+        host=os.getenv("DASHBOARD_BIND_HOST", "127.0.0.1"),
+        port=int(os.getenv("DASHBOARD_PORT", "8550")),
+        reload=False,
+    )

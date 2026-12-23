@@ -61,7 +61,8 @@ def _safe(call: Callable[..., dict[str, Any]], **kwargs: Any) -> dict[str, Any]:
 
 
 def _dashboard_request(path: str, *, method: str = "GET", query: Mapping[str, Any] | None = None,
-                       body: Mapping[str, Any] | None = None) -> dict[str, Any]:
+                       body: Mapping[str, Any] | None = None,
+                       timeout_seconds: float = 300.0) -> dict[str, Any]:
     params = urllib.parse.urlencode({key: value for key, value in (query or {}).items() if value not in (None, "")})
     url = "http://127.0.0.1:8550" + path + (f"?{params}" if params else "")
     payload = json.dumps(dict(body)).encode("utf-8") if body is not None else None
@@ -76,7 +77,7 @@ def _dashboard_request(path: str, *, method: str = "GET", query: Mapping[str, An
         },
     )
     try:
-        with urllib.request.urlopen(request, timeout=300) as response:
+        with urllib.request.urlopen(request, timeout=max(1.0, float(timeout_seconds))) as response:
             result = json.loads(response.read().decode("utf-8"))
     except urllib.error.HTTPError as exc:
         detail = exc.read().decode("utf-8", errors="replace")
@@ -109,6 +110,7 @@ def run_stock_market_screener(
         "/api/market-screener",
         method="POST",
         query={"anchor_date": anchor_date, "strategies": strategies, "side": side, "scan_universe": scan_universe},
+        timeout_seconds=600.0,
     )
     scan = result.get("scan") if isinstance(result.get("scan"), dict) else result
     signals = scan.get("signals") or []
@@ -161,6 +163,7 @@ def start_stock_trade_desk_run(
         scanned = _dashboard_request(
             "/api/market-screener", method="POST",
             query={"anchor_date": anchor_date, "strategies": strategies, "side": side, "scan_universe": scan_universe},
+            timeout_seconds=600.0,
         )
         scan = scanned.get("scan") if isinstance(scanned.get("scan"), dict) else scanned
         summary = _scan_summary(scan, anchor_date)

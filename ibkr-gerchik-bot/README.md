@@ -177,6 +177,44 @@ python dashboard_react/server.py
 Open `http://127.0.0.1:8550`. Candle charts read OHLCV bars persisted under
 `memory/bars/`.
 
+### Mobile AI Trade Desk (v2)
+
+The mobile AI Trade Desk now exposes the control surface:
+
+```text
+https://<tailscale-host>/trading/mobile/ai-trade-desk
+```
+
+The route hides the desktop navigation and system controls and opens directly
+on AI Trade Desk. Mobile users can review proposal details, move cards between
+human workflow columns, run AI review, mark cards READY, reject cards, edit a
+manual setup, and queue a Paper order after an explicit second confirmation.
+The recommended remote path is Tailscale Serve, which keeps
+the dashboard bound to localhost and publishes it only inside the tailnet:
+
+```bat
+run_dashboard_api.cmd
+tailscale serve --bg 8550
+```
+
+On the configured `AiDesktop` node, the Hermes WebUI owns the Tailscale root
+and the trading dashboard is mounted below `/trading` so the existing Hermes
+mobile link continues to open Hermes:
+
+```text
+https://aidesktop.tail667965.ts.net/                 Hermes WebUI
+https://aidesktop.tail667965.ts.net/trading/mobile/ai-trade-desk  AI Trade Desk v1
+```
+
+Do not publish port `8550` directly to the public internet. The server bind
+address and port are configurable with `DASHBOARD_BIND_HOST` and
+`DASHBOARD_PORT` when a direct network bind is explicitly required.
+
+Paper-only and fail-closed safeguards remain in force. Live order placement is
+not exposed by this mobile surface; placing a card still requires the existing
+READY gate, revision check, explicit confirmation, and DRY_RUN/Paper controls.
+Broker-controlled lifecycle states continue to be updated by IBKR reconciliation.
+
 ## Inefficiency Reclaim
 
 The Inefficiency Reclaim subsystem is disabled by default and permanently

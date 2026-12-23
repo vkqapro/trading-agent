@@ -70,11 +70,22 @@ html,body{background:var(--dashboard-bg,#131314);color:var(--dashboard-on-surf,#
 .trade-desk-manual-setup__chip{display:inline-flex;align-items:center;justify-content:center;min-height:23px;padding:4px 9px;border-radius:999px;border:1px solid rgba(132,148,149,.3);background:rgba(132,148,149,.1);color:#b9cacb;font-family:'JetBrains Mono',monospace;font-size:9px;white-space:nowrap}
 .trade-desk-manual-setup__chip--risk{border-color:rgba(255,107,125,.45);background:rgba(255,107,125,.1);color:#ff6b7d}.trade-desk-manual-setup__chip--reward{border-color:rgba(195,244,0,.4);background:rgba(195,244,0,.1);color:#c3f400}.trade-desk-manual-setup__chip--qty{border-color:rgba(125,244,255,.4);background:rgba(125,244,255,.1);color:#7df4ff}
 .trade-desk-manual-setup__actions{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
+.mobile-v2-banner{display:flex;align-items:flex-start;gap:9px;margin:0 0 14px;padding:10px 12px;border:1px solid rgba(125,244,255,.28);border-radius:9px;background:rgba(125,244,255,.07);color:#b9cacb;font-family:'JetBrains Mono',monospace;font-size:10px;line-height:1.5}
 @media (max-width:1250px){.trade-desk-board{min-width:1080px}}
 @media (max-width:900px){.trade-desk-detail__setup-grid,.trade-desk-detail__setup-grid--secondary{grid-template-columns:repeat(2,minmax(0,1fr))}.trade-desk-detail__preview{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:900px){.trade-desk-manual-setup__row{grid-template-columns:repeat(5,minmax(0,1fr))}.trade-desk-manual-setup__row--metrics{grid-template-columns:repeat(4,minmax(0,1fr))}.trade-desk-manual-setup__actions{grid-column:span 2;justify-content:flex-start}}
 @media (max-width:620px){.trade-desk-manual-setup__row,.trade-desk-manual-setup__row--metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.trade-desk-manual-setup__use-signal{width:100%}.trade-desk-manual-setup__actions{grid-column:auto}}
 @media (max-width:520px){.trade-desk-detail__setup-grid,.trade-desk-detail__setup-grid--secondary,.trade-desk-detail__preview{grid-template-columns:1fr}.trade-desk-detail__header h2{font-size:22px!important}}
+@media (max-width:700px){
+  .trade-desk-board,.trade-desk-board--historical{grid-template-columns:1fr;min-width:0}
+  .trade-desk-lane{min-height:0;max-height:none;padding:8px}
+  .trade-desk-lane__cards{overflow:visible}
+  .trade-desk-toolbar__steps{grid-template-columns:1fr}
+  .trade-desk-toolbar__row,.trade-desk-toolbar__filters{display:grid;grid-template-columns:1fr;align-items:stretch}
+  .trade-desk-toolbar__row button,.trade-desk-toolbar__row select,.trade-desk-toolbar__filters button,.trade-desk-toolbar__filters input{width:100%!important;min-height:40px}
+  .trade-desk-heading h1{font-size:25px!important}
+  .trade-desk-card{padding:11px!important}
+}
 </style>
 </head>
 <body>
@@ -125,7 +136,8 @@ const themedColor = (value, fallback) => {
   const mapped = ACTIVE_THEME === 'light' ? THEME_ACCENT_MAP[raw] : null;
   return mapped ? C[mapped] : (value || fallback);
 };
-const API = `${window.location.origin}/api`;
+const DASHBOARD_PATH_PREFIX = window.location.pathname.startsWith('/trading/') ? '/trading' : '';
+const API = `${window.location.origin}${DASHBOARD_PATH_PREFIX}/api`;
 const newYorkDateKey = () => {
   const parts = new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
   const value = type => parts.find(part=>part.type===type)?.value || '';
@@ -301,6 +313,15 @@ function CandleChart({bars, levels=[], lines=[], zones=[], tradeMarkers=[], high
     document.addEventListener('fullscreenchange',onFullscreenChange);
     return ()=>document.removeEventListener('fullscreenchange',onFullscreenChange);
   },[getFullscreenTarget]);
+  useEffect(()=>{
+    const mobileFallback = isFullscreen && !document.fullscreenElement &&
+      (window.matchMedia?.('(pointer: coarse)').matches || window.innerWidth <= 700);
+    if(mobileFallback){
+      const previousOverflow=document.body.style.overflow;
+      document.body.style.overflow='hidden';
+      return ()=>{document.body.style.overflow=previousOverflow;};
+    }
+  },[isFullscreen]);
   // clear measure on Escape — must be before any early return
   useEffect(()=>{
     const onKey = e => { if(e.key==='Escape') { setMeasure(null); measureRef.current=null; } };
@@ -459,23 +480,27 @@ function CandleChart({bars, levels=[], lines=[], zones=[], tradeMarkers=[], high
   const fitAll = () => { setVisStart(0); setVisEnd(n); setYRangeFactor(1); setYPanRatio(0); setHover(null); };
   const toggleFullscreen = async() => {
     try {
+      const mobile = window.matchMedia?.('(pointer: coarse)').matches || window.innerWidth <= 700;
+      if(mobile){ setIsFullscreen(v=>!v); return; }
       if(document.fullscreenElement) await document.exitFullscreen();
-      else await getFullscreenTarget()?.requestFullscreen();
+      else if(getFullscreenTarget()?.requestFullscreen) await getFullscreenTarget().requestFullscreen();
+      else setIsFullscreen(v=>!v);
     } catch(e) {
-      console.warn('Fullscreen unavailable:',e);
+      console.warn('Native fullscreen unavailable; using in-page fullscreen:',e);
+      setIsFullscreen(v=>!v);
     }
   };
 
   // keep ref in sync with state so handlers always see the current value
   measureModeRef.current = measureMode;
 
-  // ── mouse event handlers
+  // ── pointer event handlers (mouse + touch)
   const onWheel = e => {
     e.preventDefault();
     if(!measureModeRef.current) zoomAt(toSvgX(e.clientX), e.deltaY>0 ? 1.15 : 0.87);
   };
-  const onMouseDown = e => {
-    if(e.button!==0) return;
+  const onPointerDown = e => {
+    if(e.pointerType==='mouse' && e.button!==0) return;
     if(measureModeRef.current){
       const sx = toSvgX(e.clientX), sy = toSvgY(e.clientY);
       const idx = Math.max(vs, Math.min(dataEnd-1, svgXToBarIdx(sx)));
@@ -484,11 +509,11 @@ function CandleChart({bars, levels=[], lines=[], zones=[], tradeMarkers=[], high
       setIsDragging(true);
     } else {
       dragRef.current = {startX: e.clientX, startY: e.clientY, startVisStart: vs, startVisEnd: ve, startYPanRatio: yPanRatio};
-      e.currentTarget.setPointerCapture(e.pointerId);
+      e.currentTarget.setPointerCapture?.(e.pointerId);
       setIsDragging(true);
     }
   };
-  const onMouseMove = e => {
+  const onPointerMove = e => {
     const sx = toSvgX(e.clientX), sy = toSvgY(e.clientY);
     const idx = Math.max(vs, Math.min(dataEnd-1, svgXToBarIdx(sx)));
     setHover({idx, svgX:sx, svgY:sy});
@@ -517,16 +542,23 @@ function CandleChart({bars, levels=[], lines=[], zones=[], tradeMarkers=[], high
       setYPanRatio(Math.max(-4, Math.min(4, dragRef.current.startYPanRatio + yShift)));
     }
   };
-  const onMouseUp = () => {
+  const onPointerUp = e => {
     setIsDragging(false);
     if(measureModeRef.current){
       measureRef.current = null; // lock: leave measure state as-is (live→still visible)
       setMeasure(m => m ? {...m, live:false} : null);
       return;
     }
+    e.currentTarget.releasePointerCapture?.(e.pointerId);
     dragRef.current = null;
   };
-  const onMouseLeave = () => { dragRef.current=null; setIsDragging(false); setHover(null); };
+  const onPointerCancel = e => {
+    e.currentTarget.releasePointerCapture?.(e.pointerId);
+    dragRef.current=null;
+    measureRef.current=null;
+    setIsDragging(false);
+  };
+  const onPointerLeave = () => { if(!dragRef.current) { setHover(null); } };
 
   // ── build SVG elements
   const els=[];
@@ -1117,7 +1149,8 @@ function CandleChart({bars, levels=[], lines=[], zones=[], tradeMarkers=[], high
 
   return (
     <div ref={chartRef} style={{userSelect:'none',background:C.bg,
-      ...(isFullscreen&&!fullscreenTargetRef?{width:'100vw',height:'100vh',padding:18,overflow:'auto'}:{})}}>
+      ...(isFullscreen&&!document.fullscreenElement?{position:'fixed',inset:0,zIndex:1000,width:'100vw',height:'100dvh',padding:18,overflow:'auto'}:{}),
+      ...(isFullscreen&&fullscreenTargetRef?{width:'100%',height:'100%'}:{})}}>
       {/* Stale data warning */}
       {stale && (
         <div style={{display:'flex',alignItems:'center',gap:9,padding:'7px 14px',
@@ -1202,12 +1235,13 @@ function CandleChart({bars, levels=[], lines=[], zones=[], tradeMarkers=[], high
         <svg ref={svgRef}
           viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none"
           width="100%" height="100%"
-          style={{display:'block',overflow:'hidden',cursor:measureMode?'crosshair':isDragging?'grabbing':'grab'}}
+          style={{display:'block',overflow:'hidden',cursor:measureMode?'crosshair':isDragging?'grabbing':'grab',touchAction:'none',userSelect:'none'}}
           onWheel={onWheel}
-          onMouseDown={onMouseDown}
-          onMouseMove={onMouseMove}
-          onMouseUp={onMouseUp}
-          onMouseLeave={onMouseLeave}
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={onPointerUp}
+          onPointerCancel={onPointerCancel}
+          onPointerLeave={onPointerLeave}
         >{els}</svg>
 
         {/* Left-side labels for trade zones/levels; price scale stays on the right */}
@@ -7634,7 +7668,7 @@ const TradeDeskManualSetup = ({detail,source,edit,setEdit,previewValues,busy,act
 };
 
 function TabAITradeDesk({crypto=false}){
-  const deskApi=crypto?'/api/ai-crypto-trade-desk':'/api/ai-trade-desk';
+  const deskApi=crypto?`${DASHBOARD_PATH_PREFIX}/api/ai-crypto-trade-desk`:`${DASHBOARD_PATH_PREFIX}/api/ai-trade-desk`;
   const [items,setItems] = React.useState([]);
   const [selected,setSelected] = React.useState(null);
   const [detail,setDetail] = React.useState(null);
@@ -7675,12 +7709,12 @@ function TabAITradeDesk({crypto=false}){
   },[]);
   React.useEffect(()=>{ if(!selected) return; setShowStrategy(false); setShowStrategy2(false); setShowGaussian(false); setShowGaussianSignals(false); },[selected]);
   const setEditFrom = p => { setCalculationDriver('rr'); setEdit({entry:p.entry,stop:p.stop,target:p.target,rr:p.rr,quantity:p.quantity,cash_allocation:p.manual_override_status==='OVERRIDDEN'?p.cash_allocation:1000,max_risk_pct:p.manual_override_status==='OVERRIDDEN'?p.max_risk_pct:5,direction:p.direction,order_type:p.order_type||'LIMIT'}); };
-   const load = React.useCallback(async()=>{ try { const r=await fetch(deskApi+'/proposals'); const j=await r.json(); setItems(uniqueTradeDeskProposals(j.proposals)); if(!crypto){ const run=await fetch('/api/ai-trade-desk/runs/latest',{cache:'no-store'}); if(run.ok) setDeskRun(await run.json()); } } catch(e){setNotice('Trade Desk unavailable: '+e.message);} },[deskApi,crypto]);
-  const syncOrders = React.useCallback(async({quiet=false}={})=>{ if(crypto) return null; if(!quiet) setOrderSyncBusy(true); try { const r=await fetch('/api/ai-trade-desk/orders/reconcile',{method:'POST',headers:{'X-AI-Trade-Desk-Role':'human','X-AI-Trade-Desk-Actor':'dashboard-user'}}); const j=await r.json(); if(!r.ok||j.ok===false) throw new Error(j.error||j.detail||'IBKR reconciliation failed'); await load(); if(!quiet){ const states=Object.entries(j.states||{}).map(([state,count])=>`${state.replaceAll('_',' ')} ${count}`).join(' · '); setScanNotice(`IBKR sync complete · ${j.tracked_requests||0} order requests · ${states||'no linked AI Trade Desk orders'}`); } return j; } catch(e) { if(!quiet) setNotice('IBKR reconciliation failed: '+e.message); return null; } finally { if(!quiet) setOrderSyncBusy(false); } },[crypto,load]);
+   const load = React.useCallback(async()=>{ try { const r=await fetch(deskApi+'/proposals'); const j=await r.json(); setItems(uniqueTradeDeskProposals(j.proposals)); if(!crypto){ const run=await fetch(`${DASHBOARD_PATH_PREFIX}/api/ai-trade-desk/runs/latest`,{cache:'no-store'}); if(run.ok) setDeskRun(await run.json()); } } catch(e){setNotice('Trade Desk unavailable: '+e.message);} },[deskApi,crypto]);
+   const syncOrders = React.useCallback(async({quiet=false}={})=>{ if(crypto) return null; if(!quiet) setOrderSyncBusy(true); try { const r=await fetch(`${DASHBOARD_PATH_PREFIX}/api/ai-trade-desk/orders/reconcile`,{method:'POST',headers:{'X-AI-Trade-Desk-Role':'human','X-AI-Trade-Desk-Actor':'dashboard-user'}}); const j=await r.json(); if(!r.ok||j.ok===false) throw new Error(j.error||j.detail||'IBKR reconciliation failed'); await load(); if(!quiet){const states=Object.entries(j.states||{}).map(([state,count])=>`${state.replaceAll('_',' ')} ${count}`).join(' · '); setScanNotice(`IBKR sync complete · ${j.tracked_requests||0} order requests · ${states||'no linked AI Trade Desk orders'}`); } return j; } catch(e) { if(!quiet) setNotice('IBKR reconciliation failed: '+e.message); return null; } finally { if(!quiet) setOrderSyncBusy(false); } },[crypto,load]);
   React.useEffect(()=>{load();},[load]);
   React.useEffect(()=>{ if(crypto) return; let live=true; const tick=async()=>{ if(live) await syncOrders({quiet:true}); }; tick(); const timer=setInterval(tick,30000); return ()=>{live=false;clearInterval(timer);}; },[crypto,syncOrders]);
   React.useEffect(()=>{ fetch(deskApi+'/scans').then(r=>r.ok?r.json():{runs:[]}).then(j=>setScanRuns(j.runs||[])).catch(()=>{}); },[]);
-  React.useEffect(()=>{ if(!selected){setDetail(null);return;} let live=true; const run=async()=>{ try { const d=await fetch(deskApi+'/proposals/'+selected).then(r=>r.json()); if(!live) return; setDetail(d); setEditFrom(d.proposal||{}); const p=d.proposal||{}; const tfApi=TF_API[tf]||'daily_live'; const [b,plan]=await Promise.all([fetch((crypto?'/api/crypto/bars/':'/api/bars/')+encodeURIComponent(p.symbol)+'/'+tfApi).then(r=>r.json()),crypto?Promise.resolve({}):fetch('/api/preopen/'+encodeURIComponent(p.symbol)).then(r=>r.ok?r.json():{})]); if(live){setChartBars(b.bars||[]);setChartInfo({stale:!!b.stale,lastDate:b.last_date||b.lastDate||null});setChartPlan(plan||{});} } catch(e){if(live)setNotice(e.message);} }; run(); return ()=>{live=false;}; },[selected,tf]);
+  React.useEffect(()=>{ if(!selected){setDetail(null);return;} let live=true; const run=async()=>{ try { const d=await fetch(deskApi+'/proposals/'+selected).then(r=>r.json()); if(!live) return; setDetail(d); setEditFrom(d.proposal||{}); const p=d.proposal||{}; const tfApi=TF_API[tf]||'daily_live'; const [b,plan]=await Promise.all([fetch((crypto?`${DASHBOARD_PATH_PREFIX}/api/crypto/bars/`:`${DASHBOARD_PATH_PREFIX}/api/bars/`)+encodeURIComponent(p.symbol)+'/'+tfApi).then(r=>r.json()),crypto?Promise.resolve({}):fetch(`${DASHBOARD_PATH_PREFIX}/api/preopen/`+encodeURIComponent(p.symbol)).then(r=>r.ok?r.json():{})]); if(live){setChartBars(b.bars||[]);setChartInfo({stale:!!b.stale,lastDate:b.last_date||b.lastDate||null});setChartPlan(plan||{});} } catch(e){if(live)setNotice(e.message);} }; run(); return ()=>{live=false;}; },[selected,tf]);
   React.useEffect(()=>{
     if(!detail?.proposal) return;
     const previousOverflow=document.body.style.overflow;
@@ -7749,7 +7783,7 @@ function TabAITradeDesk({crypto=false}){
     if(result?.review_payload) setNotice('AI review payload prepared for the authenticated review operator. No human approval or execution action was created.');
   };
   const submitScan = async(type, body={}) => { setScanBusy(true); setScanNotice(''); try { const r=await fetch(deskApi+'/scans/'+type,{method:'POST',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify(body)}); const j=await r.json(); if(!r.ok) throw new Error(j.detail||'Scan request failed'); const poll=async()=>{ const s=await fetch(deskApi+'/scans/'+j.scan_id).then(x=>x.json()); setScanRuns(prev=>[s,...prev.filter(item=>item.scan_id!==s.scan_id)]); if(['QUEUED','RUNNING','CANCEL_REQUESTED'].includes(s.status)){setTimeout(poll,800);} else {setScanBusy(false);setScanNotice(s.status==='REVIEW_PENDING'?'Review pending: candidates are prepared for an external GPT review. Use RUN HERMES REVIEW for Hermes.':`${s.job_type||type}: ${s.status}`);await load();} }; await poll(); } catch(e){setScanBusy(false);setScanNotice(e.message);} };
-  const waitForPlacedOrder = async(requestId, proposalId) => { for(let attempt=0;attempt<20;attempt+=1){ try { const trades=await fetch('/api/trades').then(r=>r.json()); const request=(trades.order_requests||[]).find(item=>String(item.id)===String(requestId)); if(request && ['done','simulated','rejected','error','reconciliation_required'].includes(String(request.status||'').toLowerCase())){ await load(); if(selected===proposalId){ const d=await fetch(deskApi+'/proposals/'+proposalId).then(r=>r.json()); setDetail(d); } return request; } } catch(error) { /* The worker may still be processing; keep the request visible. */ } await new Promise(resolve=>setTimeout(resolve,750)); } await load(); return null; };
+  const waitForPlacedOrder = async(requestId, proposalId) => { for(let attempt=0;attempt<20;attempt+=1){ try { const trades=await fetch(`${DASHBOARD_PATH_PREFIX}/api/trades`).then(r=>r.json()); const request=(trades.order_requests||[]).find(item=>String(item.id)===String(requestId)); if(request && ['done','simulated','rejected','error','reconciliation_required'].includes(String(request.status||'').toLowerCase())){ await load(); if(selected===proposalId){ const d=await fetch(deskApi+'/proposals/'+proposalId).then(x=>x.json()); setDetail(d); } return request; } } catch(error) { /* The worker may still be processing; keep the request visible. */ } await new Promise(resolve=>setTimeout(resolve,750)); } await load(); return null; };
   const boardColumns = [{id:'DISCOVERED',statuses:['DISCOVERED'],label:'DISCOVERED',hint:'Authoritative scanner candidates'}, {id:'UNDER_REVIEW',statuses:['UNDER_REVIEW'],label:'UNDER REVIEW',hint:'Awaiting or undergoing human review'}, {id:'READY',statuses:['READY','HUMAN_REVIEWED_BLOCKED'],label:'READY',hint:'Human-reviewed cards awaiting an order'}, {id:'ORDER_RECONCILIATION',statuses:['ORDER_RECONCILIATION'],label:'ORDER CHECK',hint:'Submission is not yet matched to a broker-confirmed IBKR order'}, {id:'PLACED_ORDER',statuses:['PLACED_ORDER'],label:'PLACED ORDER',hint:'IBKR accepted the entry order; waiting for fills'}, {id:'ACTIVE_ORDER',statuses:['ACTIVE_ORDER'],label:'ACTIVE ORDER',hint:'Entry has filled and the position remains open'}, {id:'CLOSED_ORDER',statuses:['CLOSED_ORDER'],label:'CLOSED ORDER',hint:'IBKR confirms the position is flat; close facts are retained'}, {id:'INVALIDATED',statuses:['INVALIDATED'],label:'INVALIDATED',hint:'Hermes-rejected or manually invalidated cards'}, {id:'HISTORICAL',statuses:['HISTORICAL','APPROVED','SUBMITTED','FILLED','CANCELLED','EXPIRED','REJECTED'],label:'HISTORICAL',hint:'Archived proposals and cards moved here'}];
   const columns = showHistorical ? boardColumns : boardColumns.filter(column=>column.id!=='HISTORICAL');
   const transition = (id,status,reason='') => act(deskApi+'/proposals/'+id+'/status',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({status,reason})});
@@ -8093,7 +8127,8 @@ const PAGE_META = {
 };
 
 function App() {
-  const [tab, setTab] = useState('dashboard');
+  const mobileAiTradeDesk = window.location.pathname.endsWith('/mobile/ai-trade-desk');
+  const [tab, setTab] = useState(mobileAiTradeDesk ? 'ai_trade_desk' : 'dashboard');
   const [theme, setTheme] = useState(()=>{
     try { return localStorage.getItem('dashboardTheme') === 'light' ? 'light' : 'dark'; } catch { return 'dark'; }
   });
@@ -8108,6 +8143,10 @@ function App() {
   const [candleFetchBusy, setCandleFetchBusy] = useState(false);
   const [hardResetBusy, setHardResetBusy] = useState(false);
   const [logoutBusy, setLogoutBusy] = useState(false);
+
+  useEffect(()=>{
+    if(mobileAiTradeDesk && tab !== 'ai_trade_desk') setTab('ai_trade_desk');
+  },[mobileAiTradeDesk,tab]);
 
   // The dashboard is a single-file React app, so keep the active palette in
   // the shared palette reference before rendering any child tab.
@@ -8212,7 +8251,7 @@ function App() {
       color:C.onSurf, fontFamily:"'Inter',sans-serif", WebkitFontSmoothing:'antialiased'}}>
 
       {/* ── Sidebar ─────────────────────────────────────────────────────── */}
-      <aside style={{flexShrink:0,width:sidebarCollapsed?74:256,height:'100%',background:R(C.surfLowest,0.92),borderRight:`1px solid ${R(C.outline,0.16)}`,display:'flex',flexDirection:'column',padding:sidebarCollapsed?'18px 10px':'22px 16px',overflowY:'auto',overflowX:'hidden',transition:'width .18s ease,padding .18s ease'}}>
+      {!mobileAiTradeDesk && <aside style={{flexShrink:0,width:sidebarCollapsed?74:256,height:'100%',background:R(C.surfLowest,0.92),borderRight:`1px solid ${R(C.outline,0.16)}`,display:'flex',flexDirection:'column',padding:sidebarCollapsed?'18px 10px':'22px 16px',overflowY:'auto',overflowX:'hidden',transition:'width .18s ease,padding .18s ease'}}>
         {/* Brand */}
         <div style={{display:'flex',alignItems:'center',justifyContent:sidebarCollapsed?'center':'space-between',gap:11,padding:sidebarCollapsed?'0 0 16px':'0 6px 22px',borderBottom:`1px solid ${R(C.outline,0.12)}`,marginBottom:18}}>
           <div style={{display:'flex',alignItems:'center',gap:11,minWidth:0}}>
@@ -8301,12 +8340,12 @@ function App() {
             {!sidebarCollapsed && (logoutBusy?'Stopping…':'Logout')}
           </button>
         </div>
-      </aside>
+      </aside>}
 
       {/* ── Main ────────────────────────────────────────────────────────── */}
       <main style={{flex:1,minWidth:0,display:'flex',flexDirection:'column',height:'100%'}}>
         {/* Header */}
-        <header style={{flexShrink:0,height:62,borderBottom:`1px solid ${R(C.outline,0.16)}`,background:R(C.bg,0.7),backdropFilter:'blur(12px)',display:'flex',alignItems:'center',justifyContent:'space-between',gap:16,padding:'0 26px',overflow:'hidden'}}>
+        {!mobileAiTradeDesk && <header style={{flexShrink:0,height:62,borderBottom:`1px solid ${R(C.outline,0.16)}`,background:R(C.bg,0.7),backdropFilter:'blur(12px)',display:'flex',alignItems:'center',justifyContent:'space-between',gap:16,padding:'0 26px',overflow:'hidden'}}>
           <div style={{display:'flex',alignItems:'center',gap:12,fontFamily:"'JetBrains Mono',monospace",fontSize:12,letterSpacing:'0.06em',color:C.outline}}>
             <span>OPERATIONS DESK</span>
             <span style={{color:C.outlineVar}}>/</span>
@@ -8352,13 +8391,13 @@ function App() {
               {hardResetBusy?'RESETTING':'HARD RESET'}
             </button>
           </div>
-        </header>
+        </header>}
 
         {/* Scrollable content */}
-        <div style={{flex:1,overflowY:'auto',overflowX:'hidden',padding:28}}>
-          <div style={{maxWidth:1440,margin:'0 auto'}}>
+        <div style={{flex:1,overflowY:'auto',overflowX:'hidden',padding:mobileAiTradeDesk?'12px':'28px'}}>
+          <div style={{maxWidth:mobileAiTradeDesk?960:1440,margin:'0 auto'}}>
             {/* Page hero */}
-            <div style={{display:'flex',flexWrap:'wrap',justifyContent:'space-between',alignItems:'flex-end',gap:14,marginBottom:26}}>
+            <div style={{display:'flex',flexWrap:'wrap',justifyContent:'space-between',alignItems:'flex-end',gap:14,marginBottom:mobileAiTradeDesk?14:26}}>
               <div className={tab==='ai_trade_desk'?'trade-desk-heading':undefined}>
                 <h1 style={{fontFamily:"'Hanken Grotesk',sans-serif",fontSize:32,fontWeight:600,letterSpacing:'-0.01em',color:C.onSurf}}>{pm.title}</h1>
                 <p style={{fontFamily:"'JetBrains Mono',monospace",fontSize:12,color:C.outline,marginTop:tab==='ai_trade_desk'?0:7,display:'flex',alignItems:'center',gap:8}}>
@@ -8367,6 +8406,7 @@ function App() {
                 </p>
               </div>
             </div>
+            {mobileAiTradeDesk&&<div className="mobile-v2-banner" role="status"><Icon n="security" size={16} color={C.cyan}/><span><b style={{color:C.cyan}}>MOBILE V2 · CONTROL MODE</b><br/>Review cards, move them between workflow columns, run AI review, mark READY, reject, and queue Paper orders. Every order still requires a second confirmation and remains Paper-only.</span></div>}
 
             {/* Tab content */}
             {/*

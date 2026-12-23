@@ -84,9 +84,9 @@
     "semantic_hash": ""
   },
   "dashboard_react/server.py": {
-    "mtime": 1797964846.6552901,
-    "seen": 1797965255.463557,
-    "ast_hash": "ce9113b861903f4fe34b80a5d5632a46",
+    "mtime": 1797972735.69007,
+    "seen": 1797972934.9622843,
+    "ast_hash": "317d6715c38a2668233b0ca85d081bc9",
     "semantic_hash": ""
   },
   "design_handoff/trading-bot-dashboard/project/ibkr-gerchik-bot/dashboard/app.py": {
@@ -156,9 +156,9 @@
     "semantic_hash": "a47f92efff8d7a388062745b50785c68"
   },
   "memory/order_requests.json": {
-    "mtime": 1797966744.2622297,
-    "seen": 1797966745.891792,
-    "ast_hash": "6e117d5d1f7a5ad264927e6f092f3d7b",
+    "mtime": 1797992097.2146034,
+    "seen": 1797992100.034278,
+    "ast_hash": "810435a6e6b126add4b74f5e3f27351d",
     "semantic_hash": ""
   },
   "migrations/001_inefficiency_reclaim_down.sql": {
@@ -1104,9 +1104,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1787931338.013237,
-    "seen": 1790444658.4147243,
-    "ast_hash": "f806814567562ee4001869392dd13801",
+    "mtime": 1797981021.194995,
+    "seen": 1797981126.63872,
+    "ast_hash": "e7fae9e824069695b4217f3bfca64b78",
     "semantic_hash": ""
   },
   "Trading Bot Dashboard/Trading Bot Dashboard.dc.html": {
@@ -1134,9 +1134,9 @@
     "semantic_hash": ""
   },
   "dashboard_react/index.html": {
-    "mtime": 1797965717.8130252,
-    "seen": 1797965916.6104007,
-    "ast_hash": "28ba4d66fc48cae2bc4c370386101d87",
+    "mtime": 1797984765.4111466,
+    "seen": 1797984858.017232,
+    "ast_hash": "f4586a0cdbe80b6064fc3bcc16ccee85",
     "semantic_hash": ""
   },
   "design_handoff/trading-bot-dashboard/README.md": {
@@ -1170,9 +1170,9 @@
     "semantic_hash": ""
   },
   "memory/TRADE_LOG.md": {
-    "mtime": 1797966644.991217,
-    "seen": 1797966746.0273767,
-    "ast_hash": "15056f089ffe16fda648ed66f87d7b08",
+    "mtime": 1797983494.902347,
+    "seen": 1797984496.5219007,
+    "ast_hash": "52d8aa9fdcaecbc888d421e67370cf2d",
     "semantic_hash": ""
   },
   "memory/TRADING_STRATEGY.md": {
@@ -2172,9 +2172,9 @@
     "semantic_hash": ""
   },
   "src/mcp/trading_bot_server.py": {
-    "mtime": 1797958934.4266677,
-    "seen": 1797959309.4914076,
-    "ast_hash": "205dbd7e859f5b2b52b9546ed20d9809",
+    "mtime": 1797969329.9169712,
+    "seen": 1797969425.6904233,
+    "ast_hash": "89031266ab6af5afabe92b1fe88209b6",
     "semantic_hash": ""
   },
   "src/mcp/trading_data_service.py": {
@@ -4704,9 +4704,9 @@
     "semantic_hash": ""
   },
   "memory/RESEARCH_LOG.md": {
-    "mtime": 1797955309.436758,
-    "seen": 1797956717.6405234,
-    "ast_hash": "2e41249cd57e32b0adf46e26031a90e9",
+    "mtime": 1797972600.7919168,
+    "seen": 1797972935.0855837,
+    "ast_hash": "37211df6bbceda74ff9d22ae39bafa66",
     "semantic_hash": ""
   },
   "src/decision/ai_trade_desk_scan.py": {
@@ -5079,42 +5079,6 @@
     "mtime": 1792680812.824968,
     "seen": 1792680868.8599358,
     "ast_hash": "2cbedd405dc172dcfafc26044f958b82",
-    "semantic_hash": ""
-  },
-  "pytest-of-Vitaly/pytest-38/test_place_route_requires_expl0/order_requests.json": {
-    "mtime": 1793762035.2105556,
-    "seen": 1797308341.8656929,
-    "ast_hash": "c5e6d900c4d458af1cfb176f5be8897a",
-    "semantic_hash": ""
-  },
-  "pytest-of-Vitaly/pytest-38/test_ready_proposal_place_rout0/order_requests.json": {
-    "mtime": 1793762035.214119,
-    "seen": 1797308341.8656955,
-    "ast_hash": "6e16cca0f322b938a722c9198104f3d1",
-    "semantic_hash": ""
-  },
-  "pytest-of-Vitaly/pytest-39/test_place_route_requires_expl0/order_requests.json": {
-    "mtime": 1793762035.252187,
-    "seen": 1797308341.8656976,
-    "ast_hash": "d713e256de0d6bba0676f12d7a318868",
-    "semantic_hash": ""
-  },
-  "pytest-of-Vitaly/pytest-39/test_ready_proposal_place_rout0/order_requests.json": {
-    "mtime": 1793762035.256137,
-    "seen": 1797308341.8657,
-    "ast_hash": "1fd0fb43a41f754e0b2f8abd0a9ebd2d",
-    "semantic_hash": ""
-  },
-  "pytest-of-Vitaly/pytest-40/test_place_route_requires_expl0/order_requests.json": {
-    "mtime": 1793762035.2949312,
-    "seen": 1797308341.8657029,
-    "ast_hash": "34f019a02bb6c4067dece1f01362bd61",
-    "semantic_hash": ""
-  },
-  "pytest-of-Vitaly/pytest-40/test_ready_proposal_place_rout0/order_requests.json": {
-    "mtime": 1793762035.297943,
-    "seen": 1797308341.8657048,
-    "ast_hash": "e55f4fd85e5862f342bca1d53f38b99c",
     "semantic_hash": ""
   },
   "scripts/reconcile_order_journal_from_ibkr_csv.py": {

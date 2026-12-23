@@ -3355507,3 +3355507,15550 @@ Premarket scans, intraday observations, and daily analysis are appended here.
   }
 }
 ```
+
+## Workflow Intraday (2026-12-22T15:50:00)
+- **stage**: Intraday
+- **executed_symbols**: []
+- **tracked_symbols**: ['PLTR', 'TRGP', 'SPGI', 'IRM', 'WMB']
+- **actions**: [{'symbol': 'AJG', 'event': 'quote_unavailable', 'quote_status': 'subscription_blocked'}, {'symbol': 'CCI', 'event': 'quote_unavailable', 'quote_status': 'subscription_blocked'}, {'symbol': 'AJG', 'event': 'quote_unavailable', 'quote_status': 'subscription_blocked'}, {'symbol': 'CCI', 'event': 'quote_unavailable', 'quote_status': 'subscription_blocked'}, {'symbol': 'AJG', 'event': 'quote_unavailable', 'quote_status': 'subscription_blocked'}, {'symbol': 'CCI', 'event': 'quote_unavailable', 'quote_status': 'subscription_blocked'}, {'symbol': 'AJG', 'event': 'quote_unavailable', 'quote_status': 'subscription_blocked'}, {'symbol': 'CCI', 'event': 'quote_unavailable', 'quote_status': 'subscription_blocked'}, {'symbol': 'AJG', 'event': 'quote_unavailable', 'quote_status': 'subscription_blocked'}, {'symbol': 'CCI', 'event': 'quote_unavailable', 'quote_status': 'subscription_blocked'}, {'symbol': 'AJG', 'event': 'quote_unavailable', 'quote_status': 'subscription_blocked'}, {'symbol': 'CCI', 'event': 'quote_unavailable', 'quote_status': 'subscription_blocked'}, {'symbol': 'AJG', 'event': 'quote_unavailable', 'quote_status': 'subscription_blocked'}, {'symbol': 'CCI', 'event': 'quote_unavailable', 'quote_status': 'subscription_blocked'}, {'symbol': 'AJG', 'event': 'quote_unavailable', 'quote_status': 'subscription_blocked'}, {'symbol': 'CCI', 'event': 'quote_unavailable', 'quote_status': 'subscription_blocked'}, {'event': 'kill_switch', 'reasons': ['account_not_synced']}]
+```json
+{
+  "stage": "Intraday",
+  "payload": {
+    "actions": [
+      {
+        "symbol": "AJG",
+        "event": "quote_unavailable",
+        "quote_status": "subscription_blocked"
+      },
+      {
+        "symbol": "CCI",
+        "event": "quote_unavailable",
+        "quote_status": "subscription_blocked"
+      },
+      {
+        "symbol": "AJG",
+        "event": "quote_unavailable",
+        "quote_status": "subscription_blocked"
+      },
+      {
+        "symbol": "CCI",
+        "event": "quote_unavailable",
+        "quote_status": "subscription_blocked"
+      },
+      {
+        "symbol": "AJG",
+        "event": "quote_unavailable",
+        "quote_status": "subscription_blocked"
+      },
+      {
+        "symbol": "CCI",
+        "event": "quote_unavailable",
+        "quote_status": "subscription_blocked"
+      },
+      {
+        "symbol": "AJG",
+        "event": "quote_unavailable",
+        "quote_status": "subscription_blocked"
+      },
+      {
+        "symbol": "CCI",
+        "event": "quote_unavailable",
+        "quote_status": "subscription_blocked"
+      },
+      {
+        "symbol": "AJG",
+        "event": "quote_unavailable",
+        "quote_status": "subscription_blocked"
+      },
+      {
+        "symbol": "CCI",
+        "event": "quote_unavailable",
+        "quote_status": "subscription_blocked"
+      },
+      {
+        "symbol": "AJG",
+        "event": "quote_unavailable",
+        "quote_status": "subscription_blocked"
+      },
+      {
+        "symbol": "CCI",
+        "event": "quote_unavailable",
+        "quote_status": "subscription_blocked"
+      },
+      {
+        "symbol": "AJG",
+        "event": "quote_unavailable",
+        "quote_status": "subscription_blocked"
+      },
+      {
+        "symbol": "CCI",
+        "event": "quote_unavailable",
+        "quote_status": "subscription_blocked"
+      },
+      {
+        "symbol": "AJG",
+        "event": "quote_unavailable",
+        "quote_status": "subscription_blocked"
+      },
+      {
+        "symbol": "CCI",
+        "event": "quote_unavailable",
+        "quote_status": "subscription_blocked"
+      },
+      {
+        "event": "kill_switch",
+        "reasons": [
+          "account_not_synced"
+        ]
+      }
+    ],
+    "executed": [],
+    "skipped": [
+      {
+        "symbol": "PFE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "URI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PINS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CSX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PNC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LMT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NOC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PSX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "RBLX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "RDDT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CARR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "REGN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NKE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ROST",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SBUX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LOW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SCHW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SHOP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TJX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BKNG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MAR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CMG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ORLY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TGT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PEP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MDLZ",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KHC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GIS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SLB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SNAP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "OXY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SNOW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MPC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SYK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TEAM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VLO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TFC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HAL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FCX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NUE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TMUS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "APD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TSM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DUK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "UNH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "UBER",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AEP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "UPS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CCI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EQIX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "USB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VRTX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ZS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WMT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GSHD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MRSH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SEI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SANM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AAPL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MSFT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TSLA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AMZN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AGPU",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ALOY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MRLN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "OPTX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ROLR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SKYQ",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GCTS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NCEW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ICCC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VAL",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "AMH",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "BIDU",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KYTX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SRAD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MDU",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SION",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TREX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SMA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ASND",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MSEX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ZTO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SPOT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WTBA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NEOV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AMAT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "XP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LVO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ITIC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DAL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PDD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AMP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KMDA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NVDA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MU",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PLTR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BRKH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NXTC",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "TGHL",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "MRAI",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "CPHI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MAAS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LEDS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "APLM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PYPG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VEEE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EAF",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "YYAI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TOP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "RCEL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SYRA",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "CRMT",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "NAKA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MAN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GOOGL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "JPM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BAC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "V",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LLY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "JNJ",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ABBV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TMO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CAT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "RTX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ETN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "COST",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "XOM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CVX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "COP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NEE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PLD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AMT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LIN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SHW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MCD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "META",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NFLX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AVGO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ORCL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AMD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "INTC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "QCOM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ASML",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KLAC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LRCX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MRVL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ADI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NXPI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ON",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MCHP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CRM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NOW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PANW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CRWD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DDOG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NET",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MDB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FTNT",
+        "reason": "technical_atr_too_low"
+      },
+      {
+        "symbol": "APP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ABNB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DASH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "C",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AXP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "COF",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BLK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CME",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ICE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MRK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ABT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MDT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ISRG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GILD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AMGN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BSX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HON",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FDX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EOG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EUR.USD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GOOG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CSCO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GEV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TXN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WFC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ANET",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SNDK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "IBM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "APH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DIS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VZ",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DELL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "STX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "UNP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WELL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "T",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WDC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DHR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ACN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PGR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SPGI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NEM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BMY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GLW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CVS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MCK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ADP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PWR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CEG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BNY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SNPS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CDNS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ADBE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "JCI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HPE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VRT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ELV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WMB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EMR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LITE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HWM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HOOD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "INTU",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MMM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MRNA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TRV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MSI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HLT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CMCSA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CMI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NSC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ECL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CTAS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MCO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "RCL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ITW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HCA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SPG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MPWR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KMI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KEYS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KKR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DLR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TEL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MNST",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TRGP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "COR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TDG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TER",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AJG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FAST",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ALL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AON",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "OKE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FIX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AME",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CIEN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PCAR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GWW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "COHR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "APO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BKR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CAH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "D",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CRH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DVN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SRE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MET",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HUM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "O",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AFL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "P",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BDX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VYLR",
+        "reason": "missing_required_chart_history",
+        "missing": [
+          "daily"
+        ]
+      },
+      {
+        "symbol": "HONA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VST",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ADSK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PSA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "A",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ETR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ROK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WAB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "STT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PYPL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AZO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "F",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NTAP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "XEL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FITB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EBAY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KDP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LHX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GRMN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VEEV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VMRK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TWLO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EXC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FLEX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "IQV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "RSG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VTR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CVNA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FERG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WAT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ILMN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NDAQ",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "XYZ",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MSCI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "IDXX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AIG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "COIN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "YUM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FANG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "IBKR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ED",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PRU",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ADM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SYY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WDAY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CBRE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TTWO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ROP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PEG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HIG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EME",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "IRM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KVUE",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "WEC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DHI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BIIB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "UAL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ODFL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "RMD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CCL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AXON",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PAYX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EQT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CNC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ACGL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KMB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "JBL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DXCM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "STLD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VMC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MTB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MTD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HBAN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ZTS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CBOE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NTRS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EXPE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GEHC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PCG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MLM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AEE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TDY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EXR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WSM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WTW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "RJF",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ATO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HPQ",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "IR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CFG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LYV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CTSH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FFIV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DTE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PFE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "URI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PINS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CSX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PNC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LMT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NOC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PSX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "RBLX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "RDDT",
+        "reason": [
+          "agent_decision_scheduled"
+        ],
+        "source": "LLM_AGENT"
+      },
+      {
+        "symbol": "CARR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "REGN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NKE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ROST",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SBUX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LOW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SCHW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SHOP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TJX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BKNG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MAR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CMG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ORLY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TGT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PEP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MDLZ",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KHC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GIS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SLB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SNAP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "OXY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SNOW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MPC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SYK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TEAM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VLO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TFC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HAL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FCX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NUE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TMUS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "APD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TSM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DUK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "UNH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "UBER",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AEP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "UPS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CCI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EQIX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "USB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VRTX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ZS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WMT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GSHD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MRSH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SEI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SANM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AAPL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MSFT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TSLA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AMZN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AGPU",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ALOY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MRLN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "OPTX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ROLR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SKYQ",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GCTS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NCEW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ICCC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VAL",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "AMH",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "BIDU",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KYTX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SRAD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MDU",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SION",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TREX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SMA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ASND",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MSEX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ZTO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SPOT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WTBA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NEOV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AMAT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "XP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LVO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ITIC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DAL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PDD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AMP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KMDA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NVDA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MU",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PLTR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BRKH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NXTC",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "TGHL",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "MRAI",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "CPHI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MAAS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LEDS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "APLM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PYPG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VEEE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EAF",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "YYAI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TOP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "RCEL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SYRA",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "CRMT",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "NAKA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MAN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GOOGL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "JPM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BAC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "V",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LLY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "JNJ",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ABBV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TMO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CAT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "RTX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ETN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "COST",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "XOM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CVX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "COP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NEE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PLD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AMT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LIN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SHW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MCD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "META",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NFLX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AVGO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ORCL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AMD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "INTC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "QCOM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ASML",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KLAC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LRCX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MRVL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ADI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NXPI",
+        "reason": [
+          "agent_decision_scheduled"
+        ],
+        "source": "LLM_AGENT"
+      },
+      {
+        "symbol": "ON",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MCHP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CRM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NOW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PANW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CRWD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DDOG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NET",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MDB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FTNT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "APP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ABNB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DASH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "C",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AXP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "COF",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BLK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CME",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ICE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MRK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ABT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MDT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ISRG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GILD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AMGN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BSX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HON",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FDX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EOG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EUR.USD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GOOG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CSCO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GEV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TXN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WFC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ANET",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SNDK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "IBM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "APH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DIS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VZ",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DELL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "STX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "UNP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WELL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "T",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WDC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DHR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ACN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PGR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SPGI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NEM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BMY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GLW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CVS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MCK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ADP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PWR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CEG",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "BNY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SNPS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CDNS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ADBE",
+        "reason": [
+          "agent_decision_scheduled"
+        ],
+        "source": "LLM_AGENT"
+      },
+      {
+        "symbol": "JCI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HPE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VRT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ELV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WMB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EMR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LITE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HWM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HOOD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "INTU",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MMM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MRNA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TRV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MSI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HLT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CMCSA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CMI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NSC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ECL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CTAS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MCO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "RCL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ITW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HCA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SPG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MPWR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KMI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KEYS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KKR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DLR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TEL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MNST",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TRGP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "COR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TDG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TER",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AJG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FAST",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ALL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AON",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "OKE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FIX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AME",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CIEN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PCAR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GWW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "COHR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "APO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BKR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CAH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "D",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CRH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DVN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SRE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MET",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HUM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "O",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AFL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "P",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BDX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VYLR",
+        "reason": "missing_required_chart_history",
+        "missing": [
+          "daily"
+        ]
+      },
+      {
+        "symbol": "HONA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VST",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ADSK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PSA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "A",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ETR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ROK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WAB",
+        "reason": [
+          "agent_decision_scheduled"
+        ],
+        "source": "LLM_AGENT"
+      },
+      {
+        "symbol": "STT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PYPL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AZO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "F",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NTAP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "XEL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FITB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EBAY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KDP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LHX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GRMN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VEEV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VMRK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TWLO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EXC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FLEX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "IQV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "RSG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VTR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CVNA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FERG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WAT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ILMN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NDAQ",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "XYZ",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MSCI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "IDXX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AIG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "COIN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "YUM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FANG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "IBKR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ED",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PRU",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ADM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SYY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WDAY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CBRE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TTWO",
+        "reason": "technical_atr_too_low"
+      },
+      {
+        "symbol": "ROP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PEG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HIG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EME",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "IRM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KVUE",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "WEC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DHI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BIIB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "UAL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ODFL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "RMD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CCL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AXON",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PAYX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EQT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CNC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ACGL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KMB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "JBL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DXCM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "STLD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VMC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MTB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MTD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HBAN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ZTS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CBOE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NTRS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EXPE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GEHC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PCG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MLM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AEE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TDY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EXR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WSM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WTW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "RJF",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ATO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HPQ",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "IR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CFG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LYV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CTSH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FFIV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DTE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PFE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "URI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PINS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CSX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PNC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LMT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NOC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PSX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GD",
+        "reason": "technical_atr_too_low"
+      },
+      {
+        "symbol": "RBLX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "RDDT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CARR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "REGN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NKE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ROST",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SBUX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LOW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SCHW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SHOP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TJX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BKNG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MAR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CMG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ORLY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TGT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PEP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MDLZ",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KHC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GIS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SLB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SNAP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "OXY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SNOW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MPC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SYK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TEAM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VLO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TFC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HAL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FCX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NUE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TMUS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "APD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TSM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DUK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "UNH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "UBER",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AEP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "UPS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CCI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EQIX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "USB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VRTX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ZS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WMT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GSHD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MRSH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SEI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SANM",
+        "reason": [
+          "agent_decision_scheduled"
+        ],
+        "source": "LLM_AGENT"
+      },
+      {
+        "symbol": "AAPL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MSFT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TSLA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AMZN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AGPU",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ALOY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MRLN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "OPTX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ROLR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SKYQ",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GCTS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NCEW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ICCC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VAL",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "AMH",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "BIDU",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KYTX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SRAD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MDU",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SION",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TREX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SMA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ASND",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MSEX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ZTO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SPOT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WTBA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NEOV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AMAT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "XP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LVO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ITIC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DAL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PDD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AMP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KMDA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NVDA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MU",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PLTR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BRKH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NXTC",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "TGHL",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "MRAI",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "CPHI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MAAS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LEDS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "APLM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PYPG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VEEE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EAF",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "YYAI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TOP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "RCEL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SYRA",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "CRMT",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "NAKA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MAN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GOOGL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "JPM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BAC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "V",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LLY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "JNJ",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ABBV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TMO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CAT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "RTX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ETN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "COST",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "XOM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CVX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "COP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NEE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PLD",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "AMT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LIN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SHW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MCD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "META",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NFLX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AVGO",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "ORCL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AMD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "INTC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "QCOM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ASML",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KLAC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LRCX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MRVL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ADI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NXPI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ON",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MCHP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CRM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NOW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PANW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CRWD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DDOG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NET",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MDB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FTNT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "APP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ABNB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DASH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "C",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AXP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "COF",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BLK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CME",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ICE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MRK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ABT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MDT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ISRG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GILD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AMGN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BSX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HON",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FDX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EOG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EUR.USD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GOOG",
+        "reason": "technical_atr_too_low"
+      },
+      {
+        "symbol": "CSCO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GEV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TXN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WFC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ANET",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SNDK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "IBM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "APH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DIS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VZ",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DELL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "STX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "UNP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WELL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "T",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WDC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DHR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ACN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PGR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SPGI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NEM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BMY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GLW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CVS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MCK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ADP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PWR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CEG",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "BNY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SNPS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CDNS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ADBE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "JCI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HPE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VRT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ELV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WMB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EMR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LITE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HWM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HOOD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "INTU",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MMM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MRNA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TRV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MSI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HLT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CMCSA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CMI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NSC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ECL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CTAS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MCO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "RCL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ITW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HCA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SPG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MPWR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KMI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KEYS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KKR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DLR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TEL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MNST",
+        "reason": "technical_atr_too_low"
+      },
+      {
+        "symbol": "TRGP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "COR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TDG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TER",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AJG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FAST",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ALL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AON",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "OKE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FIX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AME",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CIEN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PCAR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GWW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "COHR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "APO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BKR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CAH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "D",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CRH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DVN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SRE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MET",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HUM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "O",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AFL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "P",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BDX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VYLR",
+        "reason": "missing_required_chart_history",
+        "missing": [
+          "daily"
+        ]
+      },
+      {
+        "symbol": "HONA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VST",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ADSK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PSA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "A",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ETR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ROK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WAB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "STT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PYPL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AZO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "F",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NTAP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "XEL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FITB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EBAY",
+        "reason": [
+          "agent_decision_scheduled"
+        ],
+        "source": "LLM_AGENT"
+      },
+      {
+        "symbol": "KDP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LHX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GRMN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VEEV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VMRK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TWLO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EXC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FLEX",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "IQV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "RSG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VTR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CVNA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FERG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WAT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ILMN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NDAQ",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "XYZ",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MSCI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "IDXX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AIG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "COIN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "YUM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FANG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "IBKR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ED",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PRU",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ADM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SYY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WDAY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CBRE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TTWO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ROP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PEG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HIG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EME",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "IRM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KVUE",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "WEC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DHI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BIIB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "UAL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ODFL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "RMD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CCL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AXON",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PAYX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EQT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CNC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ACGL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KMB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "JBL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DXCM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "STLD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VMC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MTB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MTD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HBAN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ZTS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CBOE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NTRS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EXPE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GEHC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PCG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MLM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AEE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TDY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EXR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WSM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WTW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "RJF",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ATO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HPQ",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "IR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CFG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LYV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CTSH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FFIV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DTE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PFE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "URI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PINS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CSX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PNC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LMT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NOC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PSX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "RBLX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "RDDT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CARR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "REGN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NKE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ROST",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SBUX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LOW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SCHW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SHOP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TJX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BKNG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MAR",
+        "reason": "technical_atr_too_low"
+      },
+      {
+        "symbol": "CMG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ORLY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TGT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PEP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MDLZ",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KHC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GIS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SLB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SNAP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "OXY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SNOW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MPC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SYK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TEAM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VLO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TFC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HAL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FCX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NUE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TMUS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "APD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TSM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DUK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "UNH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "UBER",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AEP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "UPS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CCI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EQIX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "USB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VRTX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ZS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WMT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GSHD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MRSH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SEI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SANM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AAPL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MSFT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TSLA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AMZN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AGPU",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ALOY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MRLN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "OPTX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ROLR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SKYQ",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GCTS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NCEW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ICCC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VAL",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "AMH",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "BIDU",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KYTX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SRAD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MDU",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SION",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TREX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SMA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ASND",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MSEX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ZTO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SPOT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WTBA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NEOV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AMAT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "XP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LVO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ITIC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DAL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PDD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AMP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KMDA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NVDA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MU",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PLTR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BRKH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NXTC",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "TGHL",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "MRAI",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "CPHI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MAAS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LEDS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "APLM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PYPG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VEEE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EAF",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "YYAI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TOP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "RCEL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SYRA",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "CRMT",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "NAKA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MAN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GOOGL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "JPM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BAC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "V",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LLY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "JNJ",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ABBV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TMO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CAT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "RTX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ETN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "COST",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "XOM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CVX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "COP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NEE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PLD",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "AMT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LIN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SHW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MCD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "META",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NFLX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AVGO",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "ORCL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AMD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "INTC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "QCOM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ASML",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KLAC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LRCX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MRVL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ADI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NXPI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ON",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MCHP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CRM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NOW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PANW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CRWD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DDOG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NET",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MDB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FTNT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "APP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ABNB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DASH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "C",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AXP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "COF",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BLK",
+        "reason": "technical_atr_too_low"
+      },
+      {
+        "symbol": "CME",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ICE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MRK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ABT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MDT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ISRG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GILD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AMGN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BSX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HON",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FDX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EOG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EUR.USD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GOOG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CSCO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GEV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TXN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WFC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ANET",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SNDK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "IBM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "APH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DIS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VZ",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DELL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "STX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "UNP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WELL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "T",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WDC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DHR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ACN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PGR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SPGI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NEM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BMY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GLW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CVS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MCK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ADP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PWR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CEG",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "BNY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SNPS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CDNS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ADBE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "JCI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HPE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VRT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ELV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WMB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EMR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LITE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HWM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HOOD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "INTU",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MMM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MRNA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TRV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MSI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HLT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CMCSA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CMI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NSC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ECL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CTAS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MCO",
+        "reason": "technical_atr_too_low"
+      },
+      {
+        "symbol": "RCL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ITW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HCA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SPG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MPWR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KMI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KEYS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KKR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DLR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TEL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MNST",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TRGP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "COR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TDG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TER",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AJG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FAST",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ALL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AON",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "OKE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FIX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AME",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CIEN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PCAR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GWW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "COHR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "APO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BKR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CAH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "D",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CRH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DVN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SRE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MET",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HUM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "O",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AFL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "P",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BDX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VYLR",
+        "reason": "missing_required_chart_history",
+        "missing": [
+          "daily"
+        ]
+      },
+      {
+        "symbol": "HONA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VST",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ADSK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PSA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "A",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ETR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ROK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WAB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "STT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PYPL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AZO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "F",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NTAP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "XEL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FITB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EBAY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KDP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LHX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GRMN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VEEV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VMRK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TWLO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EXC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FLEX",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "IQV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "RSG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VTR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CVNA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FERG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WAT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ILMN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NDAQ",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "XYZ",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MSCI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "IDXX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AIG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "COIN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "YUM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FANG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "IBKR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ED",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PRU",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ADM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SYY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WDAY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CBRE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TTWO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ROP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PEG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HIG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EME",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "IRM",
+        "reason": "technical_atr_too_low"
+      },
+      {
+        "symbol": "KVUE",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "WEC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DHI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BIIB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "UAL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ODFL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "RMD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CCL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AXON",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PAYX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EQT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CNC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ACGL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KMB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "JBL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DXCM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "STLD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VMC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MTB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MTD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HBAN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ZTS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CBOE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NTRS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EXPE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GEHC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PCG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MLM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AEE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TDY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EXR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WSM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WTW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "RJF",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ATO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HPQ",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "IR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CFG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LYV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CTSH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FFIV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DTE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PFE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "URI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PINS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CSX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PNC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LMT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NOC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PSX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "RBLX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "RDDT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CARR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "REGN",
+        "reason": "technical_atr_too_low"
+      },
+      {
+        "symbol": "NKE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ROST",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SBUX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LOW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SCHW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SHOP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TJX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BKNG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MAR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CMG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ORLY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TGT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PEP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MDLZ",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KHC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GIS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SLB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SNAP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "OXY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SNOW",
+        "reason": [
+          "agent_decision_scheduled"
+        ],
+        "source": "LLM_AGENT"
+      },
+      {
+        "symbol": "MPC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SYK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TEAM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VLO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TFC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HAL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FCX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NUE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TMUS",
+        "reason": "technical_atr_too_low"
+      },
+      {
+        "symbol": "APD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TSM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DUK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "UNH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "UBER",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AEP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "UPS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CCI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EQIX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "USB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VRTX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ZS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WMT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GSHD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MRSH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SEI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SANM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AAPL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MSFT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TSLA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AMZN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AGPU",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ALOY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MRLN",
+        "reason": [
+          "agent_decision_scheduled"
+        ],
+        "source": "LLM_AGENT"
+      },
+      {
+        "symbol": "OPTX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ROLR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SKYQ",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GCTS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NCEW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ICCC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VAL",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "AMH",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "BIDU",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KYTX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SRAD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MDU",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SION",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TREX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SMA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ASND",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MSEX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ZTO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SPOT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WTBA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NEOV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AMAT",
+        "reason": [
+          "agent_decision_scheduled"
+        ],
+        "source": "LLM_AGENT"
+      },
+      {
+        "symbol": "XP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LVO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ITIC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DAL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PDD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AMP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KMDA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NVDA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MU",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PLTR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BRKH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NXTC",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "TGHL",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "MRAI",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "CPHI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MAAS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LEDS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "APLM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PYPG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VEEE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EAF",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "YYAI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TOP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "RCEL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SYRA",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "CRMT",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "NAKA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MAN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GOOGL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "JPM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BAC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "V",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LLY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "JNJ",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ABBV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TMO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CAT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "RTX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ETN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "COST",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "XOM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CVX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "COP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NEE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PLD",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "AMT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LIN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SHW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MCD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "META",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NFLX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AVGO",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "ORCL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AMD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "INTC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "QCOM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ASML",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KLAC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LRCX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MRVL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ADI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NXPI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ON",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MCHP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CRM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NOW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PANW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CRWD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DDOG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NET",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MDB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FTNT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "APP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ABNB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DASH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "C",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AXP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "COF",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BLK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CME",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ICE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MRK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ABT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MDT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ISRG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GILD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AMGN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BSX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HON",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FDX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EOG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EUR.USD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GOOG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CSCO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GEV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TXN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WFC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ANET",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SNDK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "IBM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "APH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DIS",
+        "reason": "technical_atr_too_low"
+      },
+      {
+        "symbol": "VZ",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DELL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "STX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "UNP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WELL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "T",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WDC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DHR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ACN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PGR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SPGI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NEM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BMY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GLW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CVS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MCK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ADP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PWR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CEG",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "BNY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SNPS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CDNS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ADBE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "JCI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HPE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VRT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ELV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WMB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EMR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LITE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HWM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HOOD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "INTU",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MMM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MRNA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TRV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MSI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HLT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CMCSA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CMI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NSC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ECL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CTAS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MCO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "RCL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ITW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HCA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SPG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MPWR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KMI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KEYS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KKR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DLR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TEL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MNST",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TRGP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "COR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TDG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TER",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AJG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FAST",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ALL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AON",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "OKE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FIX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AME",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CIEN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PCAR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GWW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "COHR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "APO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BKR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CAH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "D",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CRH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DVN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SRE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MET",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HUM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "O",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AFL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "P",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BDX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VYLR",
+        "reason": "missing_required_chart_history",
+        "missing": [
+          "daily"
+        ]
+      },
+      {
+        "symbol": "HONA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VST",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ADSK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PSA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "A",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ETR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ROK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WAB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "STT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PYPL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AZO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "F",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NTAP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "XEL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FITB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EBAY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KDP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LHX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GRMN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VEEV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VMRK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TWLO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EXC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FLEX",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "IQV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "RSG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VTR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CVNA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FERG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WAT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ILMN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NDAQ",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "XYZ",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MSCI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "IDXX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AIG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "COIN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "YUM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FANG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "IBKR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ED",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PRU",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ADM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SYY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WDAY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CBRE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TTWO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ROP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PEG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HIG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EME",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "IRM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KVUE",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "WEC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DHI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BIIB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "UAL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ODFL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "RMD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CCL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AXON",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PAYX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EQT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CNC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ACGL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KMB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "JBL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DXCM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "STLD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VMC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MTB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MTD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HBAN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ZTS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CBOE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NTRS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EXPE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GEHC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PCG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MLM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AEE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TDY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EXR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WSM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WTW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "RJF",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ATO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HPQ",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "IR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CFG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LYV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CTSH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FFIV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DTE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PFE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "URI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PINS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CSX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PNC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LMT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NOC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PSX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "RBLX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "RDDT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CARR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "REGN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NKE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ROST",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SBUX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LOW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SCHW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SHOP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TJX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BKNG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MAR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CMG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ORLY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TGT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PEP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MDLZ",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KHC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GIS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SLB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SNAP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "OXY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SNOW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MPC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SYK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TEAM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VLO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TFC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HAL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FCX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NUE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TMUS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "APD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TSM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DUK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "UNH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "UBER",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AEP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "UPS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CCI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EQIX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "USB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VRTX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ZS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WMT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GSHD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MRSH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SEI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SANM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AAPL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MSFT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TSLA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AMZN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AGPU",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ALOY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MRLN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "OPTX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ROLR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SKYQ",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GCTS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NCEW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ICCC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VAL",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "AMH",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "BIDU",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KYTX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SRAD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MDU",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SION",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TREX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SMA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ASND",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MSEX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ZTO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SPOT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WTBA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NEOV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AMAT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "XP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LVO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ITIC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DAL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PDD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AMP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KMDA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NVDA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MU",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PLTR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BRKH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NXTC",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "TGHL",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "MRAI",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "CPHI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MAAS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LEDS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "APLM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PYPG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VEEE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EAF",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "YYAI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TOP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "RCEL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SYRA",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "CRMT",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "NAKA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MAN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GOOGL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "JPM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BAC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "V",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LLY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "JNJ",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ABBV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TMO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CAT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "RTX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ETN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "COST",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "XOM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CVX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "COP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NEE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PLD",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "AMT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LIN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SHW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MCD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "META",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NFLX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AVGO",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "ORCL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AMD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "INTC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "QCOM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ASML",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KLAC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LRCX",
+        "reason": [
+          "agent_decision_scheduled"
+        ],
+        "source": "LLM_AGENT"
+      },
+      {
+        "symbol": "MRVL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ADI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NXPI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ON",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MCHP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CRM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NOW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PANW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CRWD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DDOG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NET",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MDB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FTNT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "APP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ABNB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DASH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "C",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AXP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "COF",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BLK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CME",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ICE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MRK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ABT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MDT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ISRG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GILD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AMGN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BSX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HON",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FDX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EOG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EUR.USD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GOOG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CSCO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GEV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TXN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WFC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ANET",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SNDK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "IBM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "APH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DIS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VZ",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DELL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "STX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "UNP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WELL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "T",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WDC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DHR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ACN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PGR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SPGI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NEM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BMY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GLW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CVS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MCK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ADP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PWR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CEG",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "BNY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SNPS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CDNS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ADBE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "JCI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HPE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VRT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ELV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WMB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EMR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LITE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HWM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HOOD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "INTU",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MMM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MRNA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TRV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MSI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HLT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CMCSA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CMI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NSC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ECL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CTAS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MCO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "RCL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ITW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HCA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SPG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MPWR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KMI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KEYS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KKR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DLR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TEL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MNST",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TRGP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "COR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TDG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TER",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AJG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FAST",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ALL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AON",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "OKE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FIX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AME",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CIEN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PCAR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GWW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "COHR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "APO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BKR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CAH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "D",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CRH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DVN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SRE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MET",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HUM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "O",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AFL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "P",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BDX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VYLR",
+        "reason": "missing_required_chart_history",
+        "missing": [
+          "daily"
+        ]
+      },
+      {
+        "symbol": "HONA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VST",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ADSK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PSA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "A",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ETR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ROK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WAB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "STT",
+        "reason": "technical_atr_too_low"
+      },
+      {
+        "symbol": "PYPL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AZO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "F",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NTAP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "XEL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FITB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EBAY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KDP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LHX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GRMN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VEEV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VMRK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TWLO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EXC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FLEX",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "IQV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "RSG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VTR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CVNA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FERG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WAT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ILMN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NDAQ",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "XYZ",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MSCI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "IDXX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AIG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "COIN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "YUM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FANG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "IBKR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ED",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PRU",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ADM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SYY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WDAY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CBRE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TTWO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ROP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PEG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HIG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EME",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "IRM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KVUE",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "WEC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DHI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BIIB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "UAL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ODFL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "RMD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CCL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AXON",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PAYX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EQT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CNC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ACGL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KMB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "JBL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DXCM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "STLD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VMC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MTB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MTD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HBAN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ZTS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CBOE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NTRS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EXPE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GEHC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PCG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MLM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AEE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TDY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EXR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WSM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WTW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "RJF",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ATO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HPQ",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "IR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CFG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LYV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CTSH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FFIV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DTE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PFE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "URI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PINS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CSX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PNC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LMT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NOC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PSX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GD",
+        "reason": "technical_atr_too_low"
+      },
+      {
+        "symbol": "RBLX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "RDDT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CARR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "REGN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NKE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ROST",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SBUX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LOW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SCHW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SHOP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TJX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BKNG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MAR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CMG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ORLY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TGT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PEP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MDLZ",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KHC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GIS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SLB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SNAP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "OXY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SNOW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MPC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SYK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TEAM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VLO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TFC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HAL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FCX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NUE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TMUS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "APD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TSM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DUK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "UNH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "UBER",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AEP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "UPS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CCI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EQIX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "USB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VRTX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ZS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WMT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GSHD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MRSH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SEI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SANM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AAPL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MSFT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TSLA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AMZN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AGPU",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ALOY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MRLN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "OPTX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ROLR",
+        "reason": [
+          "agent_decision_scheduled"
+        ],
+        "source": "LLM_AGENT"
+      },
+      {
+        "symbol": "SKYQ",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GCTS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NCEW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ICCC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VAL",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "AMH",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "BIDU",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KYTX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SRAD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MDU",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SION",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TREX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SMA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ASND",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MSEX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ZTO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SPOT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WTBA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NEOV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AMAT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "XP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LVO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ITIC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DAL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PDD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AMP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KMDA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NVDA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MU",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PLTR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BRKH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NXTC",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "TGHL",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "MRAI",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "CPHI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MAAS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LEDS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "APLM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PYPG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VEEE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EAF",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "YYAI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TOP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "RCEL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SYRA",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "CRMT",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "NAKA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MAN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GOOGL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "JPM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BAC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "V",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LLY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "JNJ",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ABBV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TMO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CAT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "RTX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ETN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "COST",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "XOM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CVX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "COP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NEE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PLD",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "AMT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LIN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SHW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MCD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "META",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NFLX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AVGO",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "ORCL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AMD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "INTC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "QCOM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ASML",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KLAC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LRCX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MRVL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ADI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NXPI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ON",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MCHP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CRM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NOW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PANW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CRWD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DDOG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NET",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MDB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FTNT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "APP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ABNB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DASH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "C",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AXP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "COF",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BLK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CME",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ICE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MRK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ABT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MDT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ISRG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GILD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AMGN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BSX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HON",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FDX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EOG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EUR.USD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GOOG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CSCO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GEV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TXN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WFC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ANET",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SNDK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "IBM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "APH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DIS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VZ",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DELL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "STX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "UNP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WELL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "T",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WDC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DHR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ACN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PGR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SPGI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NEM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BMY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GLW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CVS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MCK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ADP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PWR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CEG",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "BNY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SNPS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CDNS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ADBE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "JCI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HPE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VRT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ELV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WMB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EMR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LITE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HWM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HOOD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "INTU",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MMM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MRNA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TRV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MSI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HLT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CMCSA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CMI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NSC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ECL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CTAS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MCO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "RCL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ITW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HCA",
+        "reason": [
+          "agent_decision_scheduled"
+        ],
+        "source": "LLM_AGENT"
+      },
+      {
+        "symbol": "SPG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MPWR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KMI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KEYS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KKR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DLR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TEL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MNST",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TRGP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "COR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TDG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TER",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AJG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FAST",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ALL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AON",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "OKE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FIX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AME",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CIEN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PCAR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GWW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "COHR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "APO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BKR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CAH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "D",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CRH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DVN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SRE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MET",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HUM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "O",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AFL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "P",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BDX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VYLR",
+        "reason": "missing_required_chart_history",
+        "missing": [
+          "daily"
+        ]
+      },
+      {
+        "symbol": "HONA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VST",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ADSK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PSA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "A",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ETR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ROK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WAB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "STT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PYPL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AZO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "F",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NTAP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "XEL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FITB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EBAY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KDP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LHX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GRMN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VEEV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VMRK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TWLO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EXC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FLEX",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "IQV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "RSG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VTR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CVNA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FERG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WAT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ILMN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NDAQ",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "XYZ",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MSCI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "IDXX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AIG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "COIN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "YUM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FANG",
+        "reason": [
+          "agent_decision_scheduled"
+        ],
+        "source": "LLM_AGENT"
+      },
+      {
+        "symbol": "IBKR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ED",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PRU",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ADM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SYY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WDAY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CBRE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TTWO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ROP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PEG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HIG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EME",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "IRM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KVUE",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "WEC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DHI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BIIB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "UAL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ODFL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "RMD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CCL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AXON",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PAYX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EQT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CNC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ACGL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KMB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "JBL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DXCM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "STLD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VMC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MTB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MTD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HBAN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ZTS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CBOE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NTRS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EXPE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GEHC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PCG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MLM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AEE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TDY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EXR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WSM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WTW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "RJF",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ATO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HPQ",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "IR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CFG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LYV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CTSH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FFIV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DTE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PFE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "URI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PINS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CSX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PNC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LMT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NOC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PSX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "RBLX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "RDDT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CARR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "REGN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NKE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ROST",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SBUX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LOW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SCHW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SHOP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TJX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BKNG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MAR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CMG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ORLY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TGT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PEP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MDLZ",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KHC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GIS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SLB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SNAP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "OXY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SNOW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MPC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SYK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TEAM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VLO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TFC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HAL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FCX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NUE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TMUS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "APD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TSM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DUK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "UNH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "UBER",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AEP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "UPS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CCI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EQIX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "USB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VRTX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ZS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WMT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GSHD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MRSH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SEI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SANM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AAPL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MSFT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TSLA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AMZN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AGPU",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ALOY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MRLN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "OPTX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ROLR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SKYQ",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GCTS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NCEW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ICCC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VAL",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "AMH",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "BIDU",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KYTX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SRAD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MDU",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SION",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TREX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SMA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ASND",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MSEX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ZTO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SPOT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WTBA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NEOV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AMAT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "XP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LVO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ITIC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DAL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PDD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AMP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KMDA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NVDA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MU",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PLTR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BRKH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NXTC",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "TGHL",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "MRAI",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "CPHI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MAAS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LEDS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "APLM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PYPG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VEEE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EAF",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "YYAI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TOP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "RCEL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SYRA",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "CRMT",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "NAKA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MAN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GOOGL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "JPM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BAC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "V",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LLY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "JNJ",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ABBV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TMO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CAT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "RTX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ETN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "COST",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "XOM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CVX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "COP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NEE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PLD",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "AMT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LIN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SHW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MCD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "META",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NFLX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AVGO",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "ORCL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AMD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "INTC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "QCOM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ASML",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KLAC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LRCX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MRVL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ADI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NXPI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ON",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MCHP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CRM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NOW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PANW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CRWD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DDOG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NET",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MDB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FTNT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "APP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ABNB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DASH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "C",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AXP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "COF",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BLK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CME",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ICE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MRK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ABT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MDT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ISRG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GILD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AMGN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BSX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HON",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FDX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EOG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EUR.USD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GOOG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CSCO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GEV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TXN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WFC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ANET",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SNDK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "IBM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "APH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DIS",
+        "reason": "technical_atr_too_low"
+      },
+      {
+        "symbol": "VZ",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DELL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "STX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "UNP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WELL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "T",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WDC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DHR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ACN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PGR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SPGI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NEM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BMY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GLW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CVS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MCK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ADP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PWR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CEG",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "BNY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SNPS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CDNS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ADBE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "JCI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HPE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VRT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ELV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WMB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EMR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LITE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HWM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HOOD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "INTU",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MMM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MRNA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TRV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MSI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HLT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CMCSA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CMI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NSC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ECL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CTAS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MCO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "RCL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ITW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HCA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SPG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MPWR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KMI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KEYS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KKR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DLR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TEL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MNST",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TRGP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "COR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TDG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TER",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AJG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FAST",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ALL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AON",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "OKE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FIX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AME",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CIEN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PCAR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GWW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "COHR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "APO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BKR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CAH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "D",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CRH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DVN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SRE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MET",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HUM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "O",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AFL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "P",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BDX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VYLR",
+        "reason": "missing_required_chart_history",
+        "missing": [
+          "daily"
+        ]
+      },
+      {
+        "symbol": "HONA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VST",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ADSK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PSA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "A",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ETR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ROK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WAB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "STT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PYPL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AZO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "F",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NTAP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "XEL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FITB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EBAY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KDP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LHX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GRMN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VEEV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VMRK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TWLO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EXC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FLEX",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "IQV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "RSG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VTR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CVNA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FERG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WAT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ILMN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NDAQ",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "XYZ",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MSCI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "IDXX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AIG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "COIN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "YUM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FANG",
+        "reason": [
+          "agent_decision_scheduled"
+        ],
+        "source": "LLM_AGENT"
+      },
+      {
+        "symbol": "IBKR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ED",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PRU",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ADM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SYY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WDAY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CBRE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TTWO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ROP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PEG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HIG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EME",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "IRM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KVUE",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "WEC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DHI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BIIB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "UAL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ODFL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "RMD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CCL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AXON",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PAYX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EQT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CNC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ACGL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KMB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "JBL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DXCM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "STLD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VMC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MTB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MTD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HBAN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ZTS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CBOE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NTRS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EXPE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GEHC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PCG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MLM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AEE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TDY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EXR",
+        "reason": "technical_atr_too_low"
+      },
+      {
+        "symbol": "WSM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WTW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "RJF",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ATO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HPQ",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "IR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CFG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LYV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CTSH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FFIV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DTE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PFE",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "PH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "URI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PINS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CSX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PNC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LMT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NOC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PSX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "RBLX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "RDDT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CARR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "REGN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NKE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ROST",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SBUX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LOW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SCHW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SHOP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TJX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BKNG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MAR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CMG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ORLY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TGT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PEP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MDLZ",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KHC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GIS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SLB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SNAP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "OXY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SNOW",
+        "reason": [
+          "agent_decision_scheduled"
+        ],
+        "source": "LLM_AGENT"
+      },
+      {
+        "symbol": "MPC",
+        "reason": "technical_atr_too_low"
+      },
+      {
+        "symbol": "SYK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TEAM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VLO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TFC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HAL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FCX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NUE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TMUS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "APD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TSM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DUK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "UNH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "UBER",
+        "reason": "technical_atr_too_low"
+      },
+      {
+        "symbol": "AEP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "UPS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CCI",
+        "reason": "technical_atr_too_low"
+      },
+      {
+        "symbol": "EQIX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "USB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VRTX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ZS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WMT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GSHD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MRSH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SEI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SANM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AAPL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MSFT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TSLA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AMZN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AGPU",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ALOY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MRLN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "OPTX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ROLR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SKYQ",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GCTS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NCEW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ICCC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VAL",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "AMH",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "BIDU",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KYTX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SRAD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MDU",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SION",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TREX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SMA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ASND",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MSEX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ZTO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SPOT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WTBA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NEOV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AMAT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "XP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LVO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ITIC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DAL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PDD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AMP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KMDA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NVDA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MU",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PLTR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BRKH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NXTC",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "TGHL",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "MRAI",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "CPHI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MAAS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LEDS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "APLM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PYPG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VEEE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EAF",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "YYAI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TOP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "RCEL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SYRA",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "CRMT",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "NAKA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MAN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GOOGL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "JPM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BAC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "V",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LLY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "JNJ",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ABBV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TMO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CAT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "RTX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ETN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "COST",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "XOM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CVX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "COP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NEE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PLD",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "AMT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LIN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SHW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MCD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "META",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NFLX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AVGO",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "ORCL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AMD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "INTC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "QCOM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ASML",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KLAC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LRCX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MRVL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ADI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NXPI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ON",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MCHP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CRM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NOW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PANW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CRWD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DDOG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NET",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MDB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FTNT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "APP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ABNB",
+        "reason": "technical_atr_too_low"
+      },
+      {
+        "symbol": "DASH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "C",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AXP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "COF",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BLK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CME",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ICE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MRK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ABT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MDT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ISRG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GILD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AMGN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BSX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HON",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FDX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EOG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EUR.USD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GOOG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CSCO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GEV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TXN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WFC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ANET",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SNDK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "IBM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "APH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DIS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VZ",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DELL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "STX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "UNP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WELL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "T",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WDC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DHR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ACN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PGR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SPGI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NEM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BMY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GLW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CVS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MCK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ADP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PWR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CEG",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "BNY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SNPS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CDNS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ADBE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "JCI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HPE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VRT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ELV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WMB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EMR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LITE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HWM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HOOD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "INTU",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MMM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MRNA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TRV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MSI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HLT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CMCSA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CMI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NSC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ECL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CTAS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MCO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "RCL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ITW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HCA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SPG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MPWR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KMI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KEYS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KKR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DLR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TEL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MNST",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TRGP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "COR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TDG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TER",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AJG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FAST",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ALL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AON",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "OKE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FIX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AME",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CIEN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PCAR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GWW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "COHR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "APO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BKR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CAH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "D",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CRH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DVN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SRE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MET",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HUM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "O",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AFL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "P",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BDX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VYLR",
+        "reason": "missing_required_chart_history",
+        "missing": [
+          "daily"
+        ]
+      },
+      {
+        "symbol": "HONA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VST",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ADSK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PSA",
+        "reason": [
+          "agent_decision_scheduled"
+        ],
+        "source": "LLM_AGENT"
+      },
+      {
+        "symbol": "A",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ETR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ROK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WAB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "STT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PYPL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AZO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "F",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NTAP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "XEL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FITB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EBAY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KDP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LHX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GRMN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VEEV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VMRK",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TWLO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EXC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FLEX",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "IQV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "RSG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VTR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CVNA",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FERG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WAT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ILMN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NDAQ",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "XYZ",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MSCI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "IDXX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AIG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "COIN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "YUM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FANG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "IBKR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ED",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PRU",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ADM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "SYY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WDAY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CBRE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TTWO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ROP",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PEG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HIG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EME",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "IRM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KVUE",
+        "reason": "missing_live_data"
+      },
+      {
+        "symbol": "WEC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DHI",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "BIIB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "UAL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ODFL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "RMD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CCL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AXON",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PAYX",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EQT",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CNC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ACGL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "KMB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "JBL",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DXCM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "STLD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "VMC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MTB",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MTD",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HBAN",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ZTS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CBOE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "NTRS",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EXPE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "GEHC",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "PCG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "MLM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "AEE",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "TDY",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "EXR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WSM",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "WTW",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "RJF",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "ATO",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "HPQ",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "IR",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CFG",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "LYV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "CTSH",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "FFIV",
+        "reason": "no_signal"
+      },
+      {
+        "symbol": "DTE",
+        "reason": "no_signal"
+      }
+    ],
+    "manual_candidates": [],
+    "tracked_positions": [
+      {
+        "symbol": "PLTR",
+        "quantity": 1,
+        "entry": 209.2857,
+        "avg_cost": 209.2857,
+        "direction": "short",
+        "sec_type": "STK",
+        "protection_policy": "manual_unmanaged"
+      },
+      {
+        "symbol": "TRGP",
+        "quantity": 2,
+        "entry": 305.27,
+        "avg_cost": 305.27,
+        "direction": "long",
+        "sec_type": "STK",
+        "protection_policy": "manual_unmanaged",
+        "limit_order_id": 1455,
+        "current_target_order_status": "Submitted",
+        "target": 322.89,
+        "current_target": 322.89,
+        "planned_target": 322.89
+      },
+      {
+        "symbol": "SPGI",
+        "quantity": 1,
+        "entry": 451.53,
+        "avg_cost": 451.53,
+        "direction": "long",
+        "sec_type": "STK",
+        "protection_policy": "manual_unmanaged",
+        "stop_order_id": 1536,
+        "current_stop_order_status": "PreSubmitted",
+        "stop_loss": 460.38,
+        "current_stop_loss": 460.38,
+        "limit_order_id": 1537,
+        "current_target_order_status": "Submitted",
+        "target": 502.1,
+        "current_target": 502.1,
+        "planned_stop_loss": 445.64,
+        "planned_target": 502.1
+      },
+      {
+        "symbol": "IRM",
+        "quantity": 8,
+        "entry": 112.585,
+        "avg_cost": 112.585,
+        "direction": "long",
+        "sec_type": "STK",
+        "protection_policy": "manual_unmanaged",
+        "stop_order_id": 1547,
+        "current_stop_order_status": "PreSubmitted",
+        "stop_loss": 110.17,
+        "current_stop_loss": 110.17,
+        "limit_order_id": 1548,
+        "current_target_order_status": "Submitted",
+        "target": 114.86,
+        "current_target": 114.86,
+        "planned_stop_loss": 110.17,
+        "planned_target": 114.86
+      },
+      {
+        "symbol": "WMB",
+        "quantity": 4,
+        "entry": 70.23,
+        "avg_cost": 70.23,
+        "direction": "long",
+        "sec_type": "STK",
+        "protection_policy": "manual_unmanaged",
+        "stop_order_id": 1532,
+        "current_stop_order_status": "PreSubmitted",
+        "stop_loss": 70.74,
+        "current_stop_loss": 70.74,
+        "limit_order_id": 1533,
+        "current_target_order_status": "Submitted",
+        "target": 77.0,
+        "current_target": 77.0,
+        "planned_stop_loss": 66.92,
+        "planned_target": 77.0
+      }
+    ],
+    "scans": [
+      {
+        "timestamp": "2026-12-22T09:55:20.639284-05:00",
+        "interval_seconds": 300,
+        "symbols_scanned": 393,
+        "signals_detected": 1,
+        "executed_count": 0,
+        "skipped_count": 393,
+        "manual_candidate_count": 0,
+        "signal_details": [
+          {
+            "symbol": "FTNT",
+            "strategy": "false_breakout_one_bar",
+            "signal": "SELL",
+            "direction": "short",
+            "entry": 194.21,
+            "stop": 194.74,
+            "target": 176.65,
+            "signal_level": 193.5,
+            "signal_level_type": "gap",
+            "nearest_level": 193.5,
+            "nearest_level_type": "gap",
+            "reward_risk": 33.13,
+            "atr": 8.496,
+            "risk_per_share": 0.53,
+            "confidence": 0.76,
+            "source_bar_timestamp": "2026-12-22 09:40:00-05:00",
+            "signal_timestamp": null,
+            "metadata": {
+              "level_price": 193.5,
+              "zone_low": 192.48,
+              "zone_high": 194.52,
+              "confirmation_type": "bearish_confirmation",
+              "source_bar_timestamp": "2026-12-22 09:40:00-05:00"
+            },
+            "status": "skipped",
+            "reason": "technical_atr_too_low actual=1.65 required=1.9421 actual_pct=0.85% min_pct=1.00%"
+          }
+        ]
+      },
+      {
+        "timestamp": "2026-12-22T10:18:06.123542-05:00",
+        "interval_seconds": 300,
+        "symbols_scanned": 393,
+        "signals_detected": 5,
+        "executed_count": 0,
+        "skipped_count": 393,
+        "manual_candidate_count": 0,
+        "signal_details": [
+          {
+            "symbol": "RDDT",
+            "strategy": "confirmed_breakout",
+            "signal": "BUY",
+            "direction": "long",
+            "entry": 112.97,
+            "stop": 112.03,
+            "target": 125.8,
+            "signal_level": 112.25,
+            "signal_level_type": "gap",
+            "nearest_level": 112.25,
+            "nearest_level_type": "gap",
+            "reward_risk": 13.65,
+            "atr": 5.834,
+            "risk_per_share": 0.94,
+            "confidence": 0.75,
+            "source_bar_timestamp": "2026-12-22 10:00:00-05:00",
+            "signal_timestamp": null,
+            "metadata": {
+              "level_price": 112.25,
+              "zone_low": 112.0816,
+              "zone_high": 112.4184,
+              "breakout_candle_index": 3687,
+              "confirmation_type": "retest_hold",
+              "source_bar_timestamp": "2026-12-22 10:00:00-05:00"
+            },
+            "status": "scheduled",
+            "reason": "agent_decision_scheduled"
+          },
+          {
+            "symbol": "NXPI",
+            "strategy": "false_breakout_one_bar",
+            "signal": "SELL",
+            "direction": "short",
+            "entry": 257.88,
+            "stop": 259.95,
+            "target": 226.36,
+            "signal_level": 258.35,
+            "signal_level_type": "gap",
+            "nearest_level": 258.35,
+            "nearest_level_type": "gap",
+            "reward_risk": 15.23,
+            "atr": 9.528,
+            "risk_per_share": 2.07,
+            "confidence": 0.85,
+            "source_bar_timestamp": "2026-12-22 10:00:00-05:00",
+            "signal_timestamp": null,
+            "metadata": {
+              "level_price": 258.35,
+              "zone_low": 254.89,
+              "zone_high": 259.49,
+              "confirmation_type": "bearish_confirmation",
+              "source_bar_timestamp": "2026-12-22 10:00:00-05:00"
+            },
+            "status": "scheduled",
+            "reason": "agent_decision_scheduled"
+          },
+          {
+            "symbol": "ADBE",
+            "strategy": "confirmed_breakout",
+            "signal": "BUY",
+            "direction": "long",
+            "entry": 205.42,
+            "stop": 204.61,
+            "target": 218.25,
+            "signal_level": 205.02,
+            "signal_level_type": "gap",
+            "nearest_level": 205.02,
+            "nearest_level_type": "gap",
+            "reward_risk": 15.84,
+            "atr": 5.914,
+            "risk_per_share": 0.81,
+            "confidence": 0.75,
+            "source_bar_timestamp": "2026-12-22 10:05:00-05:00",
+            "signal_timestamp": null,
+            "metadata": {
+              "level_price": 205.02,
+              "zone_low": 204.7125,
+              "zone_high": 205.3275,
+              "breakout_candle_index": 3532,
+              "confirmation_type": "retest_hold",
+              "source_bar_timestamp": "2026-12-22 10:05:00-05:00"
+            },
+            "status": "scheduled",
+            "reason": "agent_decision_scheduled"
+          },
+          {
+            "symbol": "WAB",
+            "strategy": "false_breakout_one_bar",
+            "signal": "SELL",
+            "direction": "short",
+            "entry": 282.38,
+            "stop": 283.13,
+            "target": 262.97,
+            "signal_level": 280.76,
+            "signal_level_type": "abnormal_candle",
+            "nearest_level": 280.76,
+            "nearest_level_type": "abnormal_candle",
+            "reward_risk": 25.88,
+            "atr": 5.608,
+            "risk_per_share": 0.75,
+            "confidence": 0.83,
+            "source_bar_timestamp": "2026-12-22 10:05:00-05:00",
+            "signal_timestamp": null,
+            "metadata": {
+              "level_price": 280.76,
+              "zone_low": 280.09,
+              "zone_high": 282.65,
+              "confirmation_type": "bearish_confirmation",
+              "source_bar_timestamp": "2026-12-22 10:05:00-05:00"
+            },
+            "status": "scheduled",
+            "reason": "agent_decision_scheduled"
+          },
+          {
+            "symbol": "TTWO",
+            "strategy": "false_breakout_one_bar",
+            "signal": "BUY",
+            "direction": "long",
+            "entry": 211.36,
+            "stop": 208.99,
+            "target": 240.77,
+            "signal_level": 210.78,
+            "signal_level_type": "historical",
+            "nearest_level": 210.78,
+            "nearest_level_type": "historical",
+            "reward_risk": 12.41,
+            "atr": 7.636,
+            "risk_per_share": 2.37,
+            "confidence": 0.85,
+            "source_bar_timestamp": "2026-12-22 10:05:00-05:00",
+            "signal_timestamp": null,
+            "metadata": {
+              "level_price": 210.78,
+              "zone_low": 209.21,
+              "zone_high": 212.99,
+              "confirmation_type": "bullish_confirmation",
+              "source_bar_timestamp": "2026-12-22 10:05:00-05:00"
+            },
+            "status": "skipped",
+            "reason": "technical_atr_too_low actual=0.84 required=2.1136 actual_pct=0.40% min_pct=1.00%"
+          }
+        ]
+      },
+      {
+        "timestamp": "2026-12-22T10:44:07.170067-05:00",
+        "interval_seconds": 600,
+        "symbols_scanned": 393,
+        "signals_detected": 5,
+        "executed_count": 0,
+        "skipped_count": 393,
+        "manual_candidate_count": 0,
+        "signal_details": [
+          {
+            "symbol": "GD",
+            "strategy": "false_breakout_one_bar",
+            "signal": "SELL",
+            "direction": "short",
+            "entry": 378.31,
+            "stop": 378.8,
+            "target": 359.28,
+            "signal_level": 376.44,
+            "signal_level_type": "gap",
+            "nearest_level": 376.44,
+            "nearest_level_type": "gap",
+            "reward_risk": 38.84,
+            "atr": 8.008,
+            "risk_per_share": 0.49,
+            "confidence": 0.79,
+            "source_bar_timestamp": "2026-12-22 10:25:00-05:00",
+            "signal_timestamp": null,
+            "metadata": {
+              "level_price": 376.44,
+              "zone_low": 375.48,
+              "zone_high": 378.49,
+              "confirmation_type": "bearish_confirmation",
+              "source_bar_timestamp": "2026-12-22 10:25:00-05:00"
+            },
+            "status": "skipped",
+            "reason": "technical_atr_too_low actual=1.56 required=3.7831 actual_pct=0.41% min_pct=1.00%"
+          },
+          {
+            "symbol": "SANM",
+            "strategy": "confirmed_breakout",
+            "signal": "BUY",
+            "direction": "long",
+            "entry": 176.21,
+            "stop": 174.65,
+            "target": 208.48,
+            "signal_level": 175.0,
+            "signal_level_type": "abnormal_candle",
+            "nearest_level": 175.0,
+            "nearest_level_type": "abnormal_candle",
+            "reward_risk": 20.69,
+            "atr": 8.884,
+            "risk_per_share": 1.56,
+            "confidence": 0.75,
+            "source_bar_timestamp": "2026-12-22 10:25:00-05:00",
+            "signal_timestamp": null,
+            "metadata": {
+              "level_price": 175.0,
+              "zone_low": 174.7375,
+              "zone_high": 175.2625,
+              "breakout_candle_index": 8918,
+              "confirmation_type": "bullish_confirmation",
+              "source_bar_timestamp": "2026-12-22 10:25:00-05:00"
+            },
+            "status": "scheduled",
+            "reason": "agent_decision_scheduled"
+          },
+          {
+            "symbol": "GOOG",
+            "strategy": "confirmed_breakout",
+            "signal": "BUY",
+            "direction": "long",
+            "entry": 286.18,
+            "stop": 284.69,
+            "target": 315.7,
+            "signal_level": 285.26,
+            "signal_level_type": "gap",
+            "nearest_level": 285.26,
+            "nearest_level_type": "gap",
+            "reward_risk": 19.81,
+            "atr": 8.064,
+            "risk_per_share": 1.49,
+            "confidence": 0.75,
+            "source_bar_timestamp": "2026-12-22 10:30:00-05:00",
+            "signal_timestamp": null,
+            "metadata": {
+              "level_price": 285.26,
+              "zone_low": 284.8321,
+              "zone_high": 285.6879,
+              "breakout_candle_index": 3537,
+              "confirmation_type": "bullish_confirmation",
+              "source_bar_timestamp": "2026-12-22 10:30:00-05:00"
+            },
+            "status": "skipped",
+            "reason": "technical_atr_too_low actual=0.49 required=2.8618 actual_pct=0.17% min_pct=1.00%"
+          },
+          {
+            "symbol": "MNST",
+            "strategy": "confirmed_breakout",
+            "signal": "BUY",
+            "direction": "long",
+            "entry": 43.91,
+            "stop": 43.74,
+            "target": 46.92,
+            "signal_level": 43.83,
+            "signal_level_type": "historical",
+            "nearest_level": 43.83,
+            "nearest_level_type": "historical",
+            "reward_risk": 17.71,
+            "atr": 1.192,
+            "risk_per_share": 0.17,
+            "confidence": 0.75,
+            "source_bar_timestamp": "2026-12-22 10:30:00-05:00",
+            "signal_timestamp": null,
+            "metadata": {
+              "level_price": 43.83,
+              "zone_low": 43.7643,
+              "zone_high": 43.8957,
+              "breakout_candle_index": 3537,
+              "confirmation_type": "retest_hold",
+              "source_bar_timestamp": "2026-12-22 10:30:00-05:00"
+            },
+            "status": "skipped",
+            "reason": "technical_atr_too_low actual=0.25 required=0.4391 actual_pct=0.57% min_pct=1.00%"
+          },
+          {
+            "symbol": "EBAY",
+            "strategy": "false_breakout_one_bar",
+            "signal": "SELL",
+            "direction": "short",
+            "entry": 100.38,
+            "stop": 100.83,
+            "target": 90.81,
+            "signal_level": 100.27,
+            "signal_level_type": "gap",
+            "nearest_level": 100.27,
+            "nearest_level_type": "gap",
+            "reward_risk": 21.27,
+            "atr": 3.702,
+            "risk_per_share": 0.45,
+            "confidence": 0.85,
+            "source_bar_timestamp": "2026-12-22 10:30:00-05:00",
+            "signal_timestamp": null,
+            "metadata": {
+              "level_price": 100.27,
+              "zone_low": 99.06,
+              "zone_high": 100.71,
+              "confirmation_type": "bearish_confirmation",
+              "source_bar_timestamp": "2026-12-22 10:30:00-05:00"
+            },
+            "status": "scheduled",
+            "reason": "agent_decision_scheduled"
+          }
+        ]
+      },
+      {
+        "timestamp": "2026-12-22T11:09:25.857547-05:00",
+        "interval_seconds": 600,
+        "symbols_scanned": 393,
+        "signals_detected": 4,
+        "executed_count": 0,
+        "skipped_count": 393,
+        "manual_candidate_count": 0,
+        "signal_details": [
+          {
+            "symbol": "MAR",
+            "strategy": "confirmed_breakout",
+            "signal": "BUY",
+            "direction": "long",
+            "entry": 398.29,
+            "stop": 396.81,
+            "target": 422.41,
+            "signal_level": 397.61,
+            "signal_level_type": "abnormal_candle",
+            "nearest_level": 397.61,
+            "nearest_level_type": "abnormal_candle",
+            "reward_risk": 16.3,
+            "atr": 8.568,
+            "risk_per_share": 1.48,
+            "confidence": 0.75,
+            "source_bar_timestamp": "2026-12-22 10:50:00-05:00",
+            "signal_timestamp": null,
+            "metadata": {
+              "level_price": 397.61,
+              "zone_low": 397.0136,
+              "zone_high": 398.2064,
+              "breakout_candle_index": 3697,
+              "confirmation_type": "retest_hold",
+              "source_bar_timestamp": "2026-12-22 10:50:00-05:00"
+            },
+            "status": "skipped",
+            "reason": "technical_atr_too_low actual=3.5 required=3.9829 actual_pct=0.88% min_pct=1.00%"
+          },
+          {
+            "symbol": "BLK",
+            "strategy": "confirmed_breakout",
+            "signal": "SELL",
+            "direction": "short",
+            "entry": 1120.53,
+            "stop": 1124.53,
+            "target": 1068.95,
+            "signal_level": 1122.29,
+            "signal_level_type": "gap",
+            "nearest_level": 1122.29,
+            "nearest_level_type": "gap",
+            "reward_risk": 12.89,
+            "atr": 22.302,
+            "risk_per_share": 4.0,
+            "confidence": 0.75,
+            "source_bar_timestamp": "2026-12-22 10:55:00-05:00",
+            "signal_timestamp": null,
+            "metadata": {
+              "level_price": 1122.29,
+              "zone_low": 1120.6066,
+              "zone_high": 1123.9734,
+              "breakout_candle_index": 3697,
+              "confirmation_type": "retest_reject",
+              "source_bar_timestamp": "2026-12-22 10:55:00-05:00"
+            },
+            "status": "skipped",
+            "reason": "technical_atr_too_low actual=4.93 required=11.2053 actual_pct=0.44% min_pct=1.00%"
+          },
+          {
+            "symbol": "MCO",
+            "strategy": "confirmed_breakout",
+            "signal": "BUY",
+            "direction": "long",
+            "entry": 483.2,
+            "stop": 481.22,
+            "target": 509.45,
+            "signal_level": 482.18,
+            "signal_level_type": "gap",
+            "nearest_level": 482.18,
+            "nearest_level_type": "gap",
+            "reward_risk": 13.26,
+            "atr": 12.086,
+            "risk_per_share": 1.98,
+            "confidence": 0.75,
+            "source_bar_timestamp": "2026-12-22 10:55:00-05:00",
+            "signal_timestamp": null,
+            "metadata": {
+              "level_price": 482.18,
+              "zone_low": 481.4567,
+              "zone_high": 482.9033,
+              "breakout_candle_index": 3542,
+              "confirmation_type": "bullish_confirmation",
+              "source_bar_timestamp": "2026-12-22 10:55:00-05:00"
+            },
+            "status": "skipped",
+            "reason": "technical_atr_too_low actual=2.93 required=4.832 actual_pct=0.61% min_pct=1.00%"
+          },
+          {
+            "symbol": "IRM",
+            "strategy": "confirmed_breakout",
+            "signal": "BUY",
+            "direction": "long",
+            "entry": 112.23,
+            "stop": 111.62,
+            "target": 118.59,
+            "signal_level": 111.84,
+            "signal_level_type": "gap",
+            "nearest_level": 111.84,
+            "nearest_level_type": "gap",
+            "reward_risk": 10.43,
+            "atr": 3.192,
+            "risk_per_share": 0.61,
+            "confidence": 0.75,
+            "source_bar_timestamp": "2026-12-22 10:55:00-05:00",
+            "signal_timestamp": null,
+            "metadata": {
+              "level_price": 111.84,
+              "zone_low": 111.6722,
+              "zone_high": 112.0078,
+              "breakout_candle_index": 3542,
+              "confirmation_type": "bullish_confirmation",
+              "source_bar_timestamp": "2026-12-22 10:55:00-05:00"
+            },
+            "status": "skipped",
+            "reason": "technical_atr_too_low actual=0.32 required=1.1223 actual_pct=0.29% min_pct=1.00%"
+          }
+        ]
+      },
+      {
+        "timestamp": "2026-12-22T11:35:47.199929-05:00",
+        "interval_seconds": 900,
+        "symbols_scanned": 393,
+        "signals_detected": 6,
+        "executed_count": 0,
+        "skipped_count": 393,
+        "manual_candidate_count": 0,
+        "signal_details": [
+          {
+            "symbol": "REGN",
+            "strategy": "confirmed_breakout",
+            "signal": "SELL",
+            "direction": "short",
+            "entry": 1035.81,
+            "stop": 1039.93,
+            "target": 946.94,
+            "signal_level": 1037.85,
+            "signal_level_type": "historical",
+            "nearest_level": 1037.85,
+            "nearest_level_type": "historical",
+            "reward_risk": 21.57,
+            "atr": 25.202,
+            "risk_per_share": 4.12,
+            "confidence": 0.75,
+            "source_bar_timestamp": "2026-12-22 11:20:00-05:00",
+            "signal_timestamp": null,
+            "metadata": {
+              "level_price": 1037.85,
+              "zone_low": 1036.2932,
+              "zone_high": 1039.4068,
+              "breakout_candle_index": 3703,
+              "confirmation_type": "retest_reject",
+              "source_bar_timestamp": "2026-12-22 11:20:00-05:00"
+            },
+            "status": "skipped",
+            "reason": "technical_atr_too_low actual=8.41 required=10.3581 actual_pct=0.81% min_pct=1.00%"
+          },
+          {
+            "symbol": "SNOW",
+            "strategy": "confirmed_breakout",
+            "signal": "BUY",
+            "direction": "long",
+            "entry": 292.56,
+            "stop": 291.42,
+            "target": 331.87,
+            "signal_level": 292.0,
+            "signal_level_type": "gap",
+            "nearest_level": 292.0,
+            "nearest_level_type": "gap",
+            "reward_risk": 34.48,
+            "atr": 11.382,
+            "risk_per_share": 1.14,
+            "confidence": 0.75,
+            "source_bar_timestamp": "2026-12-22 11:20:00-05:00",
+            "signal_timestamp": null,
+            "metadata": {
+              "level_price": 292.0,
+              "zone_low": 291.562,
+              "zone_high": 292.438,
+              "breakout_candle_index": 3703,
+              "confirmation_type": "bullish_confirmation",
+              "source_bar_timestamp": "2026-12-22 11:20:00-05:00"
+            },
+            "status": "scheduled",
+            "reason": "agent_decision_scheduled"
+          },
+          {
+            "symbol": "TMUS",
+            "strategy": "confirmed_breakout",
+            "signal": "SELL",
+            "direction": "short",
+            "entry": 167.83,
+            "stop": 168.51,
+            "target": 157.81,
+            "signal_level": 168.17,
+            "signal_level_type": "gap",
+            "nearest_level": 168.17,
+            "nearest_level_type": "gap",
+            "reward_risk": 14.74,
+            "atr": 4.92,
+            "risk_per_share": 0.68,
+            "confidence": 0.75,
+            "source_bar_timestamp": "2026-12-22 11:20:00-05:00",
+            "signal_timestamp": null,
+            "metadata": {
+              "level_price": 168.17,
+              "zone_low": 167.9177,
+              "zone_high": 168.4223,
+              "breakout_candle_index": 3703,
+              "confirmation_type": "retest_reject",
+              "source_bar_timestamp": "2026-12-22 11:20:00-05:00"
+            },
+            "status": "skipped",
+            "reason": "technical_atr_too_low actual=0.29 required=1.6783 actual_pct=0.17% min_pct=1.00%"
+          },
+          {
+            "symbol": "MRLN",
+            "strategy": "confirmed_breakout",
+            "signal": "SELL",
+            "direction": "short",
+            "entry": 0.65,
+            "stop": 0.67,
+            "target": 0.59,
+            "signal_level": 0.66,
+            "signal_level_type": "gap",
+            "nearest_level": 0.66,
+            "nearest_level_type": "gap",
+            "reward_risk": 3.0,
+            "atr": 0.1231,
+            "risk_per_share": 0.02,
+            "confidence": 0.75,
+            "source_bar_timestamp": "2026-12-22 11:20:00-05:00",
+            "signal_timestamp": null,
+            "metadata": {
+              "level_price": 0.66,
+              "zone_low": 0.659,
+              "zone_high": 0.661,
+              "breakout_candle_index": 8928,
+              "confirmation_type": "retest_reject",
+              "source_bar_timestamp": "2026-12-22 11:20:00-05:00"
+            },
+            "status": "scheduled",
+            "reason": "agent_decision_scheduled"
+          },
+          {
+            "symbol": "AMAT",
+            "strategy": "confirmed_breakout",
+            "signal": "SELL",
+            "direction": "short",
+            "entry": 295.51,
+            "stop": 297.49,
+            "target": 259.33,
+            "signal_level": 296.9,
+            "signal_level_type": "gap",
+            "nearest_level": 296.9,
+            "nearest_level_type": "gap",
+            "reward_risk": 18.27,
+            "atr": 13.978,
+            "risk_per_share": 1.98,
+            "confidence": 0.75,
+            "source_bar_timestamp": "2026-12-22 11:20:00-05:00",
+            "signal_timestamp": null,
+            "metadata": {
+              "level_price": 296.9,
+              "zone_low": 296.4546,
+              "zone_high": 297.3453,
+              "breakout_candle_index": 8927,
+              "confirmation_type": "bearish_confirmation",
+              "source_bar_timestamp": "2026-12-22 11:20:00-05:00"
+            },
+            "status": "scheduled",
+            "reason": "agent_decision_scheduled"
+          },
+          {
+            "symbol": "DIS",
+            "strategy": "confirmed_breakout",
+            "signal": "BUY",
+            "direction": "long",
+            "entry": 131.81,
+            "stop": 131.28,
+            "target": 133.4,
+            "signal_level": 131.54,
+            "signal_level_type": "historical",
+            "nearest_level": 131.54,
+            "nearest_level_type": "historical",
+            "reward_risk": 3.0,
+            "atr": 3.312,
+            "risk_per_share": 0.53,
+            "confidence": 0.75,
+            "source_bar_timestamp": "2026-12-22 11:20:00-05:00",
+            "signal_timestamp": null,
+            "metadata": {
+              "level_price": 131.54,
+              "zone_low": 131.3427,
+              "zone_high": 131.7373,
+              "breakout_candle_index": 3547,
+              "confirmation_type": "retest_hold",
+              "source_bar_timestamp": "2026-12-22 11:20:00-05:00"
+            },
+            "status": "skipped",
+            "reason": "technical_atr_too_low actual=0.85 required=1.3181 actual_pct=0.64% min_pct=1.00%"
+          }
+        ]
+      },
+      {
+        "timestamp": "2026-12-22T12:03:09.521140-05:00",
+        "interval_seconds": 900,
+        "symbols_scanned": 393,
+        "signals_detected": 2,
+        "executed_count": 0,
+        "skipped_count": 393,
+        "manual_candidate_count": 0,
+        "signal_details": [
+          {
+            "symbol": "LRCX",
+            "strategy": "false_breakout_one_bar",
+            "signal": "BUY",
+            "direction": "long",
+            "entry": 177.31,
+            "stop": 176.66,
+            "target": 199.43,
+            "signal_level": 178.08,
+            "signal_level_type": "gap",
+            "nearest_level": 178.08,
+            "nearest_level_type": "gap",
+            "reward_risk": 34.03,
+            "atr": 8.054,
+            "risk_per_share": 0.65,
+            "confidence": 0.85,
+            "source_bar_timestamp": "2026-12-22 11:45:00-05:00",
+            "signal_timestamp": null,
+            "metadata": {
+              "level_price": 178.08,
+              "zone_low": 176.9,
+              "zone_high": 180.77,
+              "confirmation_type": "bullish_confirmation",
+              "source_bar_timestamp": "2026-12-22 11:45:00-05:00"
+            },
+            "status": "scheduled",
+            "reason": "agent_decision_scheduled"
+          },
+          {
+            "symbol": "STT",
+            "strategy": "false_breakout_one_bar",
+            "signal": "SELL",
+            "direction": "short",
+            "entry": 155.44,
+            "stop": 155.59,
+            "target": 148.27,
+            "signal_level": 154.33,
+            "signal_level_type": "historical",
+            "nearest_level": 154.33,
+            "nearest_level_type": "historical",
+            "reward_risk": 47.8,
+            "atr": 3.252,
+            "risk_per_share": 0.15,
+            "confidence": 0.84,
+            "source_bar_timestamp": "2026-12-22 11:50:00-05:00",
+            "signal_timestamp": null,
+            "metadata": {
+              "level_price": 154.33,
+              "zone_low": 153.89,
+              "zone_high": 155.45,
+              "confirmation_type": "bearish_confirmation",
+              "source_bar_timestamp": "2026-12-22 11:50:00-05:00"
+            },
+            "status": "skipped",
+            "reason": "technical_atr_too_low actual=1.51 required=1.5544 actual_pct=0.97% min_pct=1.00%"
+          }
+        ]
+      },
+      {
+        "timestamp": "2026-12-22T12:31:37.047228-05:00",
+        "interval_seconds": 900,
+        "symbols_scanned": 393,
+        "signals_detected": 4,
+        "executed_count": 0,
+        "skipped_count": 393,
+        "manual_candidate_count": 0,
+        "signal_details": [
+          {
+            "symbol": "GD",
+            "strategy": "confirmed_breakout",
+            "signal": "BUY",
+            "direction": "long",
+            "entry": 377.15,
+            "stop": 375.69,
+            "target": 392.45,
+            "signal_level": 376.44,
+            "signal_level_type": "gap",
+            "nearest_level": 376.44,
+            "nearest_level_type": "gap",
+            "reward_risk": 10.48,
+            "atr": 8.008,
+            "risk_per_share": 1.46,
+            "confidence": 0.75,
+            "source_bar_timestamp": "2026-12-22 12:15:00-05:00",
+            "signal_timestamp": null,
+            "metadata": {
+              "level_price": 376.44,
+              "zone_low": 375.8753,
+              "zone_high": 377.0047,
+              "breakout_candle_index": 3714,
+              "confirmation_type": "retest_hold",
+              "source_bar_timestamp": "2026-12-22 12:15:00-05:00"
+            },
+            "status": "skipped",
+            "reason": "technical_atr_too_low actual=1.56 required=3.7715 actual_pct=0.41% min_pct=1.00%"
+          },
+          {
+            "symbol": "ROLR",
+            "strategy": "confirmed_breakout",
+            "signal": "BUY",
+            "direction": "long",
+            "entry": 1.83,
+            "stop": 1.81,
+            "target": 2.32,
+            "signal_level": 1.82,
+            "signal_level_type": "historical",
+            "nearest_level": 1.82,
+            "nearest_level_type": "historical",
+            "reward_risk": 24.5,
+            "atr": 0.2325,
+            "risk_per_share": 0.02,
+            "confidence": 0.75,
+            "source_bar_timestamp": "2026-12-22 12:15:00-05:00",
+            "signal_timestamp": null,
+            "metadata": {
+              "level_price": 1.82,
+              "zone_low": 1.8173,
+              "zone_high": 1.8227,
+              "breakout_candle_index": 8929,
+              "confirmation_type": "retest_hold",
+              "source_bar_timestamp": "2026-12-22 12:15:00-05:00"
+            },
+            "status": "scheduled",
+            "reason": "agent_decision_scheduled"
+          },
+          {
+            "symbol": "HCA",
+            "strategy": "confirmed_breakout",
+            "signal": "SELL",
+            "direction": "short",
+            "entry": 498.8,
+            "stop": 501.2,
+            "target": 471.7,
+            "signal_level": 500.2,
+            "signal_level_type": "abnormal_candle",
+            "nearest_level": 500.2,
+            "nearest_level_type": "abnormal_candle",
+            "reward_risk": 11.29,
+            "atr": 13.936,
+            "risk_per_share": 2.4,
+            "confidence": 0.75,
+            "source_bar_timestamp": "2026-12-22 12:15:00-05:00",
+            "signal_timestamp": null,
+            "metadata": {
+              "level_price": 500.2,
+              "zone_low": 499.4497,
+              "zone_high": 500.9503,
+              "breakout_candle_index": 3558,
+              "confirmation_type": "bearish_confirmation",
+              "source_bar_timestamp": "2026-12-22 12:15:00-05:00"
+            },
+            "status": "scheduled",
+            "reason": "agent_decision_scheduled"
+          },
+          {
+            "symbol": "FANG",
+            "strategy": "confirmed_breakout",
+            "signal": "SELL",
+            "direction": "short",
+            "entry": 173.44,
+            "stop": 174.08,
+            "target": 160.72,
+            "signal_level": 173.73,
+            "signal_level_type": "gap",
+            "nearest_level": 173.73,
+            "nearest_level_type": "gap",
+            "reward_risk": 19.87,
+            "atr": 4.052,
+            "risk_per_share": 0.64,
+            "confidence": 0.75,
+            "source_bar_timestamp": "2026-12-22 12:20:00-05:00",
+            "signal_timestamp": null,
+            "metadata": {
+              "level_price": 173.73,
+              "zone_low": 173.4694,
+              "zone_high": 173.9906,
+              "breakout_candle_index": 3559,
+              "confirmation_type": "retest_reject",
+              "source_bar_timestamp": "2026-12-22 12:20:00-05:00"
+            },
+            "status": "scheduled",
+            "reason": "agent_decision_scheduled"
+          }
+        ]
+      },
+      {
+        "timestamp": "2026-12-22T13:01:04.106772-05:00",
+        "interval_seconds": 900,
+        "symbols_scanned": 393,
+        "signals_detected": 3,
+        "executed_count": 0,
+        "skipped_count": 393,
+        "manual_candidate_count": 0,
+        "signal_details": [
+          {
+            "symbol": "DIS",
+            "strategy": "false_breakout_one_bar",
+            "signal": "SELL",
+            "direction": "short",
+            "entry": 131.95,
+            "stop": 132.17,
+            "target": 119.85,
+            "signal_level": 131.54,
+            "signal_level_type": "historical",
+            "nearest_level": 131.54,
+            "nearest_level_type": "historical",
+            "reward_risk": 55.0,
+            "atr": 3.312,
+            "risk_per_share": 0.22,
+            "confidence": 0.76,
+            "source_bar_timestamp": "2026-12-22 12:45:00-05:00",
+            "signal_timestamp": null,
+            "metadata": {
+              "level_price": 131.54,
+              "zone_low": 130.95,
+              "zone_high": 132.04,
+              "confirmation_type": "bearish_confirmation",
+              "source_bar_timestamp": "2026-12-22 12:45:00-05:00"
+            },
+            "status": "skipped",
+            "reason": "technical_atr_too_low actual=0.85 required=1.3195 actual_pct=0.64% min_pct=1.00%"
+          },
+          {
+            "symbol": "FANG",
+            "strategy": "confirmed_breakout",
+            "signal": "SELL",
+            "direction": "short",
+            "entry": 173.33,
+            "stop": 174.08,
+            "target": 160.72,
+            "signal_level": 173.73,
+            "signal_level_type": "gap",
+            "nearest_level": 173.73,
+            "nearest_level_type": "gap",
+            "reward_risk": 16.81,
+            "atr": 4.052,
+            "risk_per_share": 0.75,
+            "confidence": 0.75,
+            "source_bar_timestamp": "2026-12-22 12:45:00-05:00",
+            "signal_timestamp": null,
+            "metadata": {
+              "level_price": 173.73,
+              "zone_low": 173.4694,
+              "zone_high": 173.9906,
+              "breakout_candle_index": 3564,
+              "confirmation_type": "bearish_confirmation",
+              "source_bar_timestamp": "2026-12-22 12:45:00-05:00"
+            },
+            "status": "scheduled",
+            "reason": "agent_decision_scheduled"
+          },
+          {
+            "symbol": "EXR",
+            "strategy": "confirmed_breakout",
+            "signal": "BUY",
+            "direction": "long",
+            "entry": 155.93,
+            "stop": 155.32,
+            "target": 157.76,
+            "signal_level": 155.63,
+            "signal_level_type": "gap",
+            "nearest_level": 155.63,
+            "nearest_level_type": "gap",
+            "reward_risk": 3.0,
+            "atr": 3.374,
+            "risk_per_share": 0.61,
+            "confidence": 0.75,
+            "source_bar_timestamp": "2026-12-22 12:50:00-05:00",
+            "signal_timestamp": null,
+            "metadata": {
+              "level_price": 155.63,
+              "zone_low": 155.3966,
+              "zone_high": 155.8634,
+              "breakout_candle_index": 3565,
+              "confirmation_type": "retest_hold",
+              "source_bar_timestamp": "2026-12-22 12:50:00-05:00"
+            },
+            "status": "skipped",
+            "reason": "technical_atr_too_low actual=0.41 required=1.5593 actual_pct=0.26% min_pct=1.00%"
+          }
+        ]
+      },
+      {
+        "timestamp": "2026-12-22T13:31:10.983709-05:00",
+        "interval_seconds": 900,
+        "symbols_scanned": 393,
+        "signals_detected": 6,
+        "executed_count": 0,
+        "skipped_count": 393,
+        "manual_candidate_count": 0,
+        "signal_details": [
+          {
+            "symbol": "SNOW",
+            "strategy": "confirmed_breakout",
+            "signal": "SELL",
+            "direction": "short",
+            "entry": 291.5,
+            "stop": 292.58,
+            "target": 267.77,
+            "signal_level": 292.0,
+            "signal_level_type": "gap",
+            "nearest_level": 292.0,
+            "nearest_level_type": "gap",
+            "reward_risk": 21.97,
+            "atr": 11.382,
+            "risk_per_share": 1.08,
+            "confidence": 0.75,
+            "source_bar_timestamp": "2026-12-22 13:15:00-05:00",
+            "signal_timestamp": null,
+            "metadata": {
+              "level_price": 292.0,
+              "zone_low": 291.562,
+              "zone_high": 292.438,
+              "breakout_candle_index": 3726,
+              "confirmation_type": "retest_reject",
+              "source_bar_timestamp": "2026-12-22 13:15:00-05:00"
+            },
+            "status": "scheduled",
+            "reason": "agent_decision_scheduled"
+          },
+          {
+            "symbol": "MPC",
+            "strategy": "false_breakout_one_bar",
+            "signal": "SELL",
+            "direction": "short",
+            "entry": 364.52,
+            "stop": 364.97,
+            "target": 315.0,
+            "signal_level": 361.91,
+            "signal_level_type": "gap",
+            "nearest_level": 361.91,
+            "nearest_level_type": "gap",
+            "reward_risk": 110.04,
+            "atr": 13.038,
+            "risk_per_share": 0.45,
+            "confidence": 0.85,
+            "source_bar_timestamp": "2026-12-22 13:15:00-05:00",
+            "signal_timestamp": null,
+            "metadata": {
+              "level_price": 361.91,
+              "zone_low": 360.35,
+              "zone_high": 364.62,
+              "confirmation_type": "bearish_confirmation",
+              "source_bar_timestamp": "2026-12-22 13:15:00-05:00"
+            },
+            "status": "skipped",
+            "reason": "technical_atr_too_low actual=0.49 required=3.6452 actual_pct=0.13% min_pct=1.00%"
+          },
+          {
+            "symbol": "UBER",
+            "strategy": "confirmed_breakout",
+            "signal": "BUY",
+            "direction": "long",
+            "entry": 60.65,
+            "stop": 60.43,
+            "target": 65.92,
+            "signal_level": 60.55,
+            "signal_level_type": "gap",
+            "nearest_level": 60.55,
+            "nearest_level_type": "gap",
+            "reward_risk": 23.95,
+            "atr": 1.962,
+            "risk_per_share": 0.22,
+            "confidence": 0.75,
+            "source_bar_timestamp": "2026-12-22 13:15:00-05:00",
+            "signal_timestamp": null,
+            "metadata": {
+              "level_price": 60.55,
+              "zone_low": 60.4592,
+              "zone_high": 60.6408,
+              "breakout_candle_index": 3726,
+              "confirmation_type": "retest_hold",
+              "source_bar_timestamp": "2026-12-22 13:15:00-05:00"
+            },
+            "status": "skipped",
+            "reason": "technical_atr_too_low actual=0.13 required=0.6065 actual_pct=0.21% min_pct=1.00%"
+          },
+          {
+            "symbol": "CCI",
+            "strategy": "confirmed_breakout",
+            "signal": "SELL",
+            "direction": "short",
+            "entry": 90.27,
+            "stop": 90.61,
+            "target": 84.92,
+            "signal_level": 90.43,
+            "signal_level_type": "historical",
+            "nearest_level": 90.43,
+            "nearest_level_type": "historical",
+            "reward_risk": 15.74,
+            "atr": 2.342,
+            "risk_per_share": 0.34,
+            "confidence": 0.75,
+            "source_bar_timestamp": "2026-12-22 13:15:00-05:00",
+            "signal_timestamp": null,
+            "metadata": {
+              "level_price": 90.43,
+              "zone_low": 90.2944,
+              "zone_high": 90.5656,
+              "breakout_candle_index": 3726,
+              "confirmation_type": "retest_reject",
+              "source_bar_timestamp": "2026-12-22 13:15:00-05:00"
+            },
+            "status": "skipped",
+            "reason": "technical_atr_too_low actual=0.47 required=0.9027 actual_pct=0.52% min_pct=1.00%"
+          },
+          {
+            "symbol": "ABNB",
+            "strategy": "confirmed_breakout",
+            "signal": "BUY",
+            "direction": "long",
+            "entry": 185.1,
+            "stop": 184.33,
+            "target": 187.41,
+            "signal_level": 184.7,
+            "signal_level_type": "gap",
+            "nearest_level": 184.7,
+            "nearest_level_type": "gap",
+            "reward_risk": 3.0,
+            "atr": 5.056,
+            "risk_per_share": 0.77,
+            "confidence": 0.75,
+            "source_bar_timestamp": "2026-12-22 13:15:00-05:00",
+            "signal_timestamp": null,
+            "metadata": {
+              "level_price": 184.7,
+              "zone_low": 184.4229,
+              "zone_high": 184.977,
+              "breakout_candle_index": 3725,
+              "confirmation_type": "retest_hold",
+              "source_bar_timestamp": "2026-12-22 13:15:00-05:00"
+            },
+            "status": "skipped",
+            "reason": "technical_atr_too_low actual=0.52 required=1.851 actual_pct=0.28% min_pct=1.00%"
+          },
+          {
+            "symbol": "PSA",
+            "strategy": "false_breakout_one_bar",
+            "signal": "BUY",
+            "direction": "long",
+            "entry": 323.32,
+            "stop": 322.57,
+            "target": 337.44,
+            "signal_level": 324.56,
+            "signal_level_type": "abnormal_candle",
+            "nearest_level": 324.56,
+            "nearest_level_type": "abnormal_candle",
+            "reward_risk": 18.83,
+            "atr": 6.254,
+            "risk_per_share": 0.75,
+            "confidence": 0.85,
+            "source_bar_timestamp": "2026-12-22 13:15:00-05:00",
+            "signal_timestamp": null,
+            "metadata": {
+              "level_price": 324.56,
+              "zone_low": 322.87,
+              "zone_high": 325.7,
+              "confirmation_type": "bullish_confirmation",
+              "source_bar_timestamp": "2026-12-22 13:15:00-05:00"
+            },
+            "status": "scheduled",
+            "reason": "agent_decision_scheduled"
+          }
+        ]
+      }
+    ],
+    "trading_halted_reasons": [
+      "account_not_synced"
+    ]
+  }
+}
+```
