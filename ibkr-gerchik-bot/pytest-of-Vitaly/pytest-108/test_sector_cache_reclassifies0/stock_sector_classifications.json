@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "source": "IBKR ContractDetails",
+  "symbols": {
+    "ADP": {
+      "category": "Commercial Services",
+      "industry": "Consumer, Non-cyclical",
+      "sector": null,
+      "subcategory": "Commercial Services"
+    }
+  },
+  "updated_at": "2026-12-23T18:46:58.014482+00:00"
+}

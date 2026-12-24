@@ -65,7 +65,18 @@ from src.journal.flex_statement import (
 )
 from src.journal.order_journal import load_order_journal, save_review
 from src.stocks.tradingview_webhook import handle_stock_tradingview_webhook, load_stock_tradingview_state
+from src.data.stock_sectors import (
+    annotate_stock_sector_rows,
+    build_market_heatmap,
+    build_ticker_index_history,
+    calculate_daily_period_change,
+    load_company_names,
+    load_sector_classifications,
+    select_ticker_index_window,
+    TICKER_INDEX_WINDOWS,
+)
 from dashboard_react.market_screener import ScreenerParams, run_market_screener
+
 from src.daily_trader import DailyTraderScanJobManager, DailyTraderScanRequest, DailyTraderService
 from src.pre_trade_reviewer import router as pre_trade_reviewer_router
 from src.radar.service import RadarService
@@ -2231,6 +2242,7 @@ def api_watchlist():
 
     watchlist = _safe(da.load_watchlist, {})
     configured_symbols = _safe(load_stock_symbols, [])
+    sector_by_symbol = load_sector_classifications()
     rows = []
 
     def _num(value):
@@ -2278,6 +2290,7 @@ def api_watchlist():
 
         rows.append({
             "symbol": symbol,
+            "sector": sector_by_symbol.get(str(symbol).strip().upper(), "Unclassified"),
             "status": status,
             "last_price": round(last_price, 4) if last_price is not None else None,
             "prev_close": round(prev_close, 4) if prev_close is not None else None,
@@ -2315,6 +2328,128 @@ def api_watchlist():
         },
         "updated_at": datetime.now(ET).isoformat(),
     }
+
+
+
+_HEATMAP_DAILY_SNAPSHOT_LOCK = threading.Lock()
+_HEATMAP_DAILY_SNAPSHOT_SIGNATURE: tuple[Any, ...] | None = None
+_HEATMAP_DAILY_SNAPSHOT: dict[str, list[dict[str, Any]]] = {}
+
+
+def _heatmap_daily_signature(symbols: list[str]) -> tuple[Any, ...]:
+    signature = []
+    for symbol in symbols:
+        path = da.bar_path(symbol, "daily")
+        try:
+            stat = path.stat()
+            signature.append((symbol, str(path), stat.st_mtime_ns, stat.st_size))
+        except OSError:
+            signature.append((symbol, str(path), None, None))
+    return tuple(signature)
+
+
+def _load_heatmap_daily_snapshot(symbols: list[str]) -> dict[str, list[dict[str, Any]]]:
+    """Cache only compact daily date/close rows; invalidate when any bar file changes."""
+    global _HEATMAP_DAILY_SNAPSHOT_SIGNATURE, _HEATMAP_DAILY_SNAPSHOT
+    signature = _heatmap_daily_signature(symbols)
+    with _HEATMAP_DAILY_SNAPSHOT_LOCK:
+        if signature == _HEATMAP_DAILY_SNAPSHOT_SIGNATURE:
+            return _HEATMAP_DAILY_SNAPSHOT
+
+        snapshot: dict[str, list[dict[str, Any]]] = {}
+        complete = True
+        for symbol in symbols:
+            try:
+                daily = da.get_bars(symbol, "daily")
+            except Exception:
+                complete = False
+                snapshot[symbol] = []
+                continue
+            snapshot[symbol] = (
+                daily[["date", "close"]].to_dict("records")
+                if daily is not None and not daily.empty and {"date", "close"}.issubset(daily.columns)
+                else []
+            )
+        if complete:
+            _HEATMAP_DAILY_SNAPSHOT_SIGNATURE = signature
+            _HEATMAP_DAILY_SNAPSHOT = snapshot
+        else:
+            _HEATMAP_DAILY_SNAPSHOT_SIGNATURE = None
+        return snapshot
+
+
+def _heatmap_symbols() -> list[str]:
+    """Return the shared configured-plus-watchlist universe for heatmap views."""
+    from src.symbol_universe import load_stock_symbols
+
+    watchlist = _safe(da.load_watchlist, {})
+    watchlist = watchlist if isinstance(watchlist, dict) else {}
+    configured_symbols = _safe(load_stock_symbols, [])
+    symbols = {
+        str(symbol).strip().upper()
+        for symbol in (configured_symbols or [])
+        if str(symbol or "").strip()
+    }
+    symbols.update(
+        str(symbol).strip().upper()
+        for symbol in watchlist
+        if str(symbol or "").strip()
+    )
+    return sorted(symbols)
+
+
+@app.get("/api/market-heatmap")
+def api_market_heatmap(
+    period: str = "1D",
+    start_date: str | None = None,
+    end_date: str | None = None,
+):
+    """Read-only heatmap from saved daily bars; never loads intraday watchlist data."""
+    selected = str(period or "1D").strip().upper()
+    try:
+        # Validate parameters before scanning the stock universe.
+        calculate_daily_period_change([], selected, start_date, end_date)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+    ordered_symbols = _heatmap_symbols()
+    daily_snapshot = _load_heatmap_daily_snapshot(ordered_symbols)
+    rows = [
+        {"symbol": symbol, **calculate_daily_period_change(
+            daily_snapshot.get(symbol, []), selected, start_date, end_date
+        )}
+        for symbol in ordered_symbols
+    ]
+
+    result = build_market_heatmap(rows, sector_by_symbol=load_sector_classifications())
+    result["period"] = selected
+    result["coverage"] = {
+        "available": sum(row["change_pct"] is not None for row in rows),
+        "total": len(rows),
+    }
+    result["custom_range"] = (
+        {"start": start_date, "end": end_date} if selected == "CUSTOM" else None
+    )
+    result["updated_at"] = datetime.now(ET).isoformat()
+    return result
+
+
+@app.get("/api/market-heatmap/index-history")
+def api_market_heatmap_index_history(window: str = "YTD"):
+    """Return an equal-weighted, base-100 local ticker-basket history."""
+    selected = str(window or "YTD").strip().upper()
+    if selected not in TICKER_INDEX_WINDOWS:
+        raise HTTPException(
+            status_code=422,
+            detail=f"Unsupported ticker-index window: {window}",
+        )
+
+    symbols = _heatmap_symbols()
+    daily_snapshot = _load_heatmap_daily_snapshot(symbols)
+    history = build_ticker_index_history(daily_snapshot)
+    result = select_ticker_index_window(history, selected)
+    result["updated_at"] = datetime.now(ET).isoformat()
+    return result
 
 
 def _screener_frame(symbol: str, timeframe: str, asset: str = "stock") -> pd.DataFrame:
@@ -3307,6 +3442,12 @@ def api_market_screener(
         watchlist=watchlist if isinstance(watchlist, dict) else {},
         params=params,
     )
+    if selected_asset == "stock":
+        result["signals"] = annotate_stock_sector_rows(
+            result.get("signals") or [],
+            sector_by_symbol=load_sector_classifications(),
+            company_name_by_symbol=load_company_names(),
+        )
     result["universe_source"] = universe_source
     result["eligible_symbol_count"] = len(symbols)
     result["actual_scanned_symbol_count"] = len(symbols)

@@ -84,9 +84,9 @@
     "semantic_hash": ""
   },
   "dashboard_react/server.py": {
-    "mtime": 1797972735.69007,
-    "seen": 1797972934.9622843,
-    "ast_hash": "317d6715c38a2668233b0ca85d081bc9",
+    "mtime": 1798000855.0744405,
+    "seen": 1798001500.833605,
+    "ast_hash": "7e7cd02019f8a3fdc95ccbfdbcf8d519",
     "semantic_hash": ""
   },
   "design_handoff/trading-bot-dashboard/project/ibkr-gerchik-bot/dashboard/app.py": {
@@ -156,9 +156,9 @@
     "semantic_hash": "a47f92efff8d7a388062745b50785c68"
   },
   "memory/order_requests.json": {
-    "mtime": 1797981124.6556997,
-    "seen": 1797981126.5355864,
-    "ast_hash": "af4cfc298dafef8d79bc9c32439d9781",
+    "mtime": 1797996827.560468,
+    "seen": 1797999509.5696394,
+    "ast_hash": "67f349e3f8fb754365bcbdc70873431f",
     "semantic_hash": ""
   },
   "migrations/001_inefficiency_reclaim_down.sql": {
@@ -228,9 +228,9 @@
     "semantic_hash": "83136972f5faaa18eff9b3fc1a2de4e1"
   },
   "src/brokers/ibkr.py": {
-    "mtime": 1797964874.402148,
-    "seen": 1797965255.4716783,
-    "ast_hash": "3371e30ebe3437605b6b9ee0d5b918e5",
+    "mtime": 1798001371.1388857,
+    "seen": 1798001500.8447576,
+    "ast_hash": "0515047c5145282e3d9c11d87c65a177",
     "semantic_hash": ""
   },
   "src/config.py": {
@@ -1134,9 +1134,9 @@
     "semantic_hash": ""
   },
   "dashboard_react/index.html": {
-    "mtime": 1797981007.0364962,
-    "seen": 1797981126.6455948,
-    "ast_hash": "098e1cd53672da43e687ecf543aedd28",
+    "mtime": 1798001372.628927,
+    "seen": 1798001500.9493344,
+    "ast_hash": "d43ea5b09c10e5012d0d98eccbbcfa62",
     "semantic_hash": ""
   },
   "design_handoff/trading-bot-dashboard/README.md": {
@@ -1170,9 +1170,9 @@
     "semantic_hash": ""
   },
   "memory/TRADE_LOG.md": {
-    "mtime": 1797973803.6229813,
-    "seen": 1797976198.6779795,
-    "ast_hash": "047366110ea7b9a450c28b97c78d2b2d",
+    "mtime": 1797983494.902347,
+    "seen": 1797984496.5219007,
+    "ast_hash": "52d8aa9fdcaecbc888d421e67370cf2d",
     "semantic_hash": ""
   },
   "memory/TRADING_STRATEGY.md": {
@@ -6369,6 +6369,48 @@
     "mtime": 1797965039.6033196,
     "seen": 1797965255.479284,
     "ast_hash": "6d8b07db924becd684919acd117e795e",
+    "semantic_hash": ""
+  },
+  "src/data/stock_sectors.py": {
+    "mtime": 1798001371.137766,
+    "seen": 1798001500.8515074,
+    "ast_hash": "98285880245cd0b8d4250a10d370aacb",
+    "semantic_hash": ""
+  },
+  "tests/test_market_heatmap.py": {
+    "mtime": 1798000933.9229202,
+    "seen": 1798001500.9228754,
+    "ast_hash": "9c54f6d93fbfbd4c1f981139a76e1715",
+    "semantic_hash": ""
+  },
+  "pytest-of-Vitaly/pytest-100/test_sector_cache_round_trip_a0/stock_sector_classifications.json": {
+    "mtime": 1798001038.4568698,
+    "seen": 1798001500.8382466,
+    "ast_hash": "0cd91566ca83a43b0d952c4d24afd930",
+    "semantic_hash": ""
+  },
+  "pytest-of-Vitaly/pytest-101/test_sector_cache_round_trip_a0/stock_sector_classifications.json": {
+    "mtime": 1798001426.5156145,
+    "seen": 1798001500.838251,
+    "ast_hash": "bff8913a86c56016cecf4549b0deb472",
+    "semantic_hash": ""
+  },
+  "pytest-of-Vitaly/pytest-99/test_sector_cache_round_trip_a0/stock_sector_classifications.json": {
+    "mtime": 1798000986.049243,
+    "seen": 1798001500.8382547,
+    "ast_hash": "3a53be6a5f0f1cfae064db68b1a726ab",
+    "semantic_hash": ""
+  },
+  "scripts/refresh_stock_sectors.py": {
+    "mtime": 1798000933.1929176,
+    "seen": 1798001500.8423538,
+    "ast_hash": "a69992c46b77b317d4beb6f91d00b60d",
+    "semantic_hash": ""
+  },
+  "tests/test_stock_sector_classification.py": {
+    "mtime": 1798000966.0661912,
+    "seen": 1798001500.9296672,
+    "ast_hash": "88523c5ed68defeb91d2dec87e96e092",
     "semantic_hash": ""
   }
 }

@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "source": "IBKR ContractDetails",
+  "symbols": {
+    "AAPL": {
+      "category": "Integrated Oil",
+      "company_name": "APPLE INC",
+      "con_id": 265598,
+      "industry": "Energy",
+      "sector": "Energy",
+      "subcategory": "Oil & Gas"
+    },
+    "BAD": {
+      "company_name": "   ",
+      "sector": "Unknown Sector"
+    }
+  },
+  "updated_at": "2026-12-23T18:58:46.664902+00:00"
+}

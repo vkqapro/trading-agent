@@ -267,9 +267,39 @@ class IBKRClient:
             self.connect()
 
     def create_stock_contract(self, symbol: str, exchange: str = "SMART", currency: str = "USD") -> Any:
-        contract = Stock(symbol=symbol, exchange=exchange, currency=currency)
+        # Keep the CSV/store-safe BFB key distinct from IBKR's BF B share class.
+        broker_symbol = "BF B" if symbol.strip().upper() == "BFB" else symbol
+        contract = Stock(symbol=broker_symbol, exchange=exchange, currency=currency)
         self.ib.qualifyContracts(contract)
+        if broker_symbol == "BF B" and symbol.strip().upper() == "BFB":
+            if int(getattr(contract, "conId", 0) or 0) != 4931:
+                raise ValueError("BFB did not resolve to the verified IBKR BF B contract (conId 4931)")
         return contract
+
+    def get_stock_contract_details(self, symbol: str) -> Optional[Dict[str, Any]]:
+        """Fetch IBKR's industry taxonomy and long name for a qualified stock contract."""
+        self.ensure_connection()
+        contract = self.create_stock_contract(symbol)
+        contract_id = int(getattr(contract, "conId", 0) or 0)
+        details = self.ib.reqContractDetails(contract)
+        detail = next(
+            (
+                item
+                for item in (details or [])
+                if int(getattr(getattr(item, "contract", None), "conId", 0) or 0) == contract_id
+            ),
+            None,
+        )
+        if detail is None:
+            return None
+        return {
+            "symbol": str(getattr(getattr(detail, "contract", None), "symbol", symbol) or symbol).strip().upper(),
+            "con_id": contract_id,
+            "industry": str(getattr(detail, "industry", "") or "").strip(),
+            "category": str(getattr(detail, "category", "") or "").strip(),
+            "subcategory": str(getattr(detail, "subcategory", "") or "").strip(),
+            "company_name": str(getattr(detail, "longName", "") or "").strip(),
+        }
 
     def create_forex_contract(self, symbol: str, exchange: str = "IDEALPRO") -> Any:
         pair = fx_pair_components(symbol)

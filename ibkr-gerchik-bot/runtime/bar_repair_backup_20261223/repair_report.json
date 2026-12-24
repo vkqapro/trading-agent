@@ -1,0 +1,95 @@
+{
+  "verify": {
+    "MRNA": {
+      "ok": true,
+      "overlap_days": 551,
+      "mismatch_gt10pct": 0,
+      "mismatch_ratio": 0.0,
+      "max_rel_diff_pct": 1.4
+    },
+    "RCEL": {
+      "ok": true,
+      "overlap_days": 2511,
+      "mismatch_gt10pct": 0,
+      "mismatch_ratio": 0.0,
+      "max_rel_diff_pct": 0.1
+    },
+    "ROLR": {
+      "ok": true,
+      "overlap_days": 544,
+      "mismatch_gt10pct": 0,
+      "mismatch_ratio": 0.0,
+      "max_rel_diff_pct": 0.0
+    },
+    "SION": {
+      "ok": true,
+      "overlap_days": 472,
+      "mismatch_gt10pct": 0,
+      "mismatch_ratio": 0.0,
+      "max_rel_diff_pct": 0.3
+    }
+  },
+  "replace_list": [
+    "SNDK",
+    "YYAI",
+    "TOP"
+  ],
+  "results": [
+    {
+      "symbol": "SNDK",
+      "fresh_rows": 468,
+      "fresh_first": "2025-02-13",
+      "fresh_last": "2026-12-23",
+      "fresh_max_abs_day_pct": 28.6,
+      "fresh_last_close": 87.31,
+      "saved_rows": 468,
+      "overlap_days": 468,
+      "mismatch_gt10pct": 97,
+      "mismatch_ratio": 0.2073,
+      "max_rel_diff_pct": 87.5,
+      "backup": "C:\\Users\\Vitaly\\Documents\\GitHub\\trading-agent\\ibkr-gerchik-bot\\runtime\\bar_repair_backup_20261223\\SNDK__daily.csv",
+      "replaced": true
+    },
+    {
+      "symbol": "YYAI",
+      "fresh_rows": 1752,
+      "fresh_first": "2020-01-02",
+      "fresh_last": "2026-12-23",
+      "fresh_max_abs_day_pct": 160.1,
+      "fresh_last_close": 0.7318,
+      "saved_rows": 1752,
+      "overlap_days": 1752,
+      "mismatch_gt10pct": 1187,
+      "mismatch_ratio": 0.6775,
+      "max_rel_diff_pct": 1900.0,
+      "backup": "C:\\Users\\Vitaly\\Documents\\GitHub\\trading-agent\\ibkr-gerchik-bot\\runtime\\bar_repair_backup_20261223\\YYAI__daily.csv",
+      "replaced": true
+    },
+    {
+      "symbol": "TOP",
+      "fresh_rows": 1146,
+      "fresh_first": "2022-06-01",
+      "fresh_last": "2026-12-23",
+      "fresh_max_abs_day_pct": 441.1,
+      "fresh_last_close": 8.67,
+      "saved_rows": 1146,
+      "overlap_days": 1146,
+      "mismatch_gt10pct": 579,
+      "mismatch_ratio": 0.5052,
+      "max_rel_diff_pct": 400.0,
+      "backup": "C:\\Users\\Vitaly\\Documents\\GitHub\\trading-agent\\ibkr-gerchik-bot\\runtime\\bar_repair_backup_20261223\\TOP__daily.csv",
+      "replaced": true
+    }
+  ],
+  "proxy_after": {
+    "points": 2618,
+    "coverage": {
+      "available_tickers": 561,
+      "total_tickers": 561
+    },
+    "ytd_start": "2025-12-31",
+    "ytd_end": "2026-12-23",
+    "ytd_change_pct": 20.31,
+    "last_index_value": 758.38
+  }
+}

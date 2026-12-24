@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "source": "IBKR ContractDetails",
+  "symbols": {
+    "AAPL": {
+      "category": "Reviewed Category",
+      "company_name": "APPLE INC",
+      "con_id": 265598,
+      "industry": "Reviewed Industry",
+      "sector": "Information Technology",
+      "subcategory": "Reviewed Subcategory"
+    }
+  },
+  "updated_at": "2026-12-23T18:38:31.576573+00:00"
+}

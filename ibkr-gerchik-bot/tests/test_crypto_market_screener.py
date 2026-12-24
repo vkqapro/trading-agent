@@ -40,17 +40,57 @@ def _strategy_frame(rows: list[dict[str, object]]) -> pd.DataFrame:
 
 class CryptoMarketScreenerTests(unittest.TestCase):
     def test_stock_route_keeps_stock_universe_and_stock_sizing_defaults(self) -> None:
-        result = {"asset": "stock", "signals": [], "universe_size": 2}
+        result = {
+            "asset": "stock",
+            "signals": [{"ticker": "AAPL"}],
+            "universe_size": 2,
+        }
         with (
             patch("src.symbol_universe.load_stock_symbols", return_value=["AAPL"]),
             patch.object(server.da, "load_watchlist", return_value={"MSFT": {}}),
+            patch.object(server, "load_sector_classifications", return_value={"AAPL": "Information Technology"}),
+            patch.object(server, "load_company_names", return_value={"AAPL": "Apple Inc"}),
             patch.object(server, "run_market_screener", return_value=result) as scanner,
         ):
             payload = server.api_market_screener(_request("/api/market-screener"))
 
         self.assertEqual(payload, result)
+        self.assertEqual(payload["signals"][0]["sector"], "Information Technology")
+        self.assertEqual(payload["signals"][0]["company_name"], "Apple Inc")
         self.assertEqual(scanner.call_args.kwargs["symbols"], ["AAPL", "MSFT"])
         self.assertEqual(scanner.call_args.kwargs["params"].asset_class, "stock")
+
+    def test_stock_screener_ticker_button_uses_company_name_tooltip(self) -> None:
+        markup = (Path(server.ROOT) / "dashboard_react" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("title={row.company_name || row.ticker}", markup)
+
+    def test_watchlist_route_includes_canonical_sector_labels_and_unknowns(self) -> None:
+        with (
+            patch("src.symbol_universe.load_stock_symbols", return_value=["AAPL", "UNKNOWN"]),
+            patch.object(server.da, "load_watchlist", return_value={"MSFT": {}}),
+            patch.object(server, "_daily_live_frame", return_value=pd.DataFrame()),
+            patch.object(
+                server,
+                "load_sector_classifications",
+                return_value={"AAPL": "Information Technology", "MSFT": "Financials"},
+            ),
+        ):
+            payload = server.api_watchlist()
+
+        rows = {row["symbol"]: row for row in payload["rows"]}
+        self.assertEqual(rows["AAPL"]["sector"], "Information Technology")
+        self.assertEqual(rows["MSFT"]["sector"], "Financials")
+        self.assertEqual(rows["UNKNOWN"]["sector"], "Unclassified")
+
+    def test_watchlist_sector_column_and_filter_are_present_in_requested_order(self) -> None:
+        markup = (Path(server.ROOT) / "dashboard_react" / "index.html").read_text(encoding="utf-8")
+
+        self.assertIn("sortable('Symbol','symbol'),\n            'Sector',\n            'Status',", markup)
+        status_buttons = markup.index("{['ALL','READY','PENDING','BLOCKED','NO LEVELS'].map")
+        sector_filter = markup.index('aria-label="Filter watchlist by sector"')
+        self.assertGreater(sector_filter, status_buttons)
+        self.assertIn("setSectorFilter", markup)
+        self.assertIn("'Unclassified'", markup)
 
     def test_crypto_endpoint_uses_okx_demo_account_universe_and_shared_scanner(self) -> None:
         result = {"asset": "crypto", "signals": [], "universe_size": 2}

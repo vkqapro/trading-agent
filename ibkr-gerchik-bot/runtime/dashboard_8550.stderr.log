@@ -2175,3 +2175,289 @@ Traceback (most recent call last):
   File "C:\Users\Vitaly\AppData\Local\Programs\Python\Python312\Lib\asyncio\windows_events.py", line 599, in finish_connect
     ov.getresult()
 ConnectionRefusedError: [WinError 1225] The remote computer refused the network connection
+INFO:     Started server process [8460]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8550 (Press CTRL+C to quit)
+2026-12-23 07:55:19 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 07:55:19 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 07:55:19 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+INFO:     Started server process [27868]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8550 (Press CTRL+C to quit)
+INFO:     Started server process [36344]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8550 (Press CTRL+C to quit)
+INFO:     Started server process [24936]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8550 (Press CTRL+C to quit)
+2026-12-23 09:45:10 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 09:45:11 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 09:45:11 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 09:45:40 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 09:45:40 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 09:45:40 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 09:46:10 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 09:46:11 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 09:46:11 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 09:46:40 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 09:46:40 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 09:46:40 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 09:47:10 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 09:47:10 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 09:47:11 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 09:47:40 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 09:47:40 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 09:47:40 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 09:48:10 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 09:48:10 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 09:48:10 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 09:49:17 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 09:49:18 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 09:49:18 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 09:50:17 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 09:50:17 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 09:50:17 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 09:51:17 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 09:51:17 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 09:51:17 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 09:52:17 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 09:52:18 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 09:52:18 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 09:53:17 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 09:53:18 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 09:53:18 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 09:54:17 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 09:54:18 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 09:54:18 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 09:55:17 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 09:55:17 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 09:55:17 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 09:56:17 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 09:56:17 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 09:56:17 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 09:57:17 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 09:57:17 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 09:57:18 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 09:58:17 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 09:58:18 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 09:58:18 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 09:59:17 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 09:59:18 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 09:59:18 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 10:00:17 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 10:00:17 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 10:00:17 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 10:01:17 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 10:01:17 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 10:01:17 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 10:01:40 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 10:01:40 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 10:01:41 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+INFO:     Started server process [38128]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8550 (Press CTRL+C to quit)
+2026-12-23 10:59:12 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 10:59:12 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 10:59:12 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 10:59:42 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 10:59:42 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 10:59:42 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 11:00:12 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 11:00:12 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 11:00:13 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 11:00:42 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 11:00:42 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 11:00:43 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 11:01:12 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 11:01:13 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 11:01:13 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 11:01:42 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 11:01:42 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 11:01:42 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 11:02:12 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 11:02:12 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 11:02:13 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 11:02:42 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 11:02:43 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 11:02:43 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 11:03:12 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 11:03:12 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 11:03:12 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 11:03:42 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 11:03:42 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 11:03:43 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 11:04:12 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 11:04:13 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 11:04:13 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 11:04:42 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 11:04:43 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 11:04:43 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 11:05:12 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 11:05:13 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 11:05:13 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 11:05:42 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 11:05:43 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 11:05:43 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 11:06:12 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 11:06:13 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 11:06:13 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 11:07:16 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 11:07:17 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 11:07:17 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 11:08:17 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 11:08:18 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 11:08:18 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 11:09:17 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 11:09:18 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 11:09:18 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 11:10:17 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 11:10:17 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 11:10:17 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 11:11:17 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 11:11:18 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 11:11:18 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 11:12:17 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 11:12:18 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 11:12:18 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 11:13:17 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 11:13:18 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 11:13:18 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 11:14:17 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 11:14:17 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 11:14:17 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 11:15:17 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 11:15:18 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 11:15:18 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 11:16:17 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 11:16:18 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 11:16:18 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 11:17:17 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 11:17:18 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 11:17:18 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 11:18:17 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 11:18:18 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 11:18:18 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 11:19:17 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 11:19:18 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 11:19:18 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 11:20:17 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 11:20:18 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 11:20:18 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 11:21:17 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 11:21:18 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 11:21:18 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 11:22:17 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 11:22:18 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 11:22:18 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 11:23:17 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 11:23:18 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 11:23:18 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 11:24:17 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 11:24:18 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 11:24:18 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 11:25:17 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 11:25:17 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 11:25:17 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 11:26:17 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 11:26:17 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 11:26:17 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 11:27:17 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 11:27:18 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 11:27:18 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 11:28:17 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 11:28:17 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 11:28:17 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 11:29:17 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 11:29:18 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 11:29:18 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 11:30:17 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 11:30:18 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 11:30:18 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 11:31:17 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 11:31:18 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 11:31:18 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 11:32:17 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 11:32:17 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 11:32:17 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 11:33:17 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 11:33:18 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 11:33:18 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 11:34:17 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 11:34:17 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 11:34:17 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 11:35:17 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 11:35:18 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 11:35:18 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 11:36:17 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 11:36:17 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 11:36:17 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 11:37:17 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 11:37:18 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 11:37:18 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 11:38:17 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 11:38:17 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 11:38:17 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 11:39:06 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 11:39:06 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 11:39:06 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 14:03:33 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 14:03:34 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 14:03:34 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 14:04:03 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 14:04:03 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 14:04:03 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 14:04:33 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 14:04:34 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 14:04:34 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 14:05:03 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 14:05:03 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 14:05:03 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 14:05:33 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 14:05:34 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 14:05:34 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 14:06:03 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 14:06:03 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 14:06:03 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 14:06:33 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 14:06:33 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 14:06:34 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 14:07:03 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 14:07:04 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 14:07:04 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 14:08:18 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 14:08:18 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 14:08:18 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+INFO:     Started server process [18968]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8550 (Press CTRL+C to quit)
+INFO:     Started server process [616]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8550 (Press CTRL+C to quit)
+2026-12-23 21:37:16 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 21:37:16 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 21:37:16 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 21:37:47 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 21:37:47 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 21:37:47 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 21:38:16 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 21:38:16 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 21:38:16 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 21:38:25 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 21:38:26 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 21:38:26 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 21:44:39 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 21:44:39 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 21:44:39 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 21:45:09 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 21:45:09 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 21:45:09 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+2026-12-23 21:45:39 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+2026-12-23 21:45:39 | INFO | ibkr-gerchik-bot | Connected to IBKR.
+2026-12-23 21:45:39 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
