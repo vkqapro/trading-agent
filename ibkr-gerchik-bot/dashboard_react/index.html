@@ -85,6 +85,7 @@ html,body{background:var(--dashboard-bg,#131314);color:var(--dashboard-on-surf,#
   .trade-desk-toolbar__row button,.trade-desk-toolbar__row select,.trade-desk-toolbar__filters button,.trade-desk-toolbar__filters input{width:100%!important;min-height:40px}
   .trade-desk-heading h1{font-size:25px!important}
   .trade-desk-card{padding:11px!important}
+  .orders-review-grid--expanded{grid-template-columns:1fr!important}
 }
 </style>
 </head>
@@ -2380,14 +2381,180 @@ function TabIntraday({refreshKey=0}) {
 }
 
 /* ════════════════════════════════════════════════════════════════════════════
+   SEC EDGAR FUNDAMENTALS RIBBON (right-side overlay on Strategy Check)
+════════════════════════════════════════════════════════════════════════════ */
+const FUND_B = v => v==null || !Number.isFinite(v) ? '—'
+  : Math.abs(v)>=1e12 ? `${(v/1e12).toFixed(2)}T`
+  : Math.abs(v)>=1e9 ? `${(v/1e9).toFixed(1)}B`
+  : Math.abs(v)>=1e6 ? `${(v/1e6).toFixed(1)}M`
+  : Math.abs(v)>=1e3 ? `${(v/1e3).toFixed(1)}K` : v.toFixed(2);
+const FUND_PCT = v => v==null || !Number.isFinite(v) ? '—' : `${(v*100).toFixed(1)}%`;
+const FUND_X = v => v==null || !Number.isFinite(v) ? '—' : Number(v).toFixed(2);
+
+const FundStat = ({label, value, color}) => (
+  <div style={{minWidth:92}}>
+    <div style={{fontFamily:"'JetBrains Mono',monospace",fontSize:9,letterSpacing:'0.08em',color:C.outline,textTransform:'uppercase'}}>{label}</div>
+    <div style={{fontFamily:"'JetBrains Mono',monospace",fontSize:14,fontWeight:800,color:color||C.onSurf,whiteSpace:'nowrap'}}>{value}</div>
+  </div>
+);
+
+const FundCard = ({title, subtitle, children}) => (
+  <GlassCard style={{padding:'12px 14px',marginTop:12}}>
+    <div style={{display:'flex',justifyContent:'space-between',alignItems:'baseline',gap:8,flexWrap:'wrap'}}>
+      <span style={{fontFamily:"'JetBrains Mono',monospace",fontSize:11,letterSpacing:'0.08em',textTransform:'uppercase',color:C.onVar}}>{title}</span>
+      {subtitle && <span style={{fontFamily:"'JetBrains Mono',monospace",fontSize:9,color:C.outline}}>{subtitle}</span>}
+    </div>
+    <div style={{marginTop:8}}>{children}</div>
+  </GlassCard>
+);
+
+const FundLegend = ({items}) => (
+  <div style={{display:'flex',gap:12,flexWrap:'wrap',marginBottom:4}}>
+    {items.map(it=><span key={it.name} style={{display:'inline-flex',alignItems:'center',gap:5,fontFamily:"'JetBrains Mono',monospace",fontSize:9,color:C.onVar}}>
+      <span style={{width:8,height:8,borderRadius:2,background:it.color,display:'inline-block'}}/>{it.name}{it.last!=null?` ${it.fmt?it.fmt(it.last):it.last}`:''}
+    </span>)}
+  </div>
+);
+
+/* Bars + line overlay; line series scale to their own range. Pure SVG.
+   Every bar and every line point carries its value as a text label. */
+const FundChart = ({labels, bars=[], lines=[], height=150}) => {
+  const W=560, H=height, padL=6, padR=6, padT=10, padB=16;
+  const barVals = bars.flatMap(s=>(s.values||[]).filter(v=>v!=null&&Number.isFinite(v)));
+  const bMax = barVals.length?Math.max(...barVals,0):1;
+  const bMin = Math.min(0, ...barVals.filter(v=>v<0));
+  const bSpan = (bMax-bMin)||1;
+  const yB = v => padT + (H-padT-padB)*(1-(v-bMin)/bSpan);
+  const lineScale = s => {
+    const vs=(s.values||[]).filter(v=>v!=null&&Number.isFinite(v));
+    if(!vs.length) return null;
+    const mx=Math.max(...vs), mn=Math.min(...vs);
+    const sp=(mx-mn)||Math.abs(mx)||1;
+    return v => padT + (H-padT-padB)*(0.96-0.92*((v-mn)/sp));
+  };
+  const n = Math.max(labels.length,1);
+  const slot=(W-padL-padR)/n;
+  const xC=i=>padL+slot*(i+0.5);
+  const bw=bars.length?Math.min(13,(slot*0.6)/bars.length):0;
+  const step=Math.ceil(n/12);
+  const clampY=y=>Math.max(8,Math.min(H-padB+8,y));
+  const halo={stroke:C.bg,strokeWidth:2.4,paintOrder:'stroke',opacity:0.95};
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} style={{width:'100%',height:'auto',display:'block'}}>
+      <line x1={padL} x2={W-padR} y1={yB(0)} y2={yB(0)} stroke={R(C.outline,0.25)} strokeWidth={1}/>
+      {bars.map((s,si)=>(s.values||[]).map((v,i)=>{
+        if(v==null||!Number.isFinite(v)) return null;
+        const x=xC(i)-(bars.length*bw)/2+si*bw;
+        const y0=yB(0), y1=yB(v);
+        const top=Math.min(y0,y1), bot=Math.max(y0,y1);
+        const fmtBar=s.fmt||FUND_B;
+        const lbl=fmtBar(v);
+        const ly = v<0 ? clampY(bot+8) : clampY(top-3-si*5.5);
+        return <g key={`${s.name}-${i}`}>
+          <rect x={x} y={top} width={Math.max(bw-1.5,1)} height={Math.max(Math.abs(y0-y1),0.8)} fill={s.color} opacity={0.82} rx={1.5}>
+            <title>{`${labels[i]} ${s.name}: ${lbl}`}</title>
+          </rect>
+          {lbl!=='—' && <text x={x+bw/2} y={ly} textAnchor="middle" fontSize={6.5} fontFamily="'JetBrains Mono',monospace" fill={s.color} {...halo}>{lbl}</text>}
+        </g>;
+      }))}
+      {lines.map(s=>{
+        const f=lineScale(s); if(!f) return null;
+        const pts=(s.values||[]).map((v,i)=>v==null||!Number.isFinite(v)?null:{x:xC(i),y:f(v),v,i}).filter(Boolean);
+        if(pts.length<2) return null;
+        const fmtLine=s.fmt||FUND_B;
+        return <g key={s.name}>
+          <polyline points={pts.map(p=>`${p.x},${p.y}`).join(' ')} fill="none" stroke={s.color} strokeWidth={1.6}/>
+          {pts.map(p=><g key={p.i}>
+            <circle cx={p.x} cy={p.y} r={2} fill={s.color}><title>{`${labels[p.i]} ${s.name}: ${fmtLine(p.v)}`}</title></circle>
+            <text x={p.x} y={clampY(p.y-4-lines.indexOf(s)*6.5)} textAnchor="middle" fontSize={6} fontFamily="'JetBrains Mono',monospace" fill={s.color} {...halo}>{fmtLine(p.v)}</text>
+          </g>)}
+        </g>;
+      })}
+      {labels.map((lb,i)=>i%step===0?<text key={`${lb}-${i}`} x={xC(i)} y={H-4} textAnchor="middle" fontSize={8} fontFamily="'JetBrains Mono',monospace" fill={C.outline}>{lb}</text>:null)}
+    </svg>
+  );
+};
+
+/* Vertical waterfall: totals anchored at zero, deltas chained from the running total. */
+const FundWaterfall = ({steps, fmt=FUND_B}) => {
+  const W=560, H=170, padL=6, padR=6, padT=14, padB=18;
+  let run=0; const placed=[];
+  steps.forEach(st=>{
+    if(st.kind==='total'){ placed.push({...st, y0:0, y1:st.value, run:st.value}); run=st.value; }
+    else { const y0=run; run+=st.value; placed.push({...st, y0, y1:run}); }
+  });
+  const vals=placed.flatMap(p=>[p.y0,p.y1]);
+  const mx=Math.max(...vals,0), mn=Math.min(...vals,0);
+  const sp=(mx-mn)||1;
+  const y=v=>padT+(H-padT-padB)*(1-(v-mn)/sp);
+  const n=placed.length, slot=(W-padL-padR)/n, bw=Math.min(46,slot*0.62);
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} style={{width:'100%',height:'auto',display:'block'}}>
+      {placed.map((p,i)=>{
+        const x=padL+slot*i+(slot-bw)/2;
+        const top=Math.min(y(p.y0),y(p.y1)), hgt=Math.max(Math.abs(y(p.y0)-y(p.y1)),1);
+        const color=p.kind==='total'?(i===0?C.cyan:C.chartBlue):(p.value<0?C.chartDown:C.chartUp);
+        return <g key={`${p.label}-${i}`}>
+          {i>0 && <line x1={padL+slot*(i-1)+(slot+bw)/2} x2={padL+slot*i+(slot-bw)/2} y1={y(placed[i-1].y1)} y2={y(placed[i-1].y1)} stroke={R(C.outline,0.4)} strokeWidth={1} strokeDasharray="3 2"/>}
+          <rect x={x} y={top} width={bw} height={hgt} fill={color} opacity={0.85} rx={2}>
+            <title>{`${p.label}: ${fmt(p.value)}`}</title>
+          </rect>
+          <text x={x+bw/2} y={top-3} textAnchor="middle" fontSize={8} fontFamily="'JetBrains Mono',monospace" fill={C.onVar}>{fmt(p.value)}</text>
+          <text x={x+bw/2} y={H-5} textAnchor="middle" fontSize={7.5} fontFamily="'JetBrains Mono',monospace" fill={C.outline}>{p.label}</text>
+        </g>;
+      })}
+    </svg>
+  );
+};
+
+/* P/E percentile-range chart: price line + shaded 10–90 pctl band + current marker.
+   points: [{m:'YYYY-MM', pe:number}] oldest→newest. Dense series: labels only on
+   band edges, peak and current point (per-point labels would be unreadable). */
+const FundPeRange = ({points, height=150}) => {
+  const W=560, H=height, padL=8, padR=46, padT=14, padB=16;
+  const vals=points.map(p=>p.pe);
+  const sorted=[...vals].sort((a,b)=>a-b);
+  const q=f=>{const i=f*(sorted.length-1),a=Math.floor(i),b=Math.ceil(i);return sorted[a]+(sorted[b]-sorted[a])*(i-a);};
+  const lo=q(0.10), hi=q(0.90);
+  const mn=Math.min(...vals,lo), mx=Math.max(...vals,hi);
+  const sp=(mx-mn)||1;
+  const y=v=>padT+(H-padT-padB)*(1-(v-mn)/sp);
+  const n=points.length;
+  const x=i=>padL+(W-padL-padR)*(n<=1?0.5:i/(n-1));
+  const cur=points[n-1];
+  const peak=points.reduce((a,p)=>p.pe>a.pe?p:a,points[0]);
+  const halo={stroke:C.bg,strokeWidth:2.4,paintOrder:'stroke'};
+  const yearTicks=points.map((p,i)=>({p,i})).filter(o=>o.p.m.slice(5,7)==='01');
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} style={{width:'100%',height:'auto',display:'block'}}>
+      <rect x={padL} y={y(hi)} width={W-padL-padR} height={Math.max(y(lo)-y(hi),1)} fill={R(C.lime,0.10)} rx={2}/>
+      <line x1={padL} x2={W-padR} y1={y(hi)} y2={y(hi)} stroke={R(C.lime,0.45)} strokeWidth={1} strokeDasharray="3 3"/>
+      <line x1={padL} x2={W-padR} y1={y(lo)} y2={y(lo)} stroke={R(C.lime,0.45)} strokeWidth={1} strokeDasharray="3 3"/>
+      <text x={W-padR+4} y={y(hi)+3} fontSize={7} fontFamily="'JetBrains Mono',monospace" fill={C.lime} {...halo}>p90 {hi.toFixed(1)}x</text>
+      <text x={W-padR+4} y={y(lo)+3} fontSize={7} fontFamily="'JetBrains Mono',monospace" fill={C.lime} {...halo}>p10 {lo.toFixed(1)}x</text>
+      <polyline points={points.map((p,i)=>`${x(i)},${y(p.pe)}`).join(' ')} fill="none" stroke={C.onSurf} strokeWidth={1.5}/>
+      <circle cx={x(points.indexOf(peak))} cy={y(peak.pe)} r={1.8} fill={C.onSurf}/>
+      <text x={x(points.indexOf(peak))} y={y(peak.pe)-5} textAnchor="middle" fontSize={6.5} fontFamily="'JetBrains Mono',monospace" fill={C.onVar} {...halo}>{peak.pe.toFixed(1)}x</text>
+      <circle cx={x(n-1)} cy={y(cur.pe)} r={2.6} fill={C.lemon}/>
+      <text x={x(n-1)-4} y={y(cur.pe)-5} textAnchor="end" fontSize={7} fontFamily="'JetBrains Mono',monospace" fill={C.lemon} fontWeight={700} {...halo}>{cur.pe.toFixed(1)}x now</text>
+      {yearTicks.map(o=><text key={o.p.m} x={x(o.i)} y={H-4} textAnchor="middle" fontSize={7.5} fontFamily="'JetBrains Mono',monospace" fill={C.outline}>{o.p.m.slice(0,4)}</text>)}
+    </svg>
+  );
+};
+
+/* ════════════════════════════════════════════════════════════════════════════
    TAB: TRADES
-═══════════════════════════════════════════════════════════════════════════ */
-function TabStrategy({refreshKey=0, asset='stock'}) {
+════════════════════════════════════════════════════════════════════════════ */
+function TabStrategy({refreshKey=0, asset='stock', initialSymbol=null, onInitialSymbolApplied=null, onReturnToHeatmap=null}) {
   const isCrypto = asset === 'crypto';
   const assetLabel = isCrypto ? 'Crypto' : 'Stock';
   const strategyApi = isCrypto ? `${API}/crypto/strategy` : `${API}/strategy`;
   const [data, setData] = useState(null);
   const [strategyMode, setStrategyMode] = useState('bmsb');
+  const [showFundamentals, setShowFundamentals] = useState(false);
+  const [fundPeriod, setFundPeriod] = useState('annual');
+  const [fundData, setFundData] = useState(null);
+  const [fundState, setFundState] = useState({busy:false, error:null});
   const [filter, setFilter] = useState('ALL');
   const [selectedSymbol, setSelectedSymbol] = useState(null);
   const [tf, setTf] = useState('1D');
@@ -2443,9 +2610,17 @@ function TabStrategy({refreshKey=0, asset='stock'}) {
   useEffect(()=>{
     const symbols = data?.symbols || [];
     const first = data?.rows?.[0]?.symbol || symbols[0];
-    if(first && (!selectedSymbol || !symbols.includes(selectedSymbol))) setSelectedSymbol(first);
-    if(!first && selectedSymbol) setSelectedSymbol(null);
+    if(first && !initialSymbol && (!selectedSymbol || !symbols.includes(selectedSymbol))) setSelectedSymbol(first);
+    if(data && !first && selectedSymbol && !initialSymbol) setSelectedSymbol(null);
   },[data, selectedSymbol]);
+  const initialSymbolApplied=useRef(null);
+  useEffect(()=>{
+    if(initialSymbol&&initialSymbolApplied.current!==initialSymbol){
+      initialSymbolApplied.current=initialSymbol;
+      setSelectedSymbol(initialSymbol);
+      if(onInitialSymbolApplied) onInitialSymbolApplied();
+    }
+  },[initialSymbol,data]);
   useEffect(()=>{
     if(!selectedSymbol) {
       setBars([]);
@@ -2463,6 +2638,32 @@ function TabStrategy({refreshKey=0, asset='stock'}) {
       .then(setChartPlan)
       .catch(()=>setChartPlan(null));
   },[selectedSymbol, tf, refreshKey, isCrypto]);
+  useEffect(()=>{
+    if(!showFundamentals || isCrypto || !selectedSymbol) return;
+    let cancelled = false;
+    setFundState({busy:true, error:null});
+    fetch(`${API}/fundamentals/${encodeURIComponent(selectedSymbol)}`)
+      .then(async r=>{
+        const d = await r.json().catch(()=>null);
+        if(!r.ok) throw new Error((d && d.detail) || `HTTP ${r.status}`);
+        return d;
+      })
+      .then(d=>{ if(!cancelled){ setFundData(d); setFundState({busy:false, error:null}); } })
+      .catch(e=>{ if(!cancelled){ setFundData(null); setFundState({busy:false, error:String(e.message||e)}); } });
+    return ()=>{cancelled=true;};
+  },[showFundamentals, selectedSymbol, isCrypto]);
+  // Monthly closes for the P/E range chart: tf-independent weekly fetch so the
+  // chart survives intraday tf switches (the chart bars payload can be 2 days deep).
+  const [peBars, setPeBars] = useState([]);
+  useEffect(()=>{
+    if(!showFundamentals || isCrypto || !selectedSymbol){ setPeBars([]); return; }
+    let cancelled = false;
+    fetch(`${API}/bars/${encodeURIComponent(selectedSymbol)}/weekly`)
+      .then(r=>r.json())
+      .then(d=>{ if(!cancelled) setPeBars(d.bars||[]); })
+      .catch(()=>{ if(!cancelled) setPeBars([]); });
+    return ()=>{cancelled=true;};
+  },[showFundamentals, selectedSymbol, isCrypto]);
   useEffect(()=>{
     setManualStop('');
     setManualTarget('');
@@ -2766,21 +2967,21 @@ function TabStrategy({refreshKey=0, asset='stock'}) {
     {p1:manualSetup.entry,p2:manualSetup.target,color:C.lime,opacity:0.07},
     {p1:manualSetup.entry,p2:manualSetup.stop,color:C.err,opacity:0.08},
   ] : [];
-  if(!data) return <Spinner/>;
+  const D = data || {rows:[],symbols:[],symbols_scanned:0,matches:0,crossed:0,near:0,threshold_pct:0.75,recent_days:2,strategy:'',mode:'bmsb'};
 
   const strategyWatchSet = new Set(strategyWatchSymbols.map(s=>String(s).toUpperCase()));
   const selectedIsWatched = selectedSymbol ? strategyWatchSet.has(String(selectedSymbol).toUpperCase()) : false;
-  const rows = (data.rows||[]).filter(r=>{
+  const rows = (D.rows||[]).filter(r=>{
     if(filter==='ALL') return true;
     if(filter==='CROSSED') return r.urgency==='crossed';
     if(filter==='NEAR') return r.urgency==='near';
     if(filter==='WATCH') return strategyWatchSet.has(String(r.symbol||'').toUpperCase());
     return r.side===filter;
   });
-  const allStrategySymbols = data.symbols?.length
-    ? data.symbols
-    : [...new Set((data.rows||[]).map(r=>r.symbol).filter(Boolean))].sort();
-  const selectedRow = (data.rows||[]).find(r=>r.symbol===selectedSymbol) || rows[0] || data.rows?.[0] || null;
+  const allStrategySymbols = D.symbols?.length
+    ? D.symbols
+    : [...new Set((D.rows||[]).map(r=>r.symbol).filter(Boolean))].sort();
+  const selectedRow = (D.rows||[]).find(r=>r.symbol===selectedSymbol) || rows[0] || D.rows?.[0] || null;
   const chartSymbolLabel = selectedSymbol || selectedRow?.symbol || 'SELECT SYMBOL';
   const signalColor = signal => {
     if(String(signal).includes('LONG')) return C.chartBlue;
@@ -2792,10 +2993,10 @@ function TabStrategy({refreshKey=0, asset='stock'}) {
   const isGaussianMode = strategyMode === 'gaussian';
   const strategyDisplayName = isGaussianMode ? 'Gaussian Channel' : 'BMSB';
   const strategyMatchSub = isGaussianMode ? 'crossed or near channel trigger' : 'crossed or near EMA/SMA cross';
-  const strategyNearSub = isGaussianMode ? `<= ${fmtNum(data.threshold_pct,2)}% upper channel gap` : `<= ${fmtNum(data.threshold_pct,2)}% EMA/SMA gap`;
+  const strategyNearSub = isGaussianMode ? `<= ${fmtNum(D.threshold_pct,2)}% upper channel gap` : `<= ${fmtNum(D.threshold_pct,2)}% EMA/SMA gap`;
   const strategyInfoText = isGaussianMode
-    ? `Shows Gaussian Channel long entries/exits within ${data.recent_days??2} days, or symbols within ${fmtNum(data.threshold_pct,2)}% of the upper channel trigger.`
-    : `Shows BMSB weekly 21W EMA / 20W SMA crosses within ${data.recent_days??2} days, or symbols within ${fmtNum(data.threshold_pct,2)}% of a cross.`;
+    ? `Shows Gaussian Channel long entries/exits within ${D.recent_days??2} days, or symbols within ${fmtNum(D.threshold_pct,2)}% of the upper channel trigger.`
+    : `Shows BMSB weekly 21W EMA / 20W SMA crosses within ${D.recent_days??2} days, or symbols within ${fmtNum(D.threshold_pct,2)}% of a cross.`;
   const strategyColumns = isGaussianMode
     ? ['Symbol','Watch','Signal','Side','Last Price','Close-Upper Gap','Gap %','Upper Channel','Channel Mid','Signal Date','Daily Bar']
     : ['Symbol','Watch','Signal','Side','Last Price','EMA-SMA Gap','Gap %','21W EMA','20W SMA','Signal Date','Weekly Bar'];
@@ -2806,7 +3007,11 @@ function TabStrategy({refreshKey=0, asset='stock'}) {
         <div style={{display:'flex',alignItems:'center',gap:10,flexWrap:'wrap'}}>
           <Icon n="insights" size={18} color={isGaussianMode?C.magenta:C.cyan}/>
           <span style={{fontFamily:"'JetBrains Mono',monospace",fontSize:12,letterSpacing:'0.1em',textTransform:'uppercase',color:C.onVar}}>Strategy Check</span>
-          <Pill text={data.strategy || strategyDisplayName} color={isGaussianMode?C.magenta:C.cyan}/>
+          <Pill text={data?(D.strategy||strategyDisplayName):'SCANNING UNIVERSE'} color={data?(isGaussianMode?C.magenta:C.cyan):C.outline}/>
+          {onReturnToHeatmap && <button onClick={onReturnToHeatmap} aria-label="back to sector heatmap"
+            style={{padding:'6px 11px',borderRadius:8,cursor:'pointer',fontFamily:"'JetBrains Mono',monospace",fontSize:11,fontWeight:800,color:C.cyan,background:R(C.cyan,0.12),border:`1px solid ${R(C.cyan,0.34)}`,display:'inline-flex',alignItems:'center',gap:6}}>
+            <Icon n="arrow_back" size={14} color={C.cyan}/>HEATMAP
+          </button>}
         </div>
         <div style={{display:'flex',gap:8,alignItems:'center',flexWrap:'wrap'}}>
           {[
@@ -2820,13 +3025,168 @@ function TabStrategy({refreshKey=0, asset='stock'}) {
               {item.label}
             </button>;
           })}
+          {!isCrypto && <button onClick={()=>setShowFundamentals(v=>!v)} title="SEC EDGAR XBRL fundamentals ribbon"
+            style={{padding:'9px 13px',borderRadius:8,cursor:'pointer',fontFamily:"'JetBrains Mono',monospace",fontSize:11,fontWeight:900,color:showFundamentals?C.lemon:C.onVar,background:showFundamentals?R(C.lemon,0.13):R(C.surfLowest,0.62),border:`1px solid ${R(showFundamentals?C.lemon:C.outline,showFundamentals?0.42:0.18)}`,display:'inline-flex',alignItems:'center',gap:7}}>
+            <Icon n="monitoring" size={15} color="inherit"/>
+            FUNDAMENTALS
+          </button>}
         </div>
       </GlassCard>
+      {showFundamentals && !isCrypto && (
+        <div style={{position:'fixed',top:0,right:0,bottom:0,width:'90vw',minWidth:860,maxWidth:2400,zIndex:1300,
+          background:R(C.surfLowest,0.95),backdropFilter:'blur(18px)',WebkitBackdropFilter:'blur(18px)',
+          borderLeft:`1px solid ${R(C.cyan,0.28)}`,boxShadow:'-20px 0 60px rgba(0,0,0,0.6)',
+          overflowY:'auto',padding:'14px 16px 48px'}}>
+          <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:10}}>
+            <div style={{display:'flex',alignItems:'center',gap:9,flexWrap:'wrap'}}>
+              <Icon n="monitoring" size={18} color={C.lemon}/>
+              <span style={{fontFamily:"'JetBrains Mono',monospace",fontSize:13,letterSpacing:'0.1em',color:C.onSurf,fontWeight:800}}>FUNDAMENTALS · {fundData?.symbol||selectedSymbol}</span>
+              {fundData?.entity_name && <span style={{fontFamily:"'Inter',sans-serif",fontSize:11,color:C.onVar}}>{fundData.entity_name}</span>}
+              {fundData?.sector && <Pill text={fundData.sector} color={C.cyan}/>}
+            </div>
+            <button onClick={()=>setShowFundamentals(false)} aria-label="close fundamentals ribbon"
+              style={{padding:'6px 9px',borderRadius:8,cursor:'pointer',color:C.err,background:R(C.err,0.1),border:`1px solid ${R(C.err,0.3)}`,display:'inline-flex',alignItems:'center'}}>
+              <Icon n="close" size={15} color="inherit"/>
+            </button>
+          </div>
+          <div style={{display:'flex',gap:6,marginTop:10}}>
+            {['annual','quarterly'].map(rg=>{
+              const a=fundPeriod===rg;
+              return <button key={rg} onClick={()=>setFundPeriod(rg)}
+                style={{padding:'5px 11px',borderRadius:6,cursor:'pointer',fontFamily:"'JetBrains Mono',monospace",fontSize:10,fontWeight:800,letterSpacing:'0.06em',textTransform:'uppercase',border:`1px solid ${a?R(C.lemon,0.4):'rgba(132,148,149,0.18)'}`,background:a?R(C.lemon,0.14):'rgba(20,20,21,0.6)',color:a?C.lemon:C.onVar}}>{rg}</button>;
+            })}
+          </div>
+          {fundState.busy && <div style={{marginTop:14,fontFamily:"'JetBrains Mono',monospace",fontSize:11,color:C.cyan}}>LOADING SEC EDGAR XBRL…</div>}
+          {fundState.error && <div style={{marginTop:14,padding:'10px 12px',borderRadius:8,background:R(C.err,0.08),border:`1px solid ${R(C.err,0.3)}`,fontFamily:"'Inter',sans-serif",fontSize:12,color:C.err}}>{fundState.error}</div>}
+          {!fundState.busy && !fundState.error && !fundData && <div style={{marginTop:14,fontFamily:"'JetBrains Mono',monospace",fontSize:11,color:C.outline}}>NO SEC EDGAR DATA FOR {selectedSymbol||'—'}</div>}
+          {fundData && (()=>{
+            const r=fundData.ratios||{}, t=fundData.ttm||{};
+            const isQ=fundPeriod==='quarterly';
+            const years=(isQ ? (fundData.quarters||[]) : (fundData.years||[])).filter(y=>y.revenue!=null).slice(-(isQ?12:10));
+            const labels=years.map(y=>isQ?`${y.fp||'Q'} ${y.fy_end.slice(2,4)}`:y.fy_end.slice(0,4));
+            const pick=key=>years.map(y=>y[key]);
+            const last=years[years.length-1]||{};
+            const wfSteps=[];
+            if(last.revenue!=null) wfSteps.push({label:'Revenue',value:last.revenue,kind:'total'});
+            if(last.cogs!=null) wfSteps.push({label:'COGS',value:-last.cogs,kind:'delta'});
+            if(last.gross_profit!=null) wfSteps.push({label:'Gross',value:last.gross_profit,kind:'total'});
+            if(last.rnd!=null) wfSteps.push({label:'R&D',value:-last.rnd,kind:'delta'});
+            if(last.sga!=null) wfSteps.push({label:'SG&A',value:-last.sga,kind:'delta'});
+            if(last.operating_income!=null) wfSteps.push({label:'Op Inc',value:last.operating_income,kind:'total'});
+            if(last.net_income!=null) wfSteps.push({label:'Net',value:last.net_income,kind:'total'});
+            const closeAt=end=>{ let c=null; (bars||[]).forEach(b=>{ if(b.t&&b.t<=end&&b.close!=null) c=b.close; }); return c; };
+            const shares=r.shares_outstanding;
+            const valPe=[], valPs=[], valPb=[];
+            years.forEach(y=>{
+              const c=closeAt(y.fy_end);
+              const cap=c!=null&&shares!=null?c*shares:null;
+              valPe.push(c!=null&&y.eps_diluted>0?c/y.eps_diluted:null);
+              valPs.push(cap!=null&&y.revenue?cap/y.revenue:null);
+              valPb.push(cap!=null&&y.equity?cap/y.equity:null);
+            });
+            const pePoints=(()=>{
+              const mc={};
+              (peBars.length?peBars:bars||[]).forEach(b=>{
+                if(!b.t||b.close==null) return;
+                const k=String(b.t).slice(0,7);
+                if(!mc[k]||String(b.t)>mc[k].t) mc[k]={t:String(b.t),close:b.close};
+              });
+              const months=Object.keys(mc).sort().slice(-24);
+              const epsYears=(fundData.years||[]).filter(y=>y.eps_diluted>0&&y.fy_end).sort((a,b)=>(a.fy_end<b.fy_end?-1:1));
+              const pts=[];
+              months.forEach(k=>{
+                let eps=null;
+                for(const y of epsYears){ if(String(y.fy_end).slice(0,7)<=k) eps=y.eps_diluted; else break; }
+                if(eps==null) return;
+                pts.push({m:k, pe:mc[k].close/eps});
+              });
+              return pts;
+            })();
+            return (<>
+              <div style={{display:'flex',gap:18,flexWrap:'wrap',marginTop:12,padding:'10px 12px',borderRadius:10,background:R(C.surf,0.5),border:`1px solid ${R(C.outline,0.16)}`}}>
+                <FundStat label="Price" value={r.price!=null?`$${FUND_X(r.price)}`:'—'}/>
+                <FundStat label="Market cap" value={FUND_B(r.market_cap)} color={C.cyan}/>
+                <FundStat label="P/E TTM" value={r.pe!=null?FUND_X(r.pe):'—'} color={C.lemon}/>
+                <FundStat label="P/B" value={r.pb!=null?FUND_X(r.pb):'—'}/>
+                <FundStat label="Tangible book/sh" value={r.tangible_book_per_share!=null?`$${FUND_X(r.tangible_book_per_share)}`:'—'} color={C.magenta}/>
+                <FundStat label="Div yield" value={FUND_PCT(r.dividend_yield)} color={C.lime}/>
+                <FundStat label="Payout TTM" value={FUND_PCT(r.payout_ttm)}/>
+              </div>
+              {pePoints.length>=6 && <FundCard title="Where is it in its range?" subtitle={`P/E · month-end close ÷ last reported FY EPS · band = 10–90 pctl · last ${pePoints.length} mo`}>
+                <FundPeRange points={pePoints}/>
+              </FundCard>}
+              <FundCard title="Revenue & net income" subtitle={isQ?`quarterly 10-Q · TTM as of ${t.as_of||'—'}`:`annual · TTM as of ${t.as_of||'—'}`}>
+                <FundLegend items={[
+                  {name:'Revenue',color:C.cyan,last:t.revenue,fmt:FUND_B},
+                  {name:'Net income',color:C.chartBlue,last:t.net_income,fmt:FUND_B},
+                  {name:'Net margin',color:C.lime,last:last.net_margin,fmt:FUND_PCT},
+                ]}/>
+                <FundChart labels={labels}
+                  bars={[{name:'Revenue',color:C.cyan,values:pick('revenue')},{name:'Net income',color:C.chartBlue,values:pick('net_income')}]}
+                  lines={[{name:'Net margin',color:C.lime,values:pick('net_margin'),fmt:FUND_PCT}]}/>
+              </FundCard>
+              {wfSteps.length>1 && <FundCard title={`Income statement · ${isQ?`${last.fp||'Q'} ${String(last.fy_end||'').slice(0,4)}`:`FY${(last.fy_end||'').slice(0,4)}`}`} subtitle="waterfall, USD">
+                <FundWaterfall steps={wfSteps}/>
+              </FundCard>}
+              <FundCard title="Margins" subtitle="gross / operating / net">
+                <FundLegend items={[
+                  {name:'Gross',color:C.cyan,last:last.gross_margin,fmt:FUND_PCT},
+                  {name:'Operating',color:C.chartBlue,last:last.operating_margin,fmt:FUND_PCT},
+                  {name:'Net',color:C.lime,last:last.net_margin,fmt:FUND_PCT},
+                ]}/>
+                <FundChart labels={labels} height={130}
+                  lines={[{name:'Gross',color:C.cyan,values:pick('gross_margin'),fmt:FUND_PCT},{name:'Operating',color:C.chartBlue,values:pick('operating_margin'),fmt:FUND_PCT},{name:'Net',color:C.lime,values:pick('net_margin'),fmt:FUND_PCT}]}/>
+              </FundCard>
+              <FundCard title="EPS & dividends" subtitle="annual diluted EPS · declared DPS">
+                <FundLegend items={[
+                  {name:'EPS',color:C.cyan,last:t.eps_diluted,fmt:FUND_X},
+                  {name:'DPS',color:C.lemon,last:t.dividends_per_share,fmt:FUND_X},
+                ]}/>
+                <FundChart labels={labels} height={130}
+                  bars={[{name:'EPS',color:C.cyan,values:pick('eps_diluted')}]}
+                  lines={[{name:'DPS',color:C.lemon,values:pick('dividends_per_share'),fmt:FUND_X}]}/>
+              </FundCard>
+              <FundCard title="Cash flow" subtitle="operating cash flow · capex · free cash flow">
+                <FundLegend items={[
+                  {name:'OCF',color:C.chartBlue,last:t.operating_cash_flow,fmt:FUND_B},
+                  {name:'CapEx',color:C.err,last:t.capex,fmt:FUND_B},
+                  {name:'FCF',color:C.lime,last:last.free_cash_flow,fmt:FUND_B},
+                ]}/>
+                <FundChart labels={labels} height={130}
+                  bars={[{name:'OCF',color:C.chartBlue,values:pick('operating_cash_flow')},{name:'CapEx',color:C.err,values:pick('capex')},{name:'FCF',color:C.lime,values:pick('free_cash_flow')}]}/>
+              </FundCard>
+              <FundCard title="Balance sheet" subtitle="assets · liabilities · equity · tangible book = equity − goodwill − intangibles">
+                <FundLegend items={[
+                  {name:'Assets',color:C.ocean,last:t.assets,fmt:FUND_B},
+                  {name:'Liabilities',color:C.err,last:t.liabilities,fmt:FUND_B},
+                  {name:'Equity',color:C.lime,last:r.equity_latest,fmt:FUND_B},
+                  {name:'Tangible book',color:C.magenta,last:r.tangible_book,fmt:FUND_B},
+                ]}/>
+                <FundChart labels={labels} height={130}
+                  bars={[{name:'Assets',color:C.ocean,values:pick('assets')},{name:'Liabilities',color:C.err,values:pick('liabilities')},{name:'Equity',color:C.lime,values:pick('equity')},{name:'Tangible book',color:C.magenta,values:pick('tangible_book')}]}/>
+              </FundCard>
+              <FundCard title="Valuation by fiscal year" subtitle="period-end close × latest filed shares">
+                <FundLegend items={[
+                  {name:'P/E',color:C.cyan,fmt:FUND_X},{name:'P/S',color:C.chartBlue,fmt:FUND_X},{name:'P/B',color:C.magenta,fmt:FUND_X},
+                ]}/>
+                <FundChart labels={labels} height={130}
+                  lines={[{name:'P/E',color:C.cyan,values:valPe,fmt:FUND_X},{name:'P/S',color:C.chartBlue,values:valPs,fmt:FUND_X},{name:'P/B',color:C.magenta,values:valPb,fmt:FUND_X}]}/>
+              </FundCard>
+              <FundCard title="Source & limits" subtitle={fundData.source}>
+                <div style={{fontFamily:"'Inter',sans-serif",fontSize:11,color:C.onVar,lineHeight:1.5}}>
+                  Fetched {fundData.fetched_at} · CIK {fundData.cik}. Not in EDGAR XBRL: {(fundData.unavailable_from_edgar||[]).join(', ')}.
+                  {' '}Tangible book deducts goodwill/intangibles only for periods the filer tags them; untagged periods deduct zero. Liabilities derived as assets − equity when the filer omits the aggregate Liabilities tag (e.g. ADI). EPS/DPS normalized to current shares across stock splits; vendors may still differ (TTM window, adjusted items).
+                </div>
+              </FundCard>
+            </>);
+          })()}
+        </div>
+      )}
       <MetricGrid items={[
-        {label:'Symbols Scanned', icon:'radar', value:data.symbols_scanned??0, sub:'with stored chart data'},
-        {label:`${strategyDisplayName} Matches`, icon:'candlestick_chart', value:data.matches??0, valueColor:C.cyan, sub:strategyMatchSub, subColor:C.cyan},
-        {label:'Recent Triggers', icon:'swap_vert', value:data.crossed??0, valueColor:data.crossed?C.lime:C.onSurf, sub:`last ${data.recent_days??2} days`},
-        {label:'Near Trigger', icon:'near_me', value:data.near??0, valueColor:data.near?C.magenta:C.onSurf, sub:strategyNearSub},
+        {label:'Symbols Scanned', icon:'radar', value:D.symbols_scanned??0, sub:'with stored chart data'},
+        {label:`${strategyDisplayName} Matches`, icon:'candlestick_chart', value:D.matches??0, valueColor:C.cyan, sub:strategyMatchSub, subColor:C.cyan},
+        {label:'Recent Triggers', icon:'swap_vert', value:D.crossed??0, valueColor:D.crossed?C.lime:C.onSurf, sub:`last ${D.recent_days??2} days`},
+        {label:'Near Trigger', icon:'near_me', value:D.near??0, valueColor:D.near?C.magenta:C.onSurf, sub:strategyNearSub},
       ]}/>
 
       <GlassCard style={{padding:16}}>
@@ -2884,7 +3244,7 @@ function TabStrategy({refreshKey=0, asset='stock'}) {
               {chartSymbolLabel} - {TF_LABEL[tf]} Advanced Strategy Chart
             </span>
             {selectedRow && <Pill text={String(selectedRow.signal||'BMSB').replace('_',' ')} color={signalColor(selectedRow.signal)}/>}
-            {selectedRow && <Pill text={`${fmtNum(selectedRow.gap_pct,3)}% GAP`} color={Number(selectedRow.gap_pct)<=Number(data.threshold_pct)?C.cyan:C.outline}/>}
+            {selectedRow && <Pill text={`${fmtNum(selectedRow.gap_pct,3)}% GAP`} color={Number(selectedRow.gap_pct)<=Number(D.threshold_pct)?C.cyan:C.outline}/>}
           </div>
           <TfPills value={tf} onChange={setTf}/>
         </div>
@@ -2911,7 +3271,7 @@ function TabStrategy({refreshKey=0, asset='stock'}) {
           <select value={selectedSymbol||''} onChange={e=>setSelectedSymbol(e.target.value)}
             style={{minWidth:220,background:R(C.surfLowest,0.8),color:C.onSurf,border:`1px solid ${R(C.outline,0.25)}`,borderRadius:8,padding:'8px 11px',fontFamily:"'JetBrains Mono',monospace",fontSize:12,letterSpacing:'0.04em'}}>
             {!selectedSymbol && <option value="">Select {isCrypto?'crypto':'stock'}</option>}
-            {allStrategySymbols.map(symbol=><option key={symbol} value={symbol}>{symbol}</option>)}
+            {[...new Set([selectedSymbol,...allStrategySymbols].filter(Boolean))].map(symbol=><option key={symbol} value={symbol}>{symbol}</option>)}
           </select>
           <button disabled={!selectedSymbol} onClick={()=>toggleStrategyWatch(selectedSymbol)}
             style={{padding:'8px 12px',borderRadius:8,cursor:selectedSymbol?'pointer':'not-allowed',fontFamily:"'JetBrains Mono',monospace",fontSize:11,fontWeight:800,color:selectedIsWatched?C.cyan:C.onVar,background:selectedIsWatched?R(C.cyan,0.12):R(C.outline,0.07),border:`1px solid ${selectedIsWatched?R(C.cyan,0.34):R(C.outline,0.22)}`,display:'inline-flex',alignItems:'center',gap:6,opacity:selectedSymbol?1:0.55}}>
@@ -2939,7 +3299,7 @@ function TabStrategy({refreshKey=0, asset='stock'}) {
             style={{padding:'8px 12px',borderRadius:8,cursor:(!selectedSymbol || strategySymbolBusy)?'not-allowed':'pointer',fontFamily:"'JetBrains Mono',monospace",fontSize:11,fontWeight:800,color:(!selectedSymbol || strategySymbolBusy)?C.outline:C.err,background:R(C.err,0.08),border:`1px solid ${R(C.err,0.28)}`,opacity:(!selectedSymbol || strategySymbolBusy)?0.55:1}}>
             Remove
           </button>
-          {selectedSymbol && !(data.rows||[]).some(r=>r.symbol===selectedSymbol) && (
+          {selectedSymbol && !(D.rows||[]).some(r=>r.symbol===selectedSymbol) && (
             <Pill text={`NO CURRENT ${strategyDisplayName.toUpperCase()} MATCH`} color={C.outline}/>
           )}
           {strategySymbolFeedback && (
@@ -3151,7 +3511,7 @@ function TabStrategy({refreshKey=0, asset='stock'}) {
       )}
 
       <GlassCard style={{overflow:'hidden'}}>
-        <PanelHeader icon={isCrypto?'currency_bitcoin':'insights'} title={`${strategyDisplayName} Strategy Monitor · ${assetLabel}`} badge={data.strategy || strategyDisplayName}/>
+        <PanelHeader icon={isCrypto?'currency_bitcoin':'insights'} title={`${strategyDisplayName} Strategy Monitor · ${assetLabel}`} badge={D.strategy || strategyDisplayName}/>
         <div style={{padding:'14px 18px',borderBottom:`1px solid ${R(C.outline,0.12)}`,display:'flex',justifyContent:'space-between',alignItems:'center',gap:14,flexWrap:'wrap'}}>
           <div style={{fontFamily:"'JetBrains Mono',monospace",fontSize:11,color:C.outline,lineHeight:1.6}}>
             {strategyInfoText}
@@ -3186,7 +3546,7 @@ function TabStrategy({refreshKey=0, asset='stock'}) {
             </span>,
             `$${fmtNum(r.last_price,2)}`,
             fmtNum(r.gap,2),
-            <span style={{color:Number(r.gap_pct)<=Number(data.threshold_pct)?C.cyan:C.onVar}}>{fmtNum(r.gap_pct,3)}%</span>,
+            <span style={{color:Number(r.gap_pct)<=Number(D.threshold_pct)?C.cyan:C.onVar}}>{fmtNum(r.gap_pct,3)}%</span>,
             fmtNum(r.ema21,2),
             fmtNum(r.sma20,2),
             <span style={{color:C.outline}}>{r.cross_date||'—'}</span>,
@@ -6150,7 +6510,7 @@ function TabOrdersJournal({refreshKey=0}) {
         </div>
       </GlassCard>
 
-      {selected && <div style={{display:'grid',gridTemplateColumns:reviewPanelCollapsed?'minmax(0,1fr) 56px':'minmax(0,1.55fr) minmax(320px,0.75fr)',gap:18,alignItems:'start'}}>
+      {selected && <div className={reviewPanelCollapsed?undefined:'orders-review-grid--expanded'} style={{display:'grid',gridTemplateColumns:reviewPanelCollapsed?'minmax(0,1fr) 56px':'minmax(0,1.55fr) minmax(320px,0.75fr)',gap:18,alignItems:'start'}}>
         <div ref={reviewChartFullscreenRef} className="strategy-chart-fullscreen-shell">
         <GlassCard style={{overflow:'hidden'}}>
           <div style={{padding:'14px 18px',borderBottom:`1px solid ${R(C.outline,0.12)}`,display:'flex',alignItems:'center',justifyContent:'space-between',gap:12,flexWrap:'wrap'}}>
@@ -7611,7 +7971,7 @@ const TradeDeskCard = ({proposal,onOpen,onPlace,onStartReview,onReject,onRunRevi
     aria-label={`${proposal.symbol} ${proposal.direction} ${proposal.strategy} ${proposal.order_type} proposal; open signal chart`}
     style={{border:`1px solid ${R(directionColor,0.34)}`,boxShadow:`inset 3px 0 0 ${directionColor},inset 0 1px 0 ${R('#fff',0.04)}`,padding:14,marginBottom:10}}>
     <div style={{display:'flex',justifyContent:'space-between',alignItems:'flex-start',gap:10}}>
-      <div style={{minWidth:0}}><div style={{display:'flex',alignItems:'center',gap:8}}><strong style={{fontSize:19,letterSpacing:'.02em'}}>{proposal.symbol}</strong><span style={{fontSize:10,color:C.outline,letterSpacing:'.08em'}}>OPEN CHART ↗</span></div><div style={{display:'flex',alignItems:'center',gap:6,flexWrap:'wrap',marginTop:7}}><Pill text={proposal.direction} color={directionColor}/><span style={{fontFamily:"'JetBrains Mono',monospace",fontSize:10,color:C.onVar}}>{proposal.strategy}</span><span style={{fontFamily:"'JetBrains Mono',monospace",fontSize:10,color:C.outline}}>{proposal.order_type}</span></div></div>
+      <div style={{minWidth:0}}><div style={{display:'flex',alignItems:'center',gap:8}}><strong style={{fontSize:19,letterSpacing:'.02em'}}>{proposal.symbol}</strong><span style={{fontSize:10,color:C.outline,letterSpacing:'.08em'}}>OPEN CHART ↗</span></div><div style={{display:'flex',alignItems:'center',gap:6,flexWrap:'wrap',marginTop:7}}><Pill text={proposal.direction} color={directionColor}/>{proposal.company_name&&<span title={proposal.company_name} style={{fontSize:11,color:C.onVar,whiteSpace:'nowrap'}}>{proposal.company_name}</span>}{proposal.sector&&<span role="img" title={proposal.sector} aria-label={`Sector: ${proposal.sector}`} style={{display:'inline-flex',alignItems:'center'}}><Icon n={HEATMAP_SECTOR_ICONS[proposal.sector]||'category'} size={14} color={C.cyan}/></span>}{proposal.sector&&<span style={{fontFamily:"'JetBrains Mono',monospace",fontSize:10,color:C.outline}}>{proposal.sector}</span>}<span style={{fontFamily:"'JetBrains Mono',monospace",fontSize:10,color:C.onVar}}>{proposal.strategy}</span><span style={{fontFamily:"'JetBrains Mono',monospace",fontSize:10,color:C.outline}}>{proposal.order_type}</span></div></div>
       {showWorkflowBadge&&<span title={workflowState!==proposal.status ? 'Workflow status: '+proposal.status : undefined} style={{flexShrink:0,fontFamily:"'JetBrains Mono',monospace",fontSize:9,letterSpacing:'.06em',color:deskStatusColor(workflowState),border:`1px solid ${R(deskStatusColor(workflowState),0.3)}`,background:R(deskStatusColor(workflowState),0.1),borderRadius:9999,padding:'4px 7px'}}>{workflowState}</span>}
     </div>
     <div style={{display:'flex',justifyContent:'space-between',gap:8,marginTop:12,paddingTop:9,borderTop:`1px solid ${R(C.outline,0.12)}`,fontFamily:"'JetBrains Mono',monospace",fontSize:9,color:C.outline}}><span>SCANNER · {scannerState}</span><span>AI · {proposal.hermes_review_pending?'REVIEW PENDING':proposal.ai_review_status||'NOT_REVIEWED'}</span></div>
@@ -8023,7 +8383,7 @@ function TabAITradeDesk({crypto=false}){
       </div>
     </div>
      {detail && detail.proposal && <div onClick={closeDetail} style={{position:'fixed',inset:0,zIndex:30,width:'100vw',height:'100vh',maxHeight:'100dvh',background:'rgba(0,0,0,.72)',display:'flex',alignItems:'stretch',overflow:'hidden'}}><div className="trade-desk-detail__surface" onClick={e=>e.stopPropagation()} style={{width:'100%',height:'100%',minHeight:'100dvh',overflowY:'auto',background:C.bg,padding:'clamp(14px,2vw,28px)',display:'flex',flexDirection:'column'}}>
-      <div className="trade-desk-detail__header" style={{display:'flex',justifyContent:'space-between',alignItems:'flex-start',flexWrap:'wrap',gap:12,position:'sticky',top:0,zIndex:2,paddingBottom:12,background:C.bg}}><div style={{minWidth:0}}><div style={{fontSize:11,color:C.ocean,letterSpacing:1.4}}>PROPOSAL DETAIL</div><h2 style={{margin:'6px 0',fontSize:27}}>{detail.proposal.symbol} <span style={{fontSize:13,color:detail.proposal.direction==='LONG'?C.lime:C.chartDown2}}>{detail.proposal.direction}</span></h2><div style={{display:'flex',alignItems:'center',gap:8,flexWrap:'wrap',fontSize:12,color:C.muted}}><span>{detail.proposal.strategy}</span><Pill text={detailWorkflowState} color={deskStatusColor(detailWorkflowState)}/><Pill text={`AI ${detail.proposal.ai_review_status||'NOT_REVIEWED'}`} color={detail.proposal.ai_review_status==='COMPLETED'?C.lime:C.ocean}/><span>REV {detail.proposal.revision}</span></div></div>
+      <div className="trade-desk-detail__header" style={{display:'flex',justifyContent:'space-between',alignItems:'flex-start',flexWrap:'wrap',gap:12,position:'sticky',top:0,zIndex:2,paddingBottom:12,background:C.bg}}><div style={{minWidth:0}}><div style={{fontSize:11,color:C.ocean,letterSpacing:1.4}}>PROPOSAL DETAIL</div><h2 style={{margin:'6px 0',fontSize:27}}>{detail.proposal.symbol} <span style={{fontSize:13,color:detail.proposal.direction==='LONG'?C.lime:C.chartDown2}}>{detail.proposal.direction}</span>{detail.proposal.company_name&&<span style={{fontSize:14,fontWeight:500,color:C.muted}}> · {detail.proposal.company_name}</span>}{detail.proposal.sector&&<span role="img" title={detail.proposal.sector} aria-label={`Sector: ${detail.proposal.sector}`} style={{display:'inline-flex',alignItems:'center',verticalAlign:'middle',margin:'0 2px 0 6px'}}><Icon n={HEATMAP_SECTOR_ICONS[detail.proposal.sector]||'category'} size={17} color={C.cyan}/></span>}{detail.proposal.sector&&<span style={{fontSize:14,fontWeight:500,color:C.muted}}>{detail.proposal.sector}</span>}</h2><div style={{display:'flex',alignItems:'center',gap:8,flexWrap:'wrap',fontSize:12,color:C.muted}}><span>{detail.proposal.strategy}</span><Pill text={detailWorkflowState} color={deskStatusColor(detailWorkflowState)}/><Pill text={`AI ${detail.proposal.ai_review_status||'NOT_REVIEWED'}`} color={detail.proposal.ai_review_status==='COMPLETED'?C.lime:C.ocean}/><span>REV {detail.proposal.revision}</span></div></div>
         <div style={{display:'flex',alignItems:'center',flexWrap:'wrap',gap:8}}>
           <select aria-label="Move card to column" title="Move card to column" value={detailColumn}
             disabled={busy||orderBusy||selected!==detail.proposal.proposal_id||!!detail.proposal.order_lifecycle?.state}
@@ -8188,7 +8548,10 @@ function heatmapSquarify(items,x,y,width,height,weightOf){
   return result;
 }
 
-const HEATMAP_PERIODS = ['1D','7D','14D','21D','30D','3M','6M','9M','1Y','2Y','CUSTOM'];
+const HEATMAP_PERIODS = ['1D','7D','14D','21D','30D','MTD','3M','6M','9M','YTD','1Y','2Y','CUSTOM'];
+// Periods that map 1:1 to an index-history window for the official S&P 500
+// growth pool; other periods fall back to the cap-weighted universe proxy.
+const HEATMAP_INDEX_POOL_WINDOWS = {YTD:'YTD','1Y':'1Y','6M':'6M','1D':'1D'};
 const HEATMAP_INDEX_WINDOWS = ['1D','5D','1M','6M','YTD','1Y','5Y','ALL'];
 const HEATMAP_STORAGE_KEY='sectorHeatmapPreferences';
 const HEATMAP_SELECTIONS=[...Object.keys(HEATMAP_SECTOR_ICONS),'Unclassified'];
@@ -8214,10 +8577,12 @@ const readHeatmapPreferences=()=>{
   }catch{return defaults;}
 };
 
-function HeatmapTickerIndexChart({active=false,refreshKey=0,selectedWindow='YTD',onWindowChange=()=>{}}) {
+function HeatmapTickerIndexChart({active=false,refreshKey=0,selectedWindow='YTD',onWindowChange=()=>{},sector=null}) {
   const [data,setData]=useState(null);
   const [busy,setBusy]=useState(false);
   const [error,setError]=useState('');
+  const [mode,setMode]=useState('index');
+  const effectiveMode=sector?'sector':mode;
   const requestId=React.useRef(0);
   const lastQueryKey=React.useRef(null);
   const load=useCallback(async()=>{
@@ -8225,7 +8590,8 @@ function HeatmapTickerIndexChart({active=false,refreshKey=0,selectedWindow='YTD'
     setBusy(true);
     setError('');
     try{
-      const params=new URLSearchParams({window:selectedWindow});
+      const params=new URLSearchParams({window:selectedWindow,mode:effectiveMode});
+      if(sector) params.set('sector',sector);
       const response=await fetch(`${API}/market-heatmap/index-history?${params.toString()}`,{cache:'no-store'});
       const payload=await response.json().catch(()=>({}));
       if(!response.ok){
@@ -8235,6 +8601,7 @@ function HeatmapTickerIndexChart({active=false,refreshKey=0,selectedWindow='YTD'
         throw new Error(detail);
       }
       if(payload.window!==selectedWindow) throw new Error('The Dashboard API is older than the ticker-index chart; restart it and reload.');
+      if(payload.mode!==effectiveMode) throw new Error(sector?'The Dashboard API is older than the sector index chart; restart it and reload.':'The Dashboard API is older than the S&P 500 index card; restart it and reload.');
       if(currentRequest!==requestId.current) return;
       setData(payload);
     }catch(cause){
@@ -8242,16 +8609,16 @@ function HeatmapTickerIndexChart({active=false,refreshKey=0,selectedWindow='YTD'
     }finally{
       if(currentRequest===requestId.current) setBusy(false);
     }
-  },[selectedWindow]);
+  },[selectedWindow,mode,sector,effectiveMode]);
   useEffect(()=>{
     if(!active) return;
-    const key=`${selectedWindow}|${refreshKey}`;
+    const key=`${effectiveMode}|${sector||''}|${selectedWindow}|${refreshKey}`;
     if(lastQueryKey.current===key) return;
     lastQueryKey.current=key;
     load();
-  },[active,load,refreshKey,selectedWindow]);
+  },[active,load,refreshKey,selectedWindow,mode,sector,effectiveMode]);
 
-  const chartData=data?.window===selectedWindow?data:null;
+  const chartData=data?.window===selectedWindow&&data?.mode===effectiveMode?data:null;
   const points=Array.isArray(chartData?.points)?chartData.points:[];
   const rangeStats=data?.ranges?.[selectedWindow]||chartData?.summary||{};
   const change=rangeStats.change_pct;
@@ -8282,6 +8649,7 @@ function HeatmapTickerIndexChart({active=false,refreshKey=0,selectedWindow='YTD'
   }));
   const linePath=chartCoordinates.map((point,index)=>`${index?'L':'M'}${point.x.toFixed(2)},${point.y.toFixed(2)}`).join(' ');
   const areaPath=chartCoordinates.length?`${linePath} L${chartCoordinates[chartCoordinates.length-1].x.toFixed(2)},${plot.bottom} L${chartCoordinates[0].x.toFixed(2)},${plot.bottom} Z`:'';
+  const baseY=chartCoordinates.length?valueY(chartCoordinates[0].value):null;
   const breadthBase=249;
   const breadthTop=217;
   const breadthBottom=282;
@@ -8310,21 +8678,27 @@ function HeatmapTickerIndexChart({active=false,refreshKey=0,selectedWindow='YTD'
       <div style={{display:'flex',alignItems:'center',gap:9,minWidth:0}}>
         <Icon n="show_chart" size={19} color={C.cyan}/>
         <div style={{minWidth:0}}>
-          <div style={{fontFamily:"'Hanken Grotesk',sans-serif",fontSize:14,fontWeight:700,color:C.onSurf}}>S&amp;P 500 proxy</div>
-          <div style={{fontFamily:"'JetBrains Mono',monospace",fontSize:9,color:C.outline,marginTop:2}}>Available tickers · equal-weighted daily returns · base 100 · not an official S&amp;P 500 quote</div>
+          <div style={{fontFamily:"'Hanken Grotesk',sans-serif",fontSize:14,fontWeight:700,color:C.onSurf}}>{sector?`${sector} — sector index`:mode==='index'?'S&P 500 — real index':'Universe EW basket'}</div>
+          <div style={{fontFamily:"'JetBrains Mono',monospace",fontSize:9,color:C.outline,marginTop:2}}>{sector?`Cap-weighted from saved daily bars · breadth = sector constituents · base 100 · not an official sector quote`:mode==='index'?'IBKR SPX (CBOE) daily closes · breadth = local universe · collector-refreshed cache':'Available tickers · equal-weighted daily returns · base 100 · not an official S&amp;P 500 quote'}</div>
         </div>
       </div>
       <div style={{display:'flex',alignItems:'baseline',gap:10,flexWrap:'wrap'}}>
         <span style={{fontFamily:"'JetBrains Mono',monospace",fontSize:20,fontWeight:800,color:C.onSurf,fontVariantNumeric:'tabular-nums'}}>{indexValue==null?'—':Number(indexValue).toFixed(2)}</span>
         <span style={{fontFamily:"'JetBrains Mono',monospace",fontSize:13,fontWeight:700,color:changeColor,fontVariantNumeric:'tabular-nums'}}>{pctText(change)}</span>
-        <button type="button" onClick={load} disabled={busy} aria-label="Refresh S&P 500 proxy chart" title="Refresh saved-bar index history" style={{width:30,height:30,display:'grid',placeItems:'center',borderRadius:7,cursor:busy?'wait':'pointer',background:R(C.surfLow,.85),border:`1px solid ${R(C.outline,.22)}`,color:C.onVar}}><Icon n="refresh" size={14} color="inherit"/></button>
+        <div role="group" aria-label="Index source" style={{display:'flex',gap:4,alignItems:'center'}}>
+          {!sector&&<>{[['index','S&P 500'],['ew','Universe EW']].map(([value,label])=>{
+            const activeMode=mode===value;
+            return <button key={value} type="button" aria-pressed={activeMode} onClick={()=>setMode(value)} style={{minHeight:26,padding:'3px 8px',borderRadius:6,cursor:'pointer',background:activeMode?R(C.cyan,.13):R(C.surfLow,.38),border:`1px solid ${R(activeMode?C.cyan:C.outline,activeMode?.35:.14)}`,color:activeMode?C.cyan:C.onVar,fontFamily:"'JetBrains Mono',monospace",fontSize:9,fontWeight:activeMode?700:500}}>{label}</button>;
+          })}</>}
+        </div>
+        <button type="button" onClick={load} disabled={busy} aria-label={sector?'Refresh sector index chart':mode==='index'?'Refresh S&P 500 index chart':'Refresh universe EW chart'} title={sector?'Refresh the sector index history':mode==='index'?'Refresh the IBKR SPX index history':'Refresh saved-bar index history'} style={{width:30,height:30,display:'grid',placeItems:'center',borderRadius:7,cursor:busy?'wait':'pointer',background:R(C.surfLow,.85),border:`1px solid ${R(C.outline,.22)}`,color:C.onVar}}><Icon n="refresh" size={14} color="inherit"/></button>
       </div>
     </div>
     {error?<div role="alert" style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:12,flexWrap:'wrap',minHeight:140,padding:'20px 8px',color:C.err,fontFamily:"'JetBrains Mono',monospace",fontSize:10}}><span>{error}</span><button type="button" onClick={load} disabled={busy} style={{height:30,padding:'0 10px',borderRadius:6,cursor:'pointer',background:R(C.err,.08),border:`1px solid ${R(C.err,.3)}`,color:C.err,fontFamily:"'JetBrains Mono',monospace",fontSize:10}}>Retry</button></div>
     :displayPoints.length>=2?<>
       <div style={{width:'100%',height:288,marginTop:7}}>
-        <svg viewBox="0 0 1000 318" preserveAspectRatio="none" width="100%" height="100%" role="img" aria-label={`Equal-weighted local ticker basket index. ${selectedWindow} change ${pctText(change)}. ${chartData?.coverage?.available_tickers||0} of ${chartData?.coverage?.total_tickers||0} tickers contribute to saved history.`}>
-          <defs><linearGradient id="heatmap-ticker-index-fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stopColor={changeColor} stopOpacity=".24"/><stop offset="100%" stopColor={changeColor} stopOpacity=".015"/></linearGradient></defs>
+        <svg viewBox="0 0 1000 318" preserveAspectRatio="none" width="100%" height="100%" role="img" aria-label={mode==='index'?`Real S&P 500 index from IBKR SPX. ${selectedWindow} change ${pctText(change)}.`:`Equal-weighted local ticker basket index. ${selectedWindow} change ${pctText(change)}. ${chartData?.coverage?.available_tickers||0} of ${chartData?.coverage?.total_tickers||0} tickers contribute to saved history.`}>
+          <defs><linearGradient id="heatmap-ticker-index-fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stopColor={changeColor} stopOpacity=".24"/><stop offset="100%" stopColor={changeColor} stopOpacity=".015"/></linearGradient><linearGradient id="heatmap-ticker-index-fill-down" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stopColor={C.err} stopOpacity=".24"/><stop offset="100%" stopColor={C.err} stopOpacity=".015"/></linearGradient><clipPath id="heatmap-ticker-index-below"><rect x={plot.left} y={baseY==null?plot.bottom:baseY} width={Math.max(0,plot.right-plot.left)} height={baseY==null?0:Math.max(0,plot.bottom-baseY)}/></clipPath></defs>
           {[0,.5,1].map((fraction,index)=>{
             const value=maxValue-(maxValue-minValue)*fraction;
             const y=plot.top+(plot.bottom-plot.top)*fraction;
@@ -8333,7 +8707,8 @@ function HeatmapTickerIndexChart({active=false,refreshKey=0,selectedWindow='YTD'
           {chartCoordinates.length>0&&<line x1={plot.left} x2={plot.right} y1={valueY(chartCoordinates[0].value)} y2={valueY(chartCoordinates[0].value)} stroke={R(C.outline,.45)} strokeDasharray="4 4"/>}
           {areaPath&&<path d={areaPath} fill="url(#heatmap-ticker-index-fill)"/>}
           {linePath&&<path d={linePath} fill="none" stroke={changeColor} strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke"/>}
-          {chartCoordinates.map((point,index)=>highlightedIndexes.has(index)&&<circle key={`dot-${point.date}`} cx={point.x} cy={point.y} r={index===chartCoordinates.length-1?3.4:2.2} fill={changeColor} stroke={C.surf} strokeWidth="1" tabIndex={index===chartCoordinates.length-1?0:-1} aria-label={titleForPoint(point)}><title>{titleForPoint(point)}</title></circle>)}
+          {areaPath&&baseY!=null&&<g clipPath="url(#heatmap-ticker-index-below)"><path d={areaPath} fill="url(#heatmap-ticker-index-fill-down)"/><path d={linePath} fill="none" stroke={C.err} strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke"/></g>}
+          {chartCoordinates.map((point,index)=>highlightedIndexes.has(index)&&<circle key={`dot-${point.date}`} cx={point.x} cy={point.y} r={index===chartCoordinates.length-1?3.4:2.2} fill={baseY!=null&&point.y>baseY?C.err:changeColor} stroke={C.surf} strokeWidth="1" tabIndex={index===chartCoordinates.length-1?0:-1} aria-label={titleForPoint(point)}><title>{titleForPoint(point)}</title></circle>)}
           <line x1={plot.left} x2={plot.right} y1={breadthBase} y2={breadthBase} stroke={R(C.outline,.18)}/>
           {chartCoordinates.map(point=>{
             const up=Number(point.advancers||0),down=Number(point.decliners||0);
@@ -8348,14 +8723,14 @@ function HeatmapTickerIndexChart({active=false,refreshKey=0,selectedWindow='YTD'
         </svg>
       </div>
       <div style={{display:'flex',alignItems:'center',gap:12,flexWrap:'wrap',margin:'-2px 2px 8px',fontFamily:"'JetBrains Mono',monospace",fontSize:9,color:C.outline}}>
-        <span style={{display:'inline-flex',alignItems:'center',gap:5}}><i aria-hidden="true" style={{width:12,height:2,background:changeColor,display:'inline-block'}}/>Index level</span>
+        <span style={{display:'inline-flex',alignItems:'center',gap:5}}><i aria-hidden="true" style={{width:12,height:2,background:`linear-gradient(90deg, ${changeColor} 50%, ${C.err} 50%)`,display:'inline-block'}}/>Index level · red below baseline</span>
         <span style={{display:'inline-flex',alignItems:'center',gap:5}}><i aria-hidden="true" style={{width:7,height:9,background:C.lime,display:'inline-block'}}/>Advancers</span>
         <span style={{display:'inline-flex',alignItems:'center',gap:5}}><i aria-hidden="true" style={{width:7,height:9,background:C.err,display:'inline-block'}}/>Decliners</span>
       </div>
       <details style={{margin:'0 2px 8px',fontFamily:"'JetBrains Mono',monospace",fontSize:9,color:C.onVar}}>
-        <summary style={{cursor:'pointer',color:C.outline}}>Daily proxy data ({displayPoints.length} plotted points)</summary>
+        <summary style={{cursor:'pointer',color:C.outline}}>{mode==='index'?'Daily index data':'Daily proxy data'} ({displayPoints.length} plotted points)</summary>
         <div style={{maxHeight:190,overflow:'auto',marginTop:6,border:`1px solid ${R(C.outline,.16)}`,borderRadius:5}}>
-          <table aria-label="Daily equal-weighted ticker index data" style={{width:'100%',borderCollapse:'collapse',fontVariantNumeric:'tabular-nums'}}>
+          <table aria-label={mode==='index'?'Daily S&P 500 index data':'Daily equal-weighted ticker index data'} style={{width:'100%',borderCollapse:'collapse',fontVariantNumeric:'tabular-nums'}}>
             <thead><tr>{['Date','Index','Daily','Up','Down','Coverage'].map(label=><th key={label} scope="col" style={{position:'sticky',top:0,padding:'5px 7px',background:C.surfLow,color:C.outline,textAlign:label==='Date'?'left':'right',fontWeight:600}}>{label}</th>)}</tr></thead>
             <tbody>{displayPoints.map(point=><tr key={`table-${point.date}`}>
               <th scope="row" style={{padding:'4px 7px',borderTop:`1px solid ${R(C.outline,.1)}`,textAlign:'left',fontWeight:500,color:C.onVar}}>{point.date}</th>
@@ -8368,7 +8743,7 @@ function HeatmapTickerIndexChart({active=false,refreshKey=0,selectedWindow='YTD'
           </table>
         </div>
       </details>
-    </>:<div style={{display:'grid',placeItems:'center',minHeight:150,padding:18,textAlign:'center',color:C.outline,fontFamily:"'JetBrains Mono',monospace",fontSize:10}}>{busy?'Loading saved-bar history…':'Need at least two consecutive saved daily bars to build the ticker-basket index.'}</div>}
+    </>:<div style={{display:'grid',placeItems:'center',minHeight:150,padding:18,textAlign:'center',color:C.outline,fontFamily:"'JetBrains Mono',monospace",fontSize:10}}>{busy?'Loading saved-bar history…':(mode==='index'?'Need at least two SPX daily bars in the index cache. Run scripts/refresh_sp500_index.py or restart the market-data collector.':'Need at least two consecutive saved daily bars to build the ticker-basket index.')}</div>}
     <div role="group" aria-label="S&P 500 proxy chart time range" style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(100%,88px),1fr))',gap:5,marginTop:4}}>
       {HEATMAP_INDEX_WINDOWS.map(option=>{
         const activeRange=selectedWindow===option;
@@ -8378,13 +8753,13 @@ function HeatmapTickerIndexChart({active=false,refreshKey=0,selectedWindow='YTD'
       })}
     </div>
     <div style={{display:'flex',justifyContent:'space-between',gap:10,flexWrap:'wrap',margin:'8px 2px 0',fontFamily:"'JetBrains Mono',monospace",fontSize:9,color:C.outline}}>
-      <span>{chartData?.coverage?`${chartData.coverage.available_tickers}/${chartData.coverage.total_tickers} tickers with consecutive saved history`:busy?'Loading ticker coverage…':'Ticker coverage unavailable'}</span>
-      <span>As of {chartData?.as_of||'—'} · daily coverage varies · breadth is not volume</span>
+      <span>{chartData?.coverage?(mode==='index'?`${chartData.coverage.available_tickers}/${chartData.coverage.total_tickers} universe tickers with breadth on the latest index bar`:`${chartData.coverage.available_tickers}/${chartData.coverage.total_tickers} tickers with consecutive saved history`):busy?'Loading ticker coverage…':'Ticker coverage unavailable'}</span>
+      <span>As of {chartData?.as_of||'—'}{mode==='index'&&chartData?.source?.stale?' · STALE index cache — collector refresh needed':''} · daily coverage varies · breadth is not volume</span>
     </div>
   </GlassCard>;
 }
 
-function TabMarketHeatmap({active=false,manualRefreshKey=0}) {
+function TabMarketHeatmap({active=false,manualRefreshKey=0,onOpenSymbol=null}) {
   const [preferences]=useState(readHeatmapPreferences);
   const [data,setData]=useState(null);
   const [selected,setSelected]=useState(()=>preferences.selected);
@@ -8394,6 +8769,10 @@ function TabMarketHeatmap({active=false,manualRefreshKey=0}) {
   const [customStart,setCustomStart]=useState(()=>preferences.customStart);
   const [customEnd,setCustomEnd]=useState(()=>preferences.customEnd);
   const [appliedCustomRange,setAppliedCustomRange]=useState(()=>preferences.appliedCustomRange);
+  const [capMode,setCapMode]=useState(null);
+  const [compMode,setCompMode]=useState('count');
+  const [indexPool,setIndexPool]=useState(null);
+  const [activeContrib,setActiveContrib]=useState(null);
   const [busy,setBusy]=useState(true);
   const [error,setError]=useState('');
   const requestInFlight=React.useRef(false);
@@ -8480,26 +8859,105 @@ function TabMarketHeatmap({active=false,manualRefreshKey=0}) {
   const rows=selected==='Unclassified'?data?.unclassified?.stocks:(data?.sectors?.find(item=>item.sector===selected)?.stocks||[]);
   const groups=[...(data?.sectors||[]),...(data?.unclassified?.stocks?.length?[data.unclassified]:[])];
   const treemapGroups=groups.filter(group=>group.stocks?.length>0);
-  const treemapLayout=heatmapSquarify(treemapGroups,0,0,1000,580,group=>group.stocks.length);
   const allStocks=groups.flatMap(group=>group.stocks||[]);
+  const capInfo=data?.market_caps||{coverage:0,total:0,source:'',as_of:''};
+  const capAutoEnabled=capInfo.total>0&&capInfo.coverage/capInfo.total>=0.85;
+  const capWeighted=capMode==null?capAutoEnabled:!!capMode;
+  const capOf=stock=>{const value=Number(stock?.market_cap);return Number.isFinite(value)&&value>0?value:null;};
+  const knownCaps=allStocks.map(capOf).filter(value=>value!=null).sort((a,b)=>a-b);
+  const capFloor=knownCaps.length?knownCaps[Math.floor(knownCaps.length/2)]*0.02:1;
+  const capWeightOf=stock=>capWeighted?(capOf(stock)??capFloor):1;
+  const missingCapCount=capWeighted?allStocks.filter(stock=>capOf(stock)==null).length:0;
+  const groupCapWeight=group=>capWeighted?group.stocks.reduce((sum,stock)=>sum+capWeightOf(stock),0):group.stocks.length;
+  const treemapLayout=heatmapSquarify(treemapGroups,0,0,1000,580,groupCapWeight);
+  const sizingPill=active=>({height:30,padding:'0 10px',borderRadius:7,cursor:'pointer',background:active?R(C.cyan,.18):R(C.surfLow,.72),border:`1px solid ${R(active?C.cyan:C.outline,active?.42:.18)}`,color:active?C.cyan:C.onVar,fontFamily:"'JetBrains Mono',monospace",fontSize:10,fontWeight:active?700:500});
   const heatmapMoves=allStocks.filter(stock=>stock.change_pct!=null&&Number.isFinite(Number(stock.change_pct))).map(stock=>Math.abs(Number(stock.change_pct))).sort((a,b)=>a-b);
   const heatmapMaxMove=heatmapMoves.length?heatmapMoves[heatmapMoves.length-1]:0;
   const heatmapScale=heatmapMoves.length?heatmapMoves[Math.max(0,Math.ceil(heatmapMoves.length*.95)-1)]:0;
   const heatmapScaleClips=heatmapMaxMove>heatmapScale+1e-9;
+  // Finviz palette sampled from finviz.com map imagery (2026-12-24): muted greens and
+  // brick reds for small moves, saturating to vivid at move extremes (Vitaly's ask:
+  // big winners/losers must pop), dark slate for flat, near-black gaps, white text.
+  const FINVIZ_NEUTRAL='#435250';
+  const FINVIZ_GAP='#1f2a2c';
+  const FINVIZ_ON_TILE='#e5eee5';
+  const FINVIZ_GREEN=['#3f5e4c','#519a56','#00b140'];
+  const FINVIZ_RED=['#5f444e','#a9494b','#e03131'];
+  const finvizRgb=hex=>[parseInt(hex.slice(1,3),16),parseInt(hex.slice(3,5),16),parseInt(hex.slice(5,7),16)];
+  const finvizMix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
+  const finvizHex=rgb=>'#'+rgb.map(v=>v.toString(16).padStart(2,'0')).join('');
+  const finvizRamp=(stops,t)=>{const seg=t<.5?0:1;const local=t<.5?t*2:(t-.5)*2;return finvizHex(finvizMix(finvizRgb(stops[seg]),finvizRgb(stops[seg+1]),local));};
   const tileBg=value=>{
-    if(value==null||!Number.isFinite(Number(value))) return R(C.outline,0.08);
+    if(value==null||!Number.isFinite(Number(value))) return FINVIZ_NEUTRAL;
     const move=Number(value);
-    if(move===0||heatmapScale===0) return R(C.outline,0.08);
+    if(move===0||heatmapScale===0) return FINVIZ_NEUTRAL;
     const strength=Math.min(1,Math.abs(move)/heatmapScale);
-    return R(move>0?C.lime:C.err,.08+strength*.38);
+    return finvizRamp(move>0?FINVIZ_GREEN:FINVIZ_RED,strength);
   };
   const sectorComposition=Object.keys(HEATMAP_SECTOR_ICONS).map(sector=>({
     sector,
     count:data?.sectors?.find(item=>item.sector===sector)?.stocks?.length||0,
   }));
   const sectorCompositionTotal=sectorComposition.reduce((total,item)=>total+item.count,0);
+  // Official S&P 500 move for the selected period, used as the growth pool
+  // when the period maps to an index-history window.
+  useEffect(()=>{
+    if(compMode!=='contribution'){return;}
+    const win=HEATMAP_INDEX_POOL_WINDOWS[period];
+    if(!win){setIndexPool(null);return;}
+    let cancelled=false;
+    (async()=>{
+      try{
+        const response=await fetch(`${API}/market-heatmap/index-history?window=${win}&mode=index`,{cache:'no-store'});
+        if(!response.ok) throw new Error(`index history ${response.status}`);
+        const payload=await response.json();
+        const points=payload?.points||[];
+        if(points.length<2) throw new Error('index history too short');
+        const first=Number(points[0].index_value);
+        const last=Number(points[points.length-1].index_value);
+        if(!(first>0)||!(last>0)) throw new Error('bad index points');
+        if(!cancelled) setIndexPool({window:win,move:(last/first-1)*100});
+      }catch(err){ if(!cancelled) setIndexPool(null); }
+    })();
+    return ()=>{cancelled=true;};
+  },[compMode,period]);
+  // Cap-weighted growth contribution: each sector's share of the universe's
+  // cap-weighted move for the selected period. pp figures sum to the pool
+  // (official index move when mapped, else the universe proxy); shares of
+  // pool sum to 100% (negative sectors included).
+  const growthContribution=useMemo(()=>{
+    const covered=[];
+    for(const group of data?.sectors||[]){
+      for(const stock of group.stocks||[]){
+        const cap=Number(stock.market_cap);
+        const move=Number(stock.change_pct);
+        if(cap>0&&Number.isFinite(move)) covered.push({sector:group.sector,cap,move});
+      }
+    }
+    const totalCap=covered.reduce((sum,row)=>sum+row.cap,0);
+    const weighted=covered.reduce((sum,row)=>sum+row.cap*row.move,0);
+    const universeMove=totalCap?weighted/totalCap:0;
+    const poolMove=indexPool&&Number.isFinite(indexPool.move)?indexPool.move:universeMove;
+    const poolSource=indexPool&&Number.isFinite(indexPool.move)?'official S&P 500':'cap-weighted universe proxy';
+    const sectors=Object.keys(HEATMAP_SECTOR_ICONS).map(sector=>{
+      let cap=0;
+      let wsum=0;
+      for(const row of covered){
+        if(row.sector!==sector) continue;
+        cap+=row.cap;
+        wsum+=row.cap*row.move;
+      }
+      const share=Math.abs(universeMove)>1e-9?((wsum/totalCap)/universeMove*100):null;
+      const pp=share==null?null:share/100*poolMove;
+      return {sector,cap,pp,share};
+    });
+    const absShareSum=sectors.reduce((sum,item)=>sum+Math.abs(item.share||0),0);
+    return {coveredCount:covered.length,totalCap,universeMove,poolMove,poolSource,sectors,absShareSum};
+  },[data,indexPool]);
 
   return <div style={{display:'flex',flexDirection:'column',gap:16}}>
+{selected&&<HeatmapTickerIndexChart active={active} refreshKey={`${manualRefreshKey}|${indexRefreshKey}`} selectedWindow={indexWindow} onWindowChange={setIndexWindow} sector={selected}/>}
+{!selected&&<HeatmapTickerIndexChart active={active} refreshKey={`${manualRefreshKey}|${indexRefreshKey}`} selectedWindow={indexWindow} onWindowChange={setIndexWindow}/>}
     <GlassCard style={{padding:16}}>
       <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:12,flexWrap:'wrap'}}>
         <div style={{display:'flex',alignItems:'center',gap:9,flexWrap:'wrap'}}>
@@ -8523,6 +8981,13 @@ function TabMarketHeatmap({active=false,manualRefreshKey=0}) {
           return <button key={option} type="button" aria-pressed={active} onClick={()=>setPeriod(option)} style={{height:32,padding:'0 10px',borderRadius:7,cursor:'pointer',background:active?R(C.cyan,.18):R(C.surfLow,.72),border:`1px solid ${R(active?C.cyan:C.outline,active ? .42 : .18)}`,color:active?C.cyan:C.onVar,fontFamily:"'JetBrains Mono',monospace",fontSize:10,fontWeight:active?700:500}}>{heatmapPeriodLabel(option)}</button>;
         })}
       </div>
+      <div role="group" aria-label="Tile sizing mode" style={{display:'flex',alignItems:'center',gap:6,flexWrap:'wrap',marginTop:8}}>
+        <span style={{fontFamily:"'JetBrains Mono',monospace",fontSize:9,color:C.outline,marginRight:2}}>Tile size</span>
+        <button type="button" aria-pressed={!capWeighted} onClick={()=>setCapMode(false)} title="Equal-area tiles; sector blocks sized by stock count" style={sizingPill(!capWeighted)}>Equal-weight</button>
+        <button type="button" aria-pressed={capWeighted} onClick={()=>setCapMode(true)} disabled={capInfo.total===0||capInfo.coverage===0} title={capInfo.coverage===0?'No market cap cache yet — ingest a dated reference CSV with scripts/refresh_market_caps.py':'Tile area proportional to market cap (Finviz semantics)'} style={{...sizingPill(capWeighted),opacity:capInfo.coverage===0?.45:1,cursor:capInfo.coverage===0?'not-allowed':'pointer'}}>Cap-weighted (Finviz)</button>
+        {capWeighted&&<span style={{fontFamily:"'JetBrains Mono',monospace",fontSize:9,color:C.outline}}>area ∝ market cap · {capInfo.source||'reference cache'} · as of {capInfo.as_of||'—'}</span>}
+        {capWeighted&&missingCapCount>0&&<span style={{fontFamily:"'JetBrains Mono',monospace",fontSize:9,color:C.err}}>{missingCapCount} stock{missingCapCount===1?'':'s'} without a cap reference render at floor size</span>}
+      </div>
       {period==='CUSTOM'&&<div style={{display:'flex',alignItems:'end',gap:8,flexWrap:'wrap',marginTop:10}}>
         <label style={{display:'flex',flexDirection:'column',gap:4,fontFamily:"'JetBrains Mono',monospace",fontSize:9,color:C.outline}}>From
           <input aria-label="Custom period start date" type="date" value={customStart} onChange={event=>setCustomStart(event.target.value)} style={{height:34,padding:'0 8px',borderRadius:6,background:R(C.surfLow,.9),border:`1px solid ${R(C.outline,.25)}`,color:C.onSurf,fontFamily:"'JetBrains Mono',monospace",fontSize:10}}/>
@@ -8538,14 +9003,22 @@ function TabMarketHeatmap({active=false,manualRefreshKey=0}) {
       </div>}
     </GlassCard>
 
-    {!selected&&<HeatmapTickerIndexChart active={active} refreshKey={`${manualRefreshKey}|${indexRefreshKey}`} selectedWindow={indexWindow} onWindowChange={setIndexWindow}/>}
-    {error&&<GlassCard style={{padding:14,color:C.err,fontFamily:"'JetBrains Mono',monospace",fontSize:11}}><span role="alert">Heatmap load failed: {error}</span></GlassCard>}
+        {error&&<GlassCard style={{padding:14,color:C.err,fontFamily:"'JetBrains Mono',monospace",fontSize:11}}><span role="alert">Heatmap load failed: {error}</span></GlassCard>}
     {busy&&!data&&<Spinner/>}
     {data&&!selected&&<GlassCard style={{padding:'12px 14px'}}>
       <div style={{display:'flex',justifyContent:'space-between',alignItems:'baseline',gap:12,flexWrap:'wrap',marginBottom:8}}>
         <div style={{fontFamily:"'Hanken Grotesk',sans-serif",fontSize:13,fontWeight:700,color:C.onSurf}}>Sector composition</div>
-        <div style={{fontFamily:"'JetBrains Mono',monospace",fontSize:9,color:C.outline}}>{sectorCompositionTotal} classified stocks · count share · unclassified excluded</div>
+        <div style={{display:'flex',gap:5,flexWrap:'wrap'}} role="group" aria-label="Sector composition mode">
+          {[['count','Count'],['cap','Cap-weighted'],['contribution','Growth contribution']].map(([id,label])=>{
+            const active=compMode===id;
+            return <button key={id} type="button" onClick={()=>setCompMode(id)} aria-pressed={active}
+              style={{padding:'4px 9px',borderRadius:6,cursor:'pointer',fontFamily:"'JetBrains Mono',monospace",fontSize:9,fontWeight:800,
+                border:`1px solid ${active?R(C.cyan,.4):'rgba(132,148,149,0.18)'}`,background:active?R(C.cyan,.16):'rgba(20,20,21,0.6)',color:active?C.cyan:C.onVar}}>{label}</button>;
+          })}
+        </div>
       </div>
+      {compMode==='count'&&<>
+      <div style={{fontFamily:"'JetBrains Mono',monospace",fontSize:9,color:C.outline,marginBottom:6}}>{sectorCompositionTotal} classified stocks · count share · unclassified excluded</div>
       <div role="img" aria-label={`Stacked bar showing the share of ${sectorCompositionTotal} classified stocks across all 11 GICS sectors; exact percentages are listed below.`} style={{display:'flex',width:'100%',height:13,overflow:'hidden',borderRadius:5,background:R(C.outline,.12),border:`1px solid ${R(C.outline,.2)}`}}>
         {sectorComposition.map(item=>{
           const share=sectorCompositionTotal?item.count/sectorCompositionTotal*100:0;
@@ -8563,14 +9036,70 @@ function TabMarketHeatmap({active=false,manualRefreshKey=0}) {
           </button>;
         })}
       </div>
+      </>}
+      {compMode==='cap'&&<>
+      <div style={{fontFamily:"'JetBrains Mono',monospace",fontSize:9,color:C.outline,marginBottom:6}}>{growthContribution.coveredCount} symbols with cap reference · share of summed market cap · unclassified excluded</div>
+      <div role="img" aria-label="Stacked bar showing each sector's share of summed market cap across covered symbols." style={{display:'flex',width:'100%',height:13,overflow:'hidden',borderRadius:5,background:R(C.outline,.12),border:`1px solid ${R(C.outline,.2)}`}}>
+        {growthContribution.sectors.map(item=>{
+          const share=growthContribution.totalCap?item.cap/growthContribution.totalCap*100:0;
+          return <div key={item.sector} title={`${item.sector}: ${share.toFixed(1)}% of covered cap`} aria-hidden="true" style={{width:`${share}%`,height:'100%',background:HEATMAP_SECTOR_COLORS[item.sector],borderRight:`1px solid ${R(C.bg,.72)}`,boxSizing:'border-box'}}/>;
+        })}
+      </div>
+      <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(100%,175px),1fr))',gap:'5px 10px',marginTop:9}}>
+        {growthContribution.sectors.map(item=>{
+          const share=growthContribution.totalCap?item.cap/growthContribution.totalCap*100:0;
+          return <button key={item.sector} type="button" onClick={()=>setSelected(item.sector)} title={`Open ${item.sector} heatmap · ${share.toFixed(1)}% of covered cap`} style={{display:'flex',alignItems:'center',gap:6,minWidth:0,padding:'3px 4px',border:0,borderRadius:5,background:'transparent',cursor:'pointer',textAlign:'left',fontFamily:"'JetBrains Mono',monospace",fontSize:9}}>
+            <Icon n={HEATMAP_SECTOR_ICONS[item.sector]} size={14} color={HEATMAP_SECTOR_COLORS[item.sector]}/>
+            <span style={{flex:1,minWidth:0,color:C.onVar,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{item.sector}</span>
+            <span style={{color:C.onSurf,fontVariantNumeric:'tabular-nums'}}>{share.toFixed(1)}%</span>
+          </button>;
+        })}
+      </div>
+      </>}
+      {compMode==='contribution'&&<>
+      <div style={{fontFamily:"'JetBrains Mono',monospace",fontSize:9,color:C.outline,marginBottom:6}}>
+        {growthContribution.coveredCount?
+          `growth contribution · ${period} · pool: ${growthContribution.poolSource} ${growthContribution.poolMove>=0?'+':''}${growthContribution.poolMove.toFixed(2)}% · universe proxy ${growthContribution.universeMove>=0?'+':''}${growthContribution.universeMove.toFixed(2)}% · shares of pool sum to 100% · ${growthContribution.coveredCount} symbols with cap reference`
+          :'No cap references yet — growth contribution needs market caps; seed them to enable this view.'}
+      </div>
+      {!!growthContribution.coveredCount&&<>
+      <div role="group" aria-label="Stacked bar showing each sector's absolute share of the universe's cap-weighted move for the selected period; click a segment to highlight its legend entry." style={{display:'flex',width:'100%',height:13,overflow:'visible',borderRadius:5,background:R(C.outline,.12),border:`1px solid ${R(C.outline,.2)}`,isolation:'isolate'}}>
+        {growthContribution.sectors.map((item,idx,all)=>{
+          const share=growthContribution.absShareSum?Math.abs(item.share||0)/growthContribution.absShareSum*100:0;
+          const active=activeContrib===item.sector;
+          const color=HEATMAP_SECTOR_COLORS[item.sector];
+          const last=idx===all.length-1;
+          return <div key={item.sector} role="button" tabIndex={0} aria-pressed={active}
+            onClick={()=>setActiveContrib(active?null:item.sector)}
+            onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setActiveContrib(active?null:item.sector);}}}
+            title={`${item.sector}: ${(item.share||0).toFixed(1)}% of pool · ${item.pp>=0?'+':''}${item.pp.toFixed(2)} pp · click to highlight`}
+            style={{width:`${share}%`,height:'100%',background:color,opacity:item.pp<0?0.55:1,borderRight:last?'none':`1px solid ${R(C.bg,.72)}`,boxSizing:'border-box',cursor:'pointer',
+              borderRadius:idx===0?'4px 0 0 4px':last?'0 4px 4px 0':'0',position:'relative',
+              transform:active?'scaleY(1.12)':'none',transformOrigin:'center',zIndex:active?2:0,
+              boxShadow:active?`0 0 0 1.5px ${color}`:'none',transition:'transform .12s ease'}}/>;
+        })}
+      </div>
+      <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(100%,175px),1fr))',gap:'5px 10px',marginTop:9}}>
+        {growthContribution.sectors.map(item=>{
+          const active=activeContrib===item.sector;
+          return <button key={item.sector} type="button" onClick={()=>setSelected(item.sector)} title={`Open ${item.sector} heatmap · ${(item.share||0).toFixed(1)}% of pool · ${item.pp>=0?'+':''}${item.pp.toFixed(2)} pp`} style={{display:'flex',alignItems:'center',gap:6,minWidth:0,padding:'3px 4px',border:0,borderRadius:5,background:active?R(HEATMAP_SECTOR_COLORS[item.sector],.16):'transparent',cursor:'pointer',textAlign:'left',fontFamily:"'JetBrains Mono',monospace",fontSize:9}}>
+            <Icon n={HEATMAP_SECTOR_ICONS[item.sector]} size={14} color={HEATMAP_SECTOR_COLORS[item.sector]}/>
+            <span style={{flex:1,minWidth:0,color:active?C.onSurf:C.onVar,fontWeight:active?700:400,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{item.sector}</span>
+            <span style={{color:item.pp>0?C.lime:item.pp<0?C.err:C.outline,fontVariantNumeric:'tabular-nums'}}>{item.share==null?'—':`${item.share>=0?'+':''}${item.share.toFixed(1)}%`}</span>
+            <span style={{color:C.outline,fontVariantNumeric:'tabular-nums'}}>{item.pp>=0?'+':''}{item.pp.toFixed(2)} pp</span>
+          </button>;
+        })}
+      </div>
+      </>}
+      </>}
     </GlassCard>}
     {data&&!selected&&<GlassCard style={{padding:8}}>
-      <div role="group" aria-label="Sector treemap groups sized by stock count; each stock tile has equal area." style={{position:'relative',width:'100%',aspectRatio:'1000 / 580',minHeight:330,overflow:'hidden',borderRadius:9,border:`1px solid ${R(C.outline,.18)}`,background:C.surfLow}}>
+      <div role="group" aria-label={capWeighted?'Sector treemap groups sized by summed market cap; stock tiles sized by market cap with floor size where a cap reference is missing.':'Sector treemap groups sized by stock count; each stock tile has equal area.'} style={{position:'relative',width:'100%',aspectRatio:'1000 / 580',minHeight:330,overflow:'hidden',borderRadius:9,border:`1px solid ${R(C.outline,.18)}`,background:C.surfLow}}>
         {treemapLayout.map(({item:group,x,y,width,height})=>{
           const hasHeader=width>=112&&height>=58;
           const headerHeight=hasHeader?28:0;
           const stockAreaHeight=Math.max(1,height-headerHeight);
-          const stockLayout=heatmapSquarify(group.stocks,0,0,width,stockAreaHeight,()=>1);
+          const stockLayout=heatmapSquarify(group.stocks,0,0,width,stockAreaHeight,capWeightOf);
           const sectorColor=HEATMAP_SECTOR_COLORS[group.sector]||C.outline;
           return <div key={group.sector} title={`${group.sector} · ${group.stocks.length} stocks · ${pct(group.change_pct)} average · ${group.gainers} up / ${group.losers} down`} style={{position:'absolute',left:`${x/1000*100}%`,top:`${y/580*100}%`,width:`${width/1000*100}%`,height:`${height/580*100}%`,boxSizing:'border-box',padding:2,overflow:'hidden',background:R(sectorColor,.12),border:`1px solid ${R(sectorColor,.5)}`}}>
             {hasHeader&&<button type="button" onClick={()=>setSelected(group.sector)} aria-label={`Open ${group.sector} heatmap`} style={{position:'absolute',zIndex:2,left:4,right:4,top:3,height:24,minWidth:0,display:'flex',alignItems:'center',gap:5,padding:'0 5px',overflow:'hidden',border:`1px solid ${R(sectorColor,.24)}`,borderRadius:4,background:R(C.surf,.94),color:C.onSurf,cursor:'pointer',textAlign:'left'}}>
@@ -8582,9 +9111,9 @@ function TabMarketHeatmap({active=false,manualRefreshKey=0}) {
               {stockLayout.map(({item:stock,x:tileX,y:tileY,width:tileWidth,height:tileHeight})=>{
                 const showSymbol=tileWidth>=24&&tileHeight>=18;
                 const showMove=tileWidth>=30&&tileHeight>=31;
-                return <button key={stock.symbol} type="button" onClick={()=>setSelected(group.sector)} aria-label={`${group.sector}: ${stock.symbol}, ${pct(stock.change_pct)}. Open sector detail.`} title={`${group.sector} · ${stock.symbol} · ${pct(stock.change_pct)} · base ${stock.reference_bar||'insufficient history'} · end ${stock.last_bar||'no saved bar'}`} style={{position:'absolute',left:`${tileX/width*100}%`,top:`${tileY/stockAreaHeight*100}%`,width:`${tileWidth/width*100}%`,height:`${tileHeight/stockAreaHeight*100}%`,boxSizing:'border-box',padding:'1px 2px',overflow:'hidden',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',gap:1,border:`1px solid ${R(tone(stock.change_pct),.25)}`,borderRadius:3,background:tileBg(stock.change_pct),color:C.onSurf,cursor:'pointer'}}>
+                return <button key={stock.symbol} type="button" onClick={()=>setSelected(group.sector)} aria-label={`${group.sector}: ${stock.symbol}, ${pct(stock.change_pct)}. Open sector detail.`} title={`${group.sector} · ${stock.symbol} · ${pct(stock.change_pct)} · base ${stock.reference_bar||'insufficient history'} · end ${stock.last_bar||'no saved bar'}`} style={{position:'absolute',left:`${tileX/width*100}%`,top:`${tileY/stockAreaHeight*100}%`,width:`${tileWidth/width*100}%`,height:`${tileHeight/stockAreaHeight*100}%`,boxSizing:'border-box',padding:'1px 2px',overflow:'hidden',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',gap:1,border:`1px solid ${FINVIZ_GAP}`,borderRadius:2,background:tileBg(stock.change_pct),color:FINVIZ_ON_TILE,cursor:'pointer'}}>
                   {showSymbol&&<span style={{maxWidth:'100%',overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap',fontFamily:"'JetBrains Mono',monospace",fontSize:tileWidth>=58?10:7,fontWeight:800,lineHeight:1.05}}>{stock.symbol}</span>}
-                  {showMove&&<span style={{maxWidth:'100%',overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap',fontFamily:"'JetBrains Mono',monospace",fontSize:tileWidth>=58?8:7,fontWeight:700,lineHeight:1.05,color:tone(stock.change_pct)}}>{pct(stock.change_pct)}</span>}
+                  {showMove&&<span style={{maxWidth:'100%',overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap',fontFamily:"'JetBrains Mono',monospace",fontSize:tileWidth>=58?8:7,fontWeight:700,lineHeight:1.05,color:FINVIZ_ON_TILE}}>{pct(stock.change_pct)}</span>}
                 </button>;
               })}
             </div>
@@ -8599,14 +9128,14 @@ function TabMarketHeatmap({active=false,manualRefreshKey=0}) {
         <span style={{fontVariantNumeric:'tabular-nums'}}>0%</span>
         <span style={{fontVariantNumeric:'tabular-nums'}}>{heatmapScale?`${heatmapScaleClips?'≥ ':''}+${heatmapScale.toFixed(2)}%`:'—'}</span>
       </div>
-      <div style={{margin:'6px 4px 2px',fontFamily:"'JetBrains Mono',monospace",fontSize:9,color:C.outline}}>Sector block area follows ticker count; individual tiles are equal-size. Return tint uses a symmetric 95th-percentile scale; larger moves saturate at the endpoints. Unclassified stays separate. Click any sector label or ticker to open its detailed view.</div>
+      <div style={{margin:'6px 4px 2px',fontFamily:"'JetBrains Mono',monospace",fontSize:9,color:C.outline}}>{capWeighted?'Sector block area follows summed market cap; tiles are cap-proportional with floor size where a cap reference is missing.':'Sector block area follows ticker count; individual tiles are equal-size.'} Return tint follows Finviz's sampled palette: muted greens and brick reds for small moves, vivid saturated greens/reds at move extremes, dark slate for flat tiles. Unclassified stays separate. Click any sector label or ticker to open its detailed view.</div>
     </GlassCard>}
 
     {data&&selected&&<>
       <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(100%,116px),1fr))',gap:7}}>
-        {rows.map(stock=><button key={stock.symbol} title={`${stock.symbol} · ${pct(stock.change_pct)} · base ${stock.reference_bar||'insufficient history'} · end ${stock.last_bar||'no saved bar'}`} style={{minHeight:96,padding:'10px 9px',borderRadius:8,textAlign:'left',background:tileBg(stock.change_pct),border:`1px solid ${R(tone(stock.change_pct),.27)}`,color:C.onSurf,display:'flex',flexDirection:'column',justifyContent:'space-between',cursor:'default'}}>
+        {rows.map(stock=><button key={stock.symbol} onClick={()=>onOpenSymbol&&onOpenSymbol(stock.symbol)} aria-label={`${stock.symbol}: open standard chart with strategies.`} title={`${stock.symbol} · ${pct(stock.change_pct)} · base ${stock.reference_bar||'—'} · end ${stock.last_bar||'—'} · click for standard chart`} style={{minHeight:96,padding:'10px 9px',borderRadius:8,textAlign:'left',background:tileBg(stock.change_pct),border:`1px solid ${FINVIZ_GAP}`,color:C.onSurf,display:'flex',flexDirection:'column',justifyContent:'space-between',cursor:'pointer'}}>
           <span style={{fontFamily:"'JetBrains Mono',monospace",fontSize:12,fontWeight:800}}>{stock.symbol}</span>
-          <span style={{fontFamily:"'JetBrains Mono',monospace",fontSize:12,fontWeight:700,color:tone(stock.change_pct)}}>{pct(stock.change_pct)}</span>
+          <span style={{fontFamily:"'JetBrains Mono',monospace",fontSize:12,fontWeight:700,color:FINVIZ_ON_TILE}}>{pct(stock.change_pct)}</span>
           <span style={{fontFamily:"'JetBrains Mono',monospace",fontSize:9,color:C.onVar}}>{stock.last_price==null?'No saved close':`$${Number(stock.last_price).toFixed(2)}`}</span>
           <span style={{fontFamily:"'JetBrains Mono',monospace",fontSize:8,color:C.outline}}>from {stock.reference_bar||'—'} · {stock.last_bar||'—'}</span>
         </button>)}
@@ -8667,6 +9196,8 @@ const PAGE_META = {
 function App() {
   const mobileAiTradeDesk = window.location.pathname.endsWith('/mobile/ai-trade-desk');
   const [tab, setTab] = useState(mobileAiTradeDesk ? 'ai_trade_desk' : 'dashboard');
+  const [chartSymbol, setChartSymbol] = useState(null);
+  const [heatmapReturn, setHeatmapReturn] = useState(false);
   const [theme, setTheme] = useState(()=>{
     try { return localStorage.getItem('dashboardTheme') === 'light' ? 'light' : 'dark'; } catch { return 'dark'; }
   });
@@ -8684,8 +9215,16 @@ function App() {
   const [logoutBusy, setLogoutBusy] = useState(false);
 
   useEffect(()=>{
-    if(mobileAiTradeDesk && tab !== 'ai_trade_desk') setTab('ai_trade_desk');
+    // Mobile route allows a small whitelist of tabs; anything else falls back to the desk.
+    const mobileTabs=['ai_trade_desk','heatmap','watchlist','orders','reports','strategy'];
+    if(mobileAiTradeDesk && !mobileTabs.includes(tab)) setTab('ai_trade_desk');
   },[mobileAiTradeDesk,tab]);
+
+  // Drill-down return path: once the user is back on the heatmap (by any
+  // route) the "back to heatmap" affordance on the strategy tab is stale.
+  useEffect(()=>{
+    if(tab==='heatmap') setHeatmapReturn(false);
+  },[tab]);
 
   // The dashboard is a single-file React app, so keep the active palette in
   // the shared palette reference before rendering any child tab.
@@ -8935,7 +9474,7 @@ function App() {
 
         {/* Scrollable content */}
         <div style={{flex:1,overflowY:'auto',overflowX:'hidden',padding:mobileAiTradeDesk?'12px':'28px'}}>
-          <div style={{maxWidth:mobileAiTradeDesk?960:1440,margin:'0 auto'}}>
+          <div style={{maxWidth:mobileAiTradeDesk?'min(100%,1440px)':1440,margin:'0 auto'}}>
             {/* Page hero */}
             <div style={{display:'flex',flexWrap:'wrap',justifyContent:'space-between',alignItems:'flex-end',gap:14,marginBottom:mobileAiTradeDesk?14:26}}>
               <div className={tab==='ai_trade_desk'?'trade-desk-heading':undefined}>
@@ -8946,7 +9485,19 @@ function App() {
                 </p>
               </div>
             </div>
-            {mobileAiTradeDesk&&<div className="mobile-v2-banner" role="status"><Icon n="security" size={16} color={C.cyan}/><span><b style={{color:C.cyan}}>MOBILE V2 · CONTROL MODE</b><br/>Review cards, move them between workflow columns, run AI review, mark READY, reject, and queue Paper orders. Every order still requires a second confirmation and remains Paper-only.</span></div>}
+            {mobileAiTradeDesk&&tab==='ai_trade_desk'&&<div className="mobile-v2-banner" role="status"><Icon n="security" size={16} color={C.cyan}/><span><b style={{color:C.cyan}}>MOBILE V2 · CONTROL MODE</b><br/>Review cards, move them between workflow columns, run AI review, mark READY, reject, and queue Paper orders. Every order still requires a second confirmation and remains Paper-only.</span></div>}
+            {mobileAiTradeDesk&&<nav aria-label="Mobile sections" style={{display:'flex',gap:8,marginBottom:14,overflowX:'auto',flexWrap:'nowrap',paddingBottom:2,WebkitOverflowScrolling:'touch',scrollbarWidth:'none'}}>
+              {[['ai_trade_desk','Desk','auto_awesome'],['heatmap','Heatmap','grid_view'],['watchlist','Watchlist','visibility'],['orders','Orders','receipt_long'],['reports','Reports','description']].map(([id,label,icon])=>{
+                const activeTab=tab===id;
+                return <button key={id} type="button" aria-pressed={activeTab} onClick={()=>setTab(id)}
+                  style={{flexShrink:0,height:42,padding:'0 14px',borderRadius:9,cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center',gap:7,
+                    background:activeTab?R(C.cyan,.16):R(C.surfLow,.75),
+                    border:`1px solid ${R(activeTab?C.cyan:C.outline,activeTab?.5:.22)}`,
+                    color:activeTab?C.cyan:C.onVar,fontFamily:"'JetBrains Mono',monospace",fontSize:11,fontWeight:activeTab?800:600}}>
+                  <Icon n={icon} size={16} color="inherit"/>{label}
+                </button>;
+              })}
+            </nav>}
 
             {/* Tab content */}
             {/*
@@ -8958,7 +9509,7 @@ function App() {
             */}
             <div style={{display:tab==='heatmap'?'block':'none'}} aria-hidden={tab!=='heatmap'}>
               <ErrBound key="persistent-sector-heatmap">
-                <TabMarketHeatmap active={tab==='heatmap'} manualRefreshKey={heatmapRefreshKey}/>
+                <TabMarketHeatmap active={tab==='heatmap'} manualRefreshKey={heatmapRefreshKey} onOpenSymbol={sym=>{setChartSymbol(sym);setHeatmapReturn(true);setTab('strategy');}}/>
               </ErrBound>
             </div>
             <div style={{display:tab==='screener'?'block':'none'}} aria-hidden={tab!=='screener'}>
@@ -8980,7 +9531,7 @@ function App() {
               {tab==='crypto_trade_radar' && <TabCryptoTradeRadar refreshKey={refreshKey}/>}
               {tab==='irs'       && <TabInefficiencyReclaim refreshKey={refreshKey}/>}
               {tab==='intraday'  && <TabIntraday refreshKey={refreshKey}/>}
-              {tab==='strategy'  && <TabStrategy refreshKey={refreshKey} asset="stock"/>}
+              {tab==='strategy'  && <TabStrategy refreshKey={refreshKey} asset="stock" initialSymbol={chartSymbol} onInitialSymbolApplied={()=>setChartSymbol(null)} onReturnToHeatmap={heatmapReturn?()=>setTab('heatmap'):null}/>}
               {tab==='crypto_strategy' && <TabStrategy refreshKey={refreshKey} asset="crypto"/>}
               {tab==='crypto'    && <TabCrypto refreshKey={refreshKey}/>}
               {tab==='orders'    && <TabOrdersJournal refreshKey={refreshKey}/>}
