@@ -2652,13 +2652,14 @@ function TabStrategy({refreshKey=0, asset='stock', initialSymbol=null, onInitial
       .catch(e=>{ if(!cancelled){ setFundData(null); setFundState({busy:false, error:String(e.message||e)}); } });
     return ()=>{cancelled=true;};
   },[showFundamentals, selectedSymbol, isCrypto]);
-  // Monthly closes for the P/E range chart: tf-independent weekly fetch so the
-  // chart survives intraday tf switches (the chart bars payload can be 2 days deep).
+  // Monthly closes for the P/E range chart: tf-independent DAILY fetch so the
+  // chart survives intraday tf switches and reaches back 5y — the weekly store
+  // is only ~2y deep, daily carries ~10y of month-end closes.
   const [peBars, setPeBars] = useState([]);
   useEffect(()=>{
     if(!showFundamentals || isCrypto || !selectedSymbol){ setPeBars([]); return; }
     let cancelled = false;
-    fetch(`${API}/bars/${encodeURIComponent(selectedSymbol)}/weekly`)
+    fetch(`${API}/bars/${encodeURIComponent(selectedSymbol)}/daily?limit=1300`)
       .then(r=>r.json())
       .then(d=>{ if(!cancelled) setPeBars(d.bars||[]); })
       .catch(()=>{ if(!cancelled) setPeBars([]); });
@@ -3091,7 +3092,7 @@ function TabStrategy({refreshKey=0, asset='stock', initialSymbol=null, onInitial
                 const k=String(b.t).slice(0,7);
                 if(!mc[k]||String(b.t)>mc[k].t) mc[k]={t:String(b.t),close:b.close};
               });
-              const months=Object.keys(mc).sort().slice(-24);
+              const months=Object.keys(mc).sort().slice(-60);
               const epsYears=(fundData.years||[]).filter(y=>y.eps_diluted>0&&y.fy_end).sort((a,b)=>(a.fy_end<b.fy_end?-1:1));
               const pts=[];
               months.forEach(k=>{

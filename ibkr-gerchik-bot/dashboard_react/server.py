@@ -65,8 +65,10 @@ from src.journal.flex_statement import (
 )
 from src.journal.order_journal import load_order_journal, save_review
 from src.stocks.tradingview_webhook import handle_stock_tradingview_webhook, load_stock_tradingview_state
+from src.data.market_caps import load_market_caps
 from src.data.stock_sectors import (
     annotate_stock_sector_rows,
+    build_daily_breadth,
     build_market_heatmap,
     build_ticker_index_history,
     calculate_daily_period_change,
@@ -74,6 +76,16 @@ from src.data.stock_sectors import (
     load_sector_classifications,
     select_ticker_index_window,
     TICKER_INDEX_WINDOWS,
+)
+from src.data.sec_fundamentals import (
+    SecEdgarError,
+    build_view as build_sec_fundamentals_view,
+    load_fundamentals as load_sec_fundamentals,
+)
+from src.data.index_history import (
+    build_sp500_index_history,
+    load_sp500_index_cache,
+    SP500_INDEX_CACHE_PATH,
 )
 from dashboard_react.market_screener import ScreenerParams, run_market_screener
 
@@ -1035,13 +1047,13 @@ def _gaussian_scan_symbol(symbol: str, today, include_neutral: bool = False, ass
 
 @app.get("/")
 def index():
-    return FileResponse(HERE / "index.html")
+    return FileResponse(HERE / "index.html", headers={"Cache-Control": "no-cache"})
 
 
 @app.get("/mobile/ai-trade-desk")
 def mobile_ai_trade_desk():
     """Serve the restricted mobile shell; the frontend enforces the view mode."""
-    return FileResponse(HERE / "index.html")
+    return FileResponse(HERE / "index.html", headers={"Cache-Control": "no-cache"})
 
 
 @app.get("/api/meta")
@@ -2422,6 +2434,19 @@ def api_market_heatmap(
     ]
 
     result = build_market_heatmap(rows, sector_by_symbol=load_sector_classifications())
+    cap_cache = load_market_caps()
+    caps = cap_cache["by_symbol"]
+    for group in [*result.get("sectors", []), result.get("unclassified") or {}]:
+        for stock in group.get("stocks", []):
+            stock["market_cap"] = caps.get(str(stock.get("symbol") or "").strip().upper())
+    result["market_caps"] = {
+        "available": len(caps),
+        "coverage": sum(1 for symbol in ordered_symbols if caps.get(symbol)),
+        "total": len(ordered_symbols),
+        "source": cap_cache["source"],
+        "as_of": cap_cache["as_of"],
+        "updated_at": cap_cache["updated_at"],
+    }
     result["period"] = selected
     result["coverage"] = {
         "available": sum(row["change_pct"] is not None for row in rows),
@@ -2434,20 +2459,122 @@ def api_market_heatmap(
     return result
 
 
+TICKER_INDEX_MODES = ("index", "ew", "sector")
+SP500_INDEX_STALE_AFTER_HOURS = 24.0
+
+
+def _sp500_cache_stale(cache: dict[str, Any]) -> bool:
+    fetched_raw = str((cache or {}).get("fetched_at") or "")
+    try:
+        fetched = datetime.fromisoformat(fetched_raw)
+    except ValueError:
+        return True
+    if fetched.tzinfo is None:
+        fetched = fetched.replace(tzinfo=timezone.utc)
+    age_hours = (datetime.now(timezone.utc) - fetched).total_seconds() / 3600.0
+    return age_hours > SP500_INDEX_STALE_AFTER_HOURS
+
+
 @app.get("/api/market-heatmap/index-history")
-def api_market_heatmap_index_history(window: str = "YTD"):
-    """Return an equal-weighted, base-100 local ticker-basket history."""
+def api_market_heatmap_index_history(window: str = "YTD", mode: str = "index", sector: str = ""):
+    """Return index history for the heatmap chart.
+
+    ``mode=index`` (default) serves the real S&P 500 index level from the
+    IBKR SPX cache refreshed by the market-data collector; ``mode=ew`` keeps
+    the legacy equal-weighted, base-100 local ticker-basket history;
+    ``mode=sector`` (with ``sector``) serves a cap-weighted local index over
+    one sector's classified symbols. The dashboard never connects to IBKR
+    here; it only reads the cache files and saved bars.
+    """
     selected = str(window or "YTD").strip().upper()
     if selected not in TICKER_INDEX_WINDOWS:
         raise HTTPException(
             status_code=422,
             detail=f"Unsupported ticker-index window: {window}",
         )
+    selected_mode = str(mode or "index").strip().lower()
+    if selected_mode not in TICKER_INDEX_MODES:
+        raise HTTPException(
+            status_code=422,
+            detail=f"Unsupported ticker-index mode: {mode}",
+        )
 
     symbols = _heatmap_symbols()
     daily_snapshot = _load_heatmap_daily_snapshot(symbols)
-    history = build_ticker_index_history(daily_snapshot)
+
+    if selected_mode == "sector":
+        wanted = str(sector or "").strip()
+        classifications = load_sector_classifications()
+        known_sectors = {
+            str(value).strip() for value in classifications.values() if str(value).strip()
+        }
+        if wanted not in known_sectors:
+            raise HTTPException(
+                status_code=422,
+                detail=f"Unsupported sector for sector index: {sector}",
+            )
+        sector_symbols = [
+            symbol for symbol in symbols
+            if str(classifications.get(symbol, "")).strip() == wanted
+        ]
+        if not sector_symbols:
+            raise HTTPException(
+                status_code=422,
+                detail=f"No saved-bar symbols classified as {wanted}",
+            )
+        caps_by_symbol = load_market_caps().get("by_symbol") or {}
+        weights = {
+            symbol: caps_by_symbol[symbol]
+            for symbol in sector_symbols
+            if caps_by_symbol.get(symbol)
+        }
+        history = build_ticker_index_history(
+            {symbol: daily_snapshot.get(symbol) or [] for symbol in sector_symbols},
+            weights=weights,
+        )
+        history["basis"] = (
+            f"Cap-weighted local index over the {wanted} sector: "
+            f"{len(sector_symbols)} classified symbols with saved daily bars "
+            f"({len(weights)} carrying market-cap weights), rebased to 100. "
+            "Equal-weighted fallback on days without cap weights. "
+            "Local proxy, not an official sector index quote."
+        )
+        result = select_ticker_index_window(history, selected)
+        result["mode"] = "sector"
+        result["sector"] = wanted
+        result["updated_at"] = datetime.now(ET).isoformat()
+        return result
+
+    if selected_mode == "ew":
+        history = build_ticker_index_history(daily_snapshot)
+        result = select_ticker_index_window(history, selected)
+        result["mode"] = "ew"
+        result["updated_at"] = datetime.now(ET).isoformat()
+        return result
+
+    cache = load_sp500_index_cache(SP500_INDEX_CACHE_PATH)
+    if not cache or not cache.get("bars"):
+        raise HTTPException(
+            status_code=503,
+            detail=(
+                "S&P 500 index cache is missing. Run scripts/refresh_sp500_index.py "
+                "or restart the market-data collector, which refreshes the cache each cycle."
+            ),
+        )
+    breadth = build_daily_breadth(daily_snapshot)
+    history = build_sp500_index_history(
+        cache, breadth_by_date=breadth, total_tickers=len(symbols)
+    )
     result = select_ticker_index_window(history, selected)
+    result["mode"] = "index"
+    result["source"] = {
+        "kind": "ibkr_spx",
+        "contract": cache.get("contract"),
+        "con_id": cache.get("con_id"),
+        "fetched_at": cache.get("fetched_at"),
+        "last_bar": cache.get("last_bar"),
+        "stale": _sp500_cache_stale(cache),
+    }
     result["updated_at"] = datetime.now(ET).isoformat()
     return result
 
@@ -3836,6 +3963,12 @@ def api_ai_trade_desk_proposals(request: Request, status: str = ""):
             if opportunity_id and not proposal.get("order_lifecycle") and proposal.get("status") in ACTIVE_PROPOSAL_STATUSES and active_counts.get(opportunity_id) == 1
             else "HISTORICAL_ARCHIVED"
         )
+    sector_by_symbol = load_sector_classifications()
+    company_name_by_symbol = load_company_names()
+    for proposal in proposals:
+        symbol = str(proposal.get("symbol") or "").upper()
+        proposal["company_name"] = company_name_by_symbol.get(symbol, "")
+        proposal["sector"] = sector_by_symbol.get(symbol, "")
     counts = {key: sum(1 for proposal in proposals if proposal.get("status") == key) for key in ("DISCOVERED", "UNDER_REVIEW", "HUMAN_REVIEWED_BLOCKED", "READY", "INVALIDATED")}
     counts.update({key: sum(1 for proposal in proposals if proposal.get("board_column") == key) for key in ("ORDER_RECONCILIATION", "PLACED_ORDER", "ACTIVE_ORDER", "CLOSED_ORDER")})
     return {"proposals": proposals, "active_opportunities": [p for p in proposals if p["kanban_projection"] == "ACTIVE_OPPORTUNITY"], "historical_archived": [p for p in proposals if p["kanban_projection"] == "HISTORICAL_ARCHIVED"], "counts": counts, "read_only": True, "orders_submitted": 0, "approvals_created": 0, "execution_intents_created": 0}
@@ -3868,6 +4001,9 @@ def api_ai_trade_desk_proposal(request: Request, proposal_id: str):
     else:
         proposal["hermes_review_pending"] = store.stock_review_pending(proposal)
         proposal["ready_check"] = store.ready_transition_check(proposal)
+    symbol = str(proposal.get("symbol") or "").upper()
+    proposal["company_name"] = load_company_names().get(symbol, "")
+    proposal["sector"] = load_sector_classifications().get(symbol, "")
     return {"proposal": proposal, "events": store.events(proposal_id), "revisions": store.revisions(proposal_id), "observations": store.observations(proposal_id), "review_history": store.review_history(proposal_id), "crypto_order_attempt": store.crypto_order_attempt(proposal_id) if request.url.path.startswith('/api/ai-crypto-trade-desk/') else None, "read_only": True, "orders_submitted": 0}
 
 
@@ -4711,14 +4847,41 @@ def _strategy_payload(mode: str = "bmsb", asset: str = "stock") -> dict:
     }
 
 
+# Single-flight + TTL cache for universe scans (2026-12-24 outage fix):
+# every open of the strategy tab fired a full 561-symbol rescan; several
+# concurrent scans (tabs, reloads, drill-downs) starved the event loop via
+# GIL contention and the whole dashboard stopped responding. Concurrent
+# requests now share one in-flight scan; fresh results are reused for TTL.
+_STRATEGY_CACHE_TTL_SECONDS = 120
+_strategy_cache: dict = {}
+_strategy_cache_key_locks: dict = {}
+_strategy_cache_key_locks_guard = threading.Lock()
+
+
+def _strategy_payload_cached(mode: str = "bmsb", asset: str = "stock") -> dict:
+    key = (mode, asset)
+    hit = _strategy_cache.get(key)
+    if hit and time.time() - hit["t"] < _STRATEGY_CACHE_TTL_SECONDS:
+        return hit["data"]
+    with _strategy_cache_key_locks_guard:
+        key_lock = _strategy_cache_key_locks.setdefault(key, threading.Lock())
+    with key_lock:
+        hit = _strategy_cache.get(key)
+        if hit and time.time() - hit["t"] < _STRATEGY_CACHE_TTL_SECONDS:
+            return hit["data"]
+        data = _strategy_payload(mode, asset)
+        _strategy_cache[key] = {"t": time.time(), "data": data}
+        return data
+
+
 @app.get("/api/strategy")
 def api_strategy(mode: str = "bmsb"):
-    return _strategy_payload(mode, "stock")
+    return _strategy_payload_cached(mode, "stock")
 
 
 @app.get("/api/crypto/strategy")
 def api_crypto_strategy(mode: str = "bmsb"):
-    return _strategy_payload(mode, "crypto")
+    return _strategy_payload_cached(mode, "crypto")
 
 
 @app.get("/api/preopen")
@@ -4767,8 +4930,37 @@ def api_preopen_symbol(symbol: str):
     }
 
 
+def _fundamentals_last_close(symbol: str):
+    """Latest stored daily close for ratio math; None when history is absent."""
+    try:
+        frame = da.get_bars(symbol, "daily")
+    except Exception:  # noqa: BLE001 - price is decorative for the fundamentals view
+        return None
+    if frame is None or frame.empty:
+        return None
+    close = frame["close"].dropna()
+    return float(close.iloc[-1]) if not close.empty else None
+
+
+@app.get("/api/fundamentals/{symbol}")
+def api_fundamentals(symbol: str, refresh: int = 0):
+    """SEC EDGAR XBRL financial statements for the Strategy Monitor ribbon."""
+    normalized = symbol.upper().strip()
+    if not re.fullmatch(r"[A-Z][A-Z.\-]{0,9}", normalized):
+        raise HTTPException(400, "invalid symbol")
+    try:
+        payload = load_sec_fundamentals(normalized, refresh=bool(refresh))
+    except SecEdgarError as exc:
+        raise HTTPException(502, f"SEC EDGAR unavailable: {exc}") from exc
+    if not payload:
+        raise HTTPException(404, f"no SEC EDGAR XBRL data for {normalized}")
+    view = build_sec_fundamentals_view(payload, price=_fundamentals_last_close(normalized))
+    view["sector"] = load_sector_classifications().get(normalized, "")
+    return view
+
+
 @app.get("/api/bars/{symbol}/{timeframe}")
-def api_bars(symbol: str, timeframe: str):
+def api_bars(symbol: str, timeframe: str, limit: int = 0):
     symbol = symbol.upper()
 
     def _fifteen_minute_bars() -> pd.DataFrame:
@@ -4888,7 +5080,7 @@ def api_bars(symbol: str, timeframe: str):
         "daily": 600,
         "weekly": 260,
     }
-    df = df.tail(chart_limits.get(timeframe, 300))
+    df = df.tail(limit if limit > 0 else chart_limits.get(timeframe, 300))
     last_date = str(df["date"].iloc[-1]) if "date" in df.columns else None
     # stale = last bar is genuinely missing sessions.
     # Count how many weekdays (Mon-Fri) lie between last_bar and today — if more
