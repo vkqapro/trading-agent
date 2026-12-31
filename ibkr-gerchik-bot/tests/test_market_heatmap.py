@@ -178,6 +178,26 @@ def test_period_calculation_uses_previous_close_and_calendar_month_year_boundari
     assert short_history["change_pct"] is None
 
 
+def test_period_calculation_supports_mtd_and_ytd_anchors():
+    bars = [
+        {"date": "2025-12-31", "close": 90},
+        {"date": "2026-01-01", "close": 95},
+        {"date": "2026-11-30", "close": 100},
+        {"date": "2026-12-01", "close": 105},
+        {"date": "2026-12-24", "close": 110},
+    ]
+
+    mtd = calculate_daily_period_change(bars, "MTD")
+    ytd = calculate_daily_period_change(bars, "YTD")
+
+    # MTD anchors on the prior month's last close (a same-month bar must not
+    # win); YTD anchors on the prior year-end close.
+    assert mtd["reference_bar"] == "2026-11-30"
+    assert abs(mtd["change_pct"] - 10.0) < 1e-8
+    assert ytd["reference_bar"] == "2025-12-31"
+    assert abs(ytd["change_pct"] - ((110 / 90 - 1) * 100)) < 1e-8
+
+
 def test_heatmap_period_controls_are_present_and_keep_requests_uncached_and_serialized():
     markup = (Path(__file__).resolve().parents[1] / "dashboard_react" / "index.html").read_text(encoding="utf-8")
 
@@ -204,9 +224,15 @@ def test_heatmap_sector_treemap_uses_count_sized_groups_equal_tiles_and_existing
     markup = (Path(__file__).resolve().parents[1] / "dashboard_react" / "index.html").read_text(encoding="utf-8")
 
     assert "function heatmapSquarify(items,x,y,width,height,weightOf)" in markup
-    assert "heatmapSquarify(treemapGroups,0,0,1000,580,group=>group.stocks.length)" in markup
-    assert "heatmapSquarify(group.stocks,0,0,width,stockAreaHeight,()=>1)" in markup
-    assert 'aria-label="Sector treemap groups sized by stock count; each stock tile has equal area."' in markup
+    # Default (no cap cache) stays count-sized groups with equal-area tiles;
+    # cap mode is opt-in/auto-on via the market-cap reference cache.
+    assert "heatmapSquarify(treemapGroups,0,0,1000,580,groupCapWeight)" in markup
+    assert "const groupCapWeight=group=>capWeighted?group.stocks.reduce((sum,stock)=>sum+capWeightOf(stock),0):group.stocks.length;" in markup
+    assert "heatmapSquarify(group.stocks,0,0,width,stockAreaHeight,capWeightOf)" in markup
+    assert "const capWeightOf=stock=>capWeighted?(capOf(stock)??capFloor):1;" in markup
+    assert "const capAutoEnabled=capInfo.total>0&&capInfo.coverage/capInfo.total>=0.85;" in markup
+    assert "Cap-weighted (Finviz)" in markup
+    assert "Sector treemap groups sized by stock count; each stock tile has equal area." in markup
     assert "HEATMAP_SECTOR_ICONS[group.sector]||'category'" in markup
     assert "stockLayout.map(({item:stock" in markup
     assert "Math.ceil(heatmapMoves.length*.95)-1" in markup
@@ -226,7 +252,7 @@ def test_heatmap_remembers_period_and_only_refreshes_on_user_action():
     assert "setHeatmapRefreshKey(key=>key+1)" in markup
     assert "lastAutomaticQueryKey.current!==key" in markup
     assert 'key="persistent-sector-heatmap"' in markup
-    assert "<TabMarketHeatmap active={tab==='heatmap'} manualRefreshKey={heatmapRefreshKey}/>" in markup
+    assert "<TabMarketHeatmap active={tab==='heatmap'} manualRefreshKey={heatmapRefreshKey} onOpenSymbol={sym=>{setChartSymbol(sym);setHeatmapReturn(true);setTab('strategy');}}/>" in markup
 
 
 def test_heatmap_sector_composition_bar_has_all_sector_colors_and_percentage_legend():
@@ -318,26 +344,120 @@ def test_available_ticker_index_route_uses_saved_daily_bars(monkeypatch, tmp_pat
     monkeypatch.setattr(server.da, "load_watchlist", lambda: {})
     monkeypatch.setattr(symbol_universe, "load_stock_symbols", lambda: ["AAA", "BBB"])
 
-    response = TestClient(server.app).get("/api/market-heatmap/index-history", params={"window": "ALL"})
+    response = TestClient(server.app).get(
+        "/api/market-heatmap/index-history", params={"window": "ALL", "mode": "ew"}
+    )
 
     assert response.status_code == 200
     payload = response.json()
     assert payload["window"] == "ALL"
+    assert payload["mode"] == "ew"
     assert payload["coverage"] == {"available_tickers": 2, "total_tickers": 2}
     assert len(payload["points"]) == 2
     assert abs(payload["summary"]["change_pct"]) < 1e-8
     assert "not an official" in payload["basis"].lower()
 
 
-def test_heatmap_proxy_chart_sits_between_controls_and_sector_composition():
+def test_heatmap_index_chart_sits_above_sector_heatmap_section():
     markup = (Path(__file__).resolve().parents[1] / "dashboard_react" / "index.html").read_text(encoding="utf-8")
     component = markup.index("function TabMarketHeatmap")
     chart = markup.index("<HeatmapTickerIndexChart", component)
+    header_card = markup.index("<GlassCard style={{padding:16}}>", component)
+    period_controls = markup.index('aria-label="Heatmap return period"', component)
     composition = markup.index("Sector composition", component)
 
-    assert "S&amp;P 500 proxy" in markup
-    assert chart < composition
+    # Vitaly's layout order: the real S&P 500 card leads the tab, the
+    # equal-weighted basket stays an explicitly labeled secondary mode.
+    assert chart < header_card < period_controls < composition
+    assert "S&P 500 — real index" in markup
+    assert "Universe EW basket" in markup
     for period in ("1D", "5D", "1M", "6M", "YTD", "1Y", "5Y", "ALL"):
         assert f"'{period}'" in markup
     assert "equal-weighted daily returns" in markup
     assert "index-history" in markup
+
+
+def test_build_ticker_index_history_cap_weights():
+    from src.data.stock_sectors import build_ticker_index_history
+
+    bars = {
+        "AAA": [{"date": "2026-12-20", "close": 100}, {"date": "2026-12-21", "close": 110}],
+        "BBB": [{"date": "2026-12-20", "close": 100}, {"date": "2026-12-21", "close": 100}],
+    }
+    equal_weighted = build_ticker_index_history(bars)
+    cap_weighted = build_ticker_index_history(bars, weights={"AAA": 3, "BBB": 1})
+
+    # Equal-weighted step: (+10% + 0%) / 2 = +5% -> 105.0
+    assert abs(equal_weighted["points"][-1]["index_value"] - 105.0) < 1e-9
+    # Cap-weighted step: (3*10% + 1*0%) / 4 = +7.5% -> 107.5
+    assert abs(cap_weighted["points"][-1]["index_value"] - 107.5) < 1e-9
+    assert "Cap-weighted" in cap_weighted["basis"]
+    assert "Equal-weighted" in equal_weighted["basis"]
+    # Breadth counts stay identical across weighting modes.
+    assert cap_weighted["points"][-1]["advancers"] == equal_weighted["points"][-1]["advancers"] == 1
+    assert cap_weighted["points"][-1]["decliners"] == equal_weighted["points"][-1]["decliners"] == 0
+
+
+def test_sector_index_route_serves_cap_weighted_sector_history(monkeypatch, tmp_path):
+    from fastapi.testclient import TestClient
+    from dashboard_react import server
+    from src import symbol_universe
+
+    bar_file = tmp_path / "index-bars.csv"
+    bar_file.write_text("fixture", encoding="utf-8")
+    bars = {
+        "AAA": pd.DataFrame([
+            {"date": "2026-12-20", "close": 100},
+            {"date": "2026-12-21", "close": 110},
+        ]),
+        "BBB": pd.DataFrame([
+            {"date": "2026-12-20", "close": 100},
+            {"date": "2026-12-21", "close": 100},
+        ]),
+        "CCC": pd.DataFrame([
+            {"date": "2026-12-20", "close": 100},
+            {"date": "2026-12-21", "close": 90},
+        ]),
+    }
+    monkeypatch.setattr(server, "_HEATMAP_DAILY_SNAPSHOT_SIGNATURE", None)
+    monkeypatch.setattr(server, "_HEATMAP_DAILY_SNAPSHOT", {})
+    monkeypatch.setattr(server.da, "bar_path", lambda symbol, timeframe: bar_file)
+    monkeypatch.setattr(server.da, "get_bars", lambda symbol, timeframe: bars[symbol].copy())
+    monkeypatch.setattr(server.da, "load_watchlist", lambda: {})
+    monkeypatch.setattr(symbol_universe, "load_stock_symbols", lambda: ["AAA", "BBB", "CCC"])
+    monkeypatch.setattr(
+        server,
+        "load_sector_classifications",
+        lambda: {
+            "AAA": "Information Technology",
+            "BBB": "Information Technology",
+            "CCC": "Energy",
+        },
+    )
+    monkeypatch.setattr(
+        server,
+        "load_market_caps",
+        lambda: {"by_symbol": {"AAA": 300.0, "BBB": 100.0}},
+    )
+
+    client = TestClient(server.app)
+    response = client.get(
+        "/api/market-heatmap/index-history",
+        params={"window": "ALL", "mode": "sector", "sector": "Information Technology"},
+    )
+
+    assert response.status_code == 200
+    payload = response.json()
+    assert payload["mode"] == "sector"
+    assert payload["sector"] == "Information Technology"
+    assert payload["coverage"] == {"available_tickers": 2, "total_tickers": 2}
+    assert len(payload["points"]) == 2
+    # CCC (Energy) must not leak into the Information Technology basket.
+    assert abs(payload["points"][-1]["index_value"] - 107.5) < 1e-9
+    assert "Information Technology" in payload["basis"]
+
+    unknown = client.get(
+        "/api/market-heatmap/index-history",
+        params={"window": "ALL", "mode": "sector", "sector": "Mystery"},
+    )
+    assert unknown.status_code == 422

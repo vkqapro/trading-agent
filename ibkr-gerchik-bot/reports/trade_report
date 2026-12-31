@@ -1,2 +1,2 @@
 Fin Instrument,Symbol,Security Type,Last Trading Day,Strike,Put/Call,Currency,Action,Quantity,Price,Time,Date,Exch.,Account,Order Ref.,Clearing,More Info,Trading Class,Undr. Symbol,
-IRM,IRM,STK,,,,USD,SLD,8,114.86,17:23:19,20261223,ARCA,DU5454348,,,,,IRM,
+CCI,CCI,STK,,,,USD,SLD,6,89.01,20:58:20,20261230,ARCA,DU5454348,,,,,CCI,

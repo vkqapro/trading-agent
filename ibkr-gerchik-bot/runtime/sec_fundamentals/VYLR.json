@@ -1,0 +1,746 @@
+{
+  "cik": "0002128626",
+  "concepts": {
+    "assets": {
+      "rows": [
+        {
+          "end": "2025-09-30",
+          "filed": "2026-11-12",
+          "form": "10-Q",
+          "fp": "Q3",
+          "fy": 2026,
+          "start": "",
+          "val": 22560000000.0
+        },
+        {
+          "end": "2025-12-31",
+          "filed": "2026-11-12",
+          "form": "10-Q",
+          "fp": "Q3",
+          "fy": 2026,
+          "start": "",
+          "val": 22019000000.0
+        },
+        {
+          "end": "2026-09-30",
+          "filed": "2026-11-12",
+          "form": "10-Q",
+          "fp": "Q3",
+          "fy": 2026,
+          "start": "",
+          "val": 23904000000.0
+        }
+      ],
+      "tag": "Assets",
+      "taxonomy": "us-gaap",
+      "unit": "USD"
+    },
+    "assets_current": {
+      "rows": [
+        {
+          "end": "2025-09-30",
+          "filed": "2026-11-12",
+          "form": "10-Q",
+          "fp": "Q3",
+          "fy": 2026,
+          "start": "",
+          "val": 6711000000.0
+        },
+        {
+          "end": "2025-12-31",
+          "filed": "2026-11-12",
+          "form": "10-Q",
+          "fp": "Q3",
+          "fy": 2026,
+          "start": "",
+          "val": 6214000000.0
+        },
+        {
+          "end": "2026-09-30",
+          "filed": "2026-11-12",
+          "form": "10-Q",
+          "fp": "Q3",
+          "fy": 2026,
+          "start": "",
+          "val": 8520000000.0
+        }
+      ],
+      "tag": "AssetsCurrent",
+      "taxonomy": "us-gaap",
+      "unit": "USD"
+    },
+    "capex": {
+      "rows": [
+        {
+          "end": "2025-09-30",
+          "filed": "2026-11-12",
+          "form": "10-Q",
+          "fp": "Q3",
+          "fy": 2026,
+          "start": "2025-01-01",
+          "val": 215000000.0
+        },
+        {
+          "end": "2026-09-30",
+          "filed": "2026-11-12",
+          "form": "10-Q",
+          "fp": "Q3",
+          "fy": 2026,
+          "start": "2026-01-01",
+          "val": 209000000.0
+        }
+      ],
+      "tag": "PaymentsToAcquireProductiveAssets",
+      "taxonomy": "us-gaap",
+      "unit": "USD"
+    },
+    "cash": {
+      "rows": [
+        {
+          "end": "2025-09-30",
+          "filed": "2026-11-12",
+          "form": "10-Q",
+          "fp": "Q3",
+          "fy": 2026,
+          "start": "",
+          "val": 747000000.0
+        },
+        {
+          "end": "2025-12-31",
+          "filed": "2026-11-12",
+          "form": "10-Q",
+          "fp": "Q3",
+          "fy": 2026,
+          "start": "",
+          "val": 835000000.0
+        },
+        {
+          "end": "2026-09-30",
+          "filed": "2026-11-12",
+          "form": "10-Q",
+          "fp": "Q3",
+          "fy": 2026,
+          "start": "",
+          "val": 2210000000.0
+        }
+      ],
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "taxonomy": "us-gaap",
+      "unit": "USD"
+    },
+    "cogs": {
+      "rows": [
+        {
+          "end": "2025-09-30",
+          "filed": "2026-11-12",
+          "form": "10-Q",
+          "fp": "Q3",
+          "fy": 2026,
+          "start": "2025-01-01",
+          "val": 3722000000.0
+        },
+        {
+          "end": "2025-09-30",
+          "filed": "2026-11-12",
+          "form": "10-Q",
+          "fp": "Q3",
+          "fy": 2026,
+          "start": "2025-07-01",
+          "val": 591000000.0
+        },
+        {
+          "end": "2026-09-30",
+          "filed": "2026-11-12",
+          "form": "10-Q",
+          "fp": "Q3",
+          "fy": 2026,
+          "start": "2026-01-01",
+          "val": 3638000000.0
+        },
+        {
+          "end": "2026-09-30",
+          "filed": "2026-11-12",
+          "form": "10-Q",
+          "fp": "Q3",
+          "fy": 2026,
+          "start": "2026-07-01",
+          "val": 592000000.0
+        }
+      ],
+      "tag": "CostOfGoodsAndServicesSold",
+      "taxonomy": "us-gaap",
+      "unit": "USD"
+    },
+    "dividends_per_share": {
+      "rows": [
+        {
+          "end": "2025-03-31",
+          "filed": "2026-11-12",
+          "form": "10-Q",
+          "fp": "Q3",
+          "fy": 2026,
+          "start": "2025-01-01",
+          "val": 0.17
+        },
+        {
+          "end": "2025-06-30",
+          "filed": "2026-11-12",
+          "form": "10-Q",
+          "fp": "Q3",
+          "fy": 2026,
+          "start": "2025-04-01",
+          "val": 0.17
+        },
+        {
+          "end": "2025-09-30",
+          "filed": "2026-11-12",
+          "form": "10-Q",
+          "fp": "Q3",
+          "fy": 2026,
+          "start": "2025-07-01",
+          "val": 0.18
+        },
+        {
+          "end": "2026-06-30",
+          "filed": "2026-11-12",
+          "form": "10-Q",
+          "fp": "Q3",
+          "fy": 2026,
+          "start": "2026-04-01",
+          "val": 0.18
+        },
+        {
+          "end": "2026-09-30",
+          "filed": "2026-11-12",
+          "form": "10-Q",
+          "fp": "Q3",
+          "fy": 2026,
+          "start": "2026-07-01",
+          "val": 0.18
+        }
+      ],
+      "tag": "CommonStockDividendsPerShareDeclared",
+      "taxonomy": "us-gaap",
+      "unit": "USD/shares"
+    },
+    "eps_basic": {
+      "rows": [
+        {
+          "end": "2025-09-30",
+          "filed": "2026-11-12",
+          "form": "10-Q",
+          "fp": "Q3",
+          "fy": 2026,
+          "start": "2025-01-01",
+          "val": 2.41
+        },
+        {
+          "end": "2025-09-30",
+          "filed": "2026-11-12",
+          "form": "10-Q",
+          "fp": "Q3",
+          "fy": 2026,
+          "start": "2025-07-01",
+          "val": -0.47
+        },
+        {
+          "end": "2026-09-30",
+          "filed": "2026-11-12",
+          "form": "10-Q",
+          "fp": "Q3",
+          "fy": 2026,
+          "start": "2026-01-01",
+          "val": 1.96
+        },
+        {
+          "end": "2026-09-30",
+          "filed": "2026-11-12",
+          "form": "10-Q",
+          "fp": "Q3",
+          "fy": 2026,
+          "start": "2026-07-01",
+          "val": -0.85
+        }
+      ],
+      "tag": "EarningsPerShareBasic",
+      "taxonomy": "us-gaap",
+      "unit": "USD/shares"
+    },
+    "eps_diluted": {
+      "rows": [
+        {
+          "end": "2025-09-30",
+          "filed": "2026-11-12",
+          "form": "10-Q",
+          "fp": "Q3",
+          "fy": 2026,
+          "start": "2025-01-01",
+          "val": 2.41
+        },
+        {
+          "end": "2025-09-30",
+          "filed": "2026-11-12",
+          "form": "10-Q",
+          "fp": "Q3",
+          "fy": 2026,
+          "start": "2025-07-01",
+          "val": -0.47
+        },
+        {
+          "end": "2026-09-30",
+          "filed": "2026-11-12",
+          "form": "10-Q",
+          "fp": "Q3",
+          "fy": 2026,
+          "start": "2026-01-01",
+          "val": 1.96
+        },
+        {
+          "end": "2026-09-30",
+          "filed": "2026-11-12",
+          "form": "10-Q",
+          "fp": "Q3",
+          "fy": 2026,
+          "start": "2026-07-01",
+          "val": -0.85
+        }
+      ],
+      "tag": "EarningsPerShareDiluted",
+      "taxonomy": "us-gaap",
+      "unit": "USD/shares"
+    },
+    "goodwill": {
+      "rows": [
+        {
+          "end": "2025-09-30",
+          "filed": "2026-11-12",
+          "form": "10-Q",
+          "fp": "Q3",
+          "fy": 2026,
+          "start": "",
+          "val": 5300000000.0
+        },
+        {
+          "end": "2025-12-31",
+          "filed": "2026-11-12",
+          "form": "10-Q",
+          "fp": "Q3",
+          "fy": 2026,
+          "start": "",
+          "val": 5312000000.0
+        },
+        {
+          "end": "2026-09-30",
+          "filed": "2026-11-12",
+          "form": "10-Q",
+          "fp": "Q3",
+          "fy": 2026,
+          "start": "",
+          "val": 5264000000.0
+        }
+      ],
+      "tag": "Goodwill",
+      "taxonomy": "us-gaap",
+      "unit": "USD"
+    },
+    "intangible_assets": {
+      "rows": [
+        {
+          "end": "2025-09-30",
+          "filed": "2026-11-12",
+          "form": "10-Q",
+          "fp": "Q3",
+          "fy": 2026,
+          "start": "",
+          "val": 7349000000.0
+        },
+        {
+          "end": "2025-12-31",
+          "filed": "2026-11-12",
+          "form": "10-Q",
+          "fp": "Q3",
+          "fy": 2026,
+          "start": "",
+          "val": 7265000000.0
+        },
+        {
+          "end": "2026-09-30",
+          "filed": "2026-11-12",
+          "form": "10-Q",
+          "fp": "Q3",
+          "fy": 2026,
+          "start": "",
+          "val": 6867000000.0
+        }
+      ],
+      "tag": "IntangibleAssetsNetExcludingGoodwill",
+      "taxonomy": "us-gaap",
+      "unit": "USD"
+    },
+    "liabilities_current": {
+      "rows": [
+        {
+          "end": "2025-09-30",
+          "filed": "2026-11-12",
+          "form": "10-Q",
+          "fp": "Q3",
+          "fy": 2026,
+          "start": "",
+          "val": 3293000000.0
+        },
+        {
+          "end": "2025-12-31",
+          "filed": "2026-11-12",
+          "form": "10-Q",
+          "fp": "Q3",
+          "fy": 2026,
+          "start": "",
+          "val": 7249000000.0
+        },
+        {
+          "end": "2026-09-30",
+          "filed": "2026-11-12",
+          "form": "10-Q",
+          "fp": "Q3",
+          "fy": 2026,
+          "start": "",
+          "val": 6481000000.0
+        }
+      ],
+      "tag": "LiabilitiesCurrent",
+      "taxonomy": "us-gaap",
+      "unit": "USD"
+    },
+    "long_term_debt": {
+      "rows": [
+        {
+          "end": "2025-09-30",
+          "filed": "2026-11-12",
+          "form": "10-Q",
+          "fp": "Q3",
+          "fy": 2026,
+          "start": "",
+          "val": 0.0
+        },
+        {
+          "end": "2025-12-31",
+          "filed": "2026-11-12",
+          "form": "10-Q",
+          "fp": "Q3",
+          "fy": 2026,
+          "start": "",
+          "val": 0.0
+        },
+        {
+          "end": "2026-09-30",
+          "filed": "2026-11-12",
+          "form": "10-Q",
+          "fp": "Q3",
+          "fy": 2026,
+          "start": "",
+          "val": 1086000000.0
+        }
+      ],
+      "tag": "LongTermDebt",
+      "taxonomy": "us-gaap",
+      "unit": "USD"
+    },
+    "net_income": {
+      "rows": [
+        {
+          "end": "2025-09-30",
+          "filed": "2026-11-12",
+          "form": "10-Q",
+          "fp": "Q3",
+          "fy": 2026,
+          "start": "2025-01-01",
+          "val": 1184000000.0
+        },
+        {
+          "end": "2025-09-30",
+          "filed": "2026-11-12",
+          "form": "10-Q",
+          "fp": "Q3",
+          "fy": 2026,
+          "start": "2025-07-01",
+          "val": -368000000.0
+        },
+        {
+          "end": "2026-09-30",
+          "filed": "2026-11-12",
+          "form": "10-Q",
+          "fp": "Q3",
+          "fy": 2026,
+          "start": "2026-01-01",
+          "val": 1049000000.0
+        },
+        {
+          "end": "2026-09-30",
+          "filed": "2026-11-12",
+          "form": "10-Q",
+          "fp": "Q3",
+          "fy": 2026,
+          "start": "2026-07-01",
+          "val": -475000000.0
+        }
+      ],
+      "tag": "NetIncomeLoss",
+      "taxonomy": "us-gaap",
+      "unit": "USD"
+    },
+    "operating_cash_flow": {
+      "rows": [
+        {
+          "end": "2025-09-30",
+          "filed": "2026-11-12",
+          "form": "10-Q",
+          "fp": "Q3",
+          "fy": 2026,
+          "start": "2025-01-01",
+          "val": -1450000000.0
+        },
+        {
+          "end": "2026-09-30",
+          "filed": "2026-11-12",
+          "form": "10-Q",
+          "fp": "Q3",
+          "fy": 2026,
+          "start": "2026-01-01",
+          "val": -2787000000.0
+        }
+      ],
+      "tag": "NetCashProvidedByUsedInOperatingActivities",
+      "taxonomy": "us-gaap",
+      "unit": "USD"
+    },
+    "revenue": {
+      "rows": [
+        {
+          "end": "2025-09-30",
+          "filed": "2026-11-12",
+          "form": "10-Q",
+          "fp": "Q3",
+          "fy": 2026,
+          "start": "2025-01-01",
+          "val": 8161000000.0
+        },
+        {
+          "end": "2025-09-30",
+          "filed": "2026-11-12",
+          "form": "10-Q",
+          "fp": "Q3",
+          "fy": 2026,
+          "start": "2025-07-01",
+          "val": 917000000.0
+        },
+        {
+          "end": "2026-09-30",
+          "filed": "2026-11-12",
+          "form": "10-Q",
+          "fp": "Q3",
+          "fy": 2026,
+          "start": "2026-01-01",
+          "val": 8460000000.0
+        },
+        {
+          "end": "2026-09-30",
+          "filed": "2026-11-12",
+          "form": "10-Q",
+          "fp": "Q3",
+          "fy": 2026,
+          "start": "2026-07-01",
+          "val": 905000000.0
+        }
+      ],
+      "tag": "Revenues",
+      "taxonomy": "us-gaap",
+      "unit": "USD"
+    },
+    "rnd": {
+      "rows": [
+        {
+          "end": "2025-09-30",
+          "filed": "2026-11-12",
+          "form": "10-Q",
+          "fp": "Q3",
+          "fy": 2026,
+          "start": "2025-01-01",
+          "val": 733000000.0
+        },
+        {
+          "end": "2025-09-30",
+          "filed": "2026-11-12",
+          "form": "10-Q",
+          "fp": "Q3",
+          "fy": 2026,
+          "start": "2025-07-01",
+          "val": 238000000.0
+        },
+        {
+          "end": "2026-09-30",
+          "filed": "2026-11-12",
+          "form": "10-Q",
+          "fp": "Q3",
+          "fy": 2026,
+          "start": "2026-01-01",
+          "val": 781000000.0
+        },
+        {
+          "end": "2026-09-30",
+          "filed": "2026-11-12",
+          "form": "10-Q",
+          "fp": "Q3",
+          "fy": 2026,
+          "start": "2026-07-01",
+          "val": 268000000.0
+        }
+      ],
+      "tag": "ResearchAndDevelopmentExpense",
+      "taxonomy": "us-gaap",
+      "unit": "USD"
+    },
+    "sga": {
+      "rows": [
+        {
+          "end": "2025-09-30",
+          "filed": "2026-11-12",
+          "form": "10-Q",
+          "fp": "Q3",
+          "fy": 2026,
+          "start": "2025-01-01",
+          "val": 1645000000.0
+        },
+        {
+          "end": "2025-09-30",
+          "filed": "2026-11-12",
+          "form": "10-Q",
+          "fp": "Q3",
+          "fy": 2026,
+          "start": "2025-07-01",
+          "val": 391000000.0
+        },
+        {
+          "end": "2026-09-30",
+          "filed": "2026-11-12",
+          "form": "10-Q",
+          "fp": "Q3",
+          "fy": 2026,
+          "start": "2026-01-01",
+          "val": 1759000000.0
+        },
+        {
+          "end": "2026-09-30",
+          "filed": "2026-11-12",
+          "form": "10-Q",
+          "fp": "Q3",
+          "fy": 2026,
+          "start": "2026-07-01",
+          "val": 420000000.0
+        }
+      ],
+      "tag": "SellingGeneralAndAdministrativeExpense",
+      "taxonomy": "us-gaap",
+      "unit": "USD"
+    },
+    "shares_outstanding": {
+      "rows": [
+        {
+          "end": "2026-11-05",
+          "filed": "2026-11-12",
+          "form": "10-Q",
+          "fp": "Q3",
+          "fy": 2026,
+          "start": "",
+          "val": 667303030.0
+        }
+      ],
+      "tag": "EntityCommonStockSharesOutstanding",
+      "taxonomy": "dei",
+      "unit": "shares"
+    },
+    "stockholders_equity": {
+      "rows": [
+        {
+          "end": "2024-12-31",
+          "filed": "2026-11-12",
+          "form": "10-Q",
+          "fp": "Q3",
+          "fy": 2026,
+          "start": "",
+          "val": 14327000000.0
+        },
+        {
+          "end": "2025-03-31",
+          "filed": "2026-11-12",
+          "form": "10-Q",
+          "fp": "Q3",
+          "fy": 2026,
+          "start": "",
+          "val": 15821000000.0
+        },
+        {
+          "end": "2025-06-30",
+          "filed": "2026-11-12",
+          "form": "10-Q",
+          "fp": "Q3",
+          "fy": 2026,
+          "start": "",
+          "val": 17631000000.0
+        },
+        {
+          "end": "2025-09-30",
+          "filed": "2026-11-12",
+          "form": "10-Q",
+          "fp": "Q3",
+          "fy": 2026,
+          "start": "",
+          "val": 17529000000.0
+        },
+        {
+          "end": "2025-12-31",
+          "filed": "2026-11-12",
+          "form": "10-Q",
+          "fp": "Q3",
+          "fy": 2026,
+          "start": "",
+          "val": 13238000000.0
+        },
+        {
+          "end": "2026-03-31",
+          "filed": "2026-11-12",
+          "form": "10-Q",
+          "fp": "Q3",
+          "fy": 2026,
+          "start": "",
+          "val": 15435000000.0
+        },
+        {
+          "end": "2026-06-30",
+          "filed": "2026-11-12",
+          "form": "10-Q",
+          "fp": "Q3",
+          "fy": 2026,
+          "start": "",
+          "val": 17150000000.0
+        },
+        {
+          "end": "2026-09-30",
+          "filed": "2026-11-12",
+          "form": "10-Q",
+          "fp": "Q3",
+          "fy": 2026,
+          "start": "",
+          "val": 14717000000.0
+        }
+      ],
+      "tag": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+      "taxonomy": "us-gaap",
+      "unit": "USD"
+    }
+  },
+  "entity_name": "Vylor Inc.",
+  "fetched_at": "2026-12-28T16:18:49+00:00",
+  "schema": 5,
+  "source": "SEC EDGAR XBRL companyconcept",
+  "symbol": "VYLR"
+}

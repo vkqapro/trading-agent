@@ -268,7 +268,9 @@ def format_company_name(value: Any) -> str:
         elif bare.isalpha() and len(bare) <= 3:
             display = bare
         elif any(not char.isalnum() for char in bare):
-            display = bare
+            # Hyphenated names (e.g. KIMBERLY-CLARK): title-case each alphabetic
+            # segment so the whole name reads consistently, not just the suffixes.
+            display = "-".join(segment.title() if segment.isalpha() else segment for segment in bare.split("-"))
         else:
             display = bare.title()
         display_words.append(display + punctuation)
@@ -314,7 +316,7 @@ def annotate_stock_sector_rows(
 
 _PERIOD_DAYS = {"7D": 7, "14D": 14, "21D": 21, "30D": 30}
 _PERIOD_MONTHS = {"3M": 3, "6M": 6, "9M": 9, "1Y": 12, "2Y": 24}
-_VALID_PERIODS = {"1D", "CUSTOM", *_PERIOD_DAYS, *_PERIOD_MONTHS}
+_VALID_PERIODS = {"1D", "CUSTOM", "MTD", "YTD", *_PERIOD_DAYS, *_PERIOD_MONTHS}
 
 
 def _bar_date(value: Any) -> date | None:
@@ -397,11 +399,18 @@ def calculate_daily_period_change(
         if selected == "1D":
             reference = series[-2] if len(series) >= 2 else None
         else:
-            target = (
-                finish[0] - timedelta(days=_PERIOD_DAYS[selected])
-                if selected in _PERIOD_DAYS
-                else _shift_months(finish[0], _PERIOD_MONTHS[selected])
-            )
+            if selected == "MTD":
+                # Baseline = prior month's last close: anchor on the day
+                # before the month starts so a same-month bar can't win.
+                target = date(finish[0].year, finish[0].month, 1) - timedelta(days=1)
+            elif selected == "YTD":
+                target = date(finish[0].year, 1, 1) - timedelta(days=1)
+            else:
+                target = (
+                    finish[0] - timedelta(days=_PERIOD_DAYS[selected])
+                    if selected in _PERIOD_DAYS
+                    else _shift_months(finish[0], _PERIOD_MONTHS[selected])
+                )
             candidates = [(day, close) for day, close in series if day <= target]
             reference = candidates[-1] if candidates else None
 
@@ -495,6 +504,7 @@ _TICKER_INDEX_MONTHS = {"1M": 1, "6M": 6, "1Y": 12, "5Y": 60}
 
 def build_ticker_index_history(
     bars_by_symbol: dict[str, list[dict[str, Any]]] | None = None,
+    weights: dict[str, float] | None = None,
 ) -> dict[str, Any]:
     """Build a base-100, equal-weighted daily index from consecutive saved closes.
 
@@ -502,8 +512,21 @@ def build_ticker_index_history(
     observed market date and the current date. This prevents a stale/missing bar
     from being treated as a one-day return. The result is a local-universe proxy,
     not an official S&P 500 quote or constituent-weighted calculation.
+
+    ``weights`` (symbol -> positive weight, e.g. market caps) switches the daily
+    step to a weighted mean of returns; days without any weighted contributor
+    fall back to the equal-weighted mean.
     """
     source = bars_by_symbol or {}
+    weight_map: dict[str, float] = {}
+    for raw_symbol, raw_weight in (weights or {}).items():
+        symbol = str(raw_symbol or "").strip().upper()
+        try:
+            value = float(raw_weight)
+        except (TypeError, ValueError):
+            continue
+        if symbol and isfinite(value) and value > 0:
+            weight_map[symbol] = value
     symbols: set[str] = set()
     dated_by_symbol: dict[str, list[tuple[date, float]]] = {}
     all_dates: set[date] = set()
@@ -534,7 +557,7 @@ def build_ticker_index_history(
 
     ordered_dates = sorted(all_dates)
     date_positions = {day: position for position, day in enumerate(ordered_dates)}
-    returns_by_date: dict[date, list[float]] = defaultdict(list)
+    returns_by_date: dict[date, list[tuple[str, float]]] = defaultdict(list)
     contributing_symbols: set[str] = set()
     for symbol, series in dated_by_symbol.items():
         for (previous_day, previous_close), (day, close) in zip(series, series[1:]):
@@ -543,7 +566,7 @@ def build_ticker_index_history(
             daily_return = close / previous_close - 1.0
             if not isfinite(daily_return):
                 continue
-            returns_by_date[day].append(daily_return)
+            returns_by_date[day].append((symbol, daily_return))
             contributing_symbols.add(symbol)
 
     points: list[dict[str, Any]] = []
@@ -559,15 +582,27 @@ def build_ticker_index_history(
             "coverage": 0,
         })
         for day in sorted(returns_by_date):
-            daily_returns = returns_by_date[day]
-            if not daily_returns:
+            pairs = returns_by_date[day]
+            if not pairs:
                 continue
+            daily_returns = [value for _, value in pairs]
             mean_return = sum(daily_returns) / len(daily_returns)
-            index_value *= 1.0 + mean_return
+            step = mean_return
+            if weight_map:
+                weight_sum = 0.0
+                weighted = 0.0
+                for symbol, value in pairs:
+                    weight = weight_map.get(symbol)
+                    if weight:
+                        weight_sum += weight
+                        weighted += weight * value
+                if weight_sum > 0:
+                    step = weighted / weight_sum
+            index_value *= 1.0 + step
             points.append({
                 "date": day.isoformat(),
                 "index_value": index_value,
-                "day_change_pct": mean_return * 100.0,
+                "day_change_pct": step * 100.0,
                 "advancers": sum(value > 1e-12 for value in daily_returns),
                 "decliners": sum(value < -1e-12 for value in daily_returns),
                 "unchanged": sum(abs(value) <= 1e-12 for value in daily_returns),
@@ -582,10 +617,82 @@ def build_ticker_index_history(
         },
         "as_of": points[-1]["date"] if points else None,
         "basis": (
+            "Cap-weighted mean of daily returns from locally saved ticker closes "
+            "(equal-weighted fallback on days without cap references); rebased to 100 "
+            "at the first saved-bar date. Local proxy, not an official index quote."
+            if weight_map else
             "Equal-weighted mean of daily returns from locally saved ticker closes; "
             "rebased to 100 at the first saved-bar date. Available-ticker proxy, "
-            "not an official S&P 500 quote or constituent-weighted index."
+            "not an official S&P 500 quote or constituent-weighted calculation."
         ),
+    }
+
+
+def build_daily_breadth(
+    bars_by_symbol: dict[str, list[dict[str, Any]]] | None,
+) -> dict[str, dict[str, int]]:
+    """Per-date advancers/decliners across symbols over consecutive saved dates.
+
+    Mirrors the contribution rule of :func:`build_ticker_index_history`: a
+    symbol contributes to a date only when its close exists on that date and
+    the immediately preceding observed market date. Used to attach universe
+    breadth to the real-index chart without rebuilding the equal-weighted index.
+    """
+    dated_by_symbol: dict[str, list[tuple[date, float]]] = {}
+    all_dates: set[date] = set()
+    for raw_symbol, bars in (bars_by_symbol or {}).items():
+        symbol = str(raw_symbol or "").strip().upper()
+        if not symbol:
+            continue
+        dated: dict[date, float] = {}
+        for row in bars or []:
+            if not isinstance(row, dict):
+                continue
+            day = _bar_date(row.get("date"))
+            raw_close = row.get("close")
+            if raw_close is None:
+                continue
+            try:
+                close = float(raw_close)
+            except (TypeError, ValueError):
+                continue
+            if day is not None and isfinite(close) and close > 0:
+                dated[day] = close
+        if dated:
+            series = sorted(dated.items())
+            dated_by_symbol[symbol] = series
+            all_dates.update(dated)
+
+    ordered_dates = sorted(all_dates)
+    date_positions = {day: position for position, day in enumerate(ordered_dates)}
+    advancers: dict[date, int] = defaultdict(int)
+    decliners: dict[date, int] = defaultdict(int)
+    unchanged: dict[date, int] = defaultdict(int)
+    coverage: dict[date, int] = defaultdict(int)
+    for series in dated_by_symbol.values():
+        for (previous_day, previous_close), (day, close) in zip(series, series[1:]):
+            if date_positions[day] != date_positions[previous_day] + 1:
+                continue
+            daily_return = close / previous_close - 1.0
+            if not isfinite(daily_return):
+                continue
+            coverage[day] += 1
+            if daily_return > 1e-12:
+                advancers[day] += 1
+            elif daily_return < -1e-12:
+                decliners[day] += 1
+            else:
+                unchanged[day] += 1
+
+    return {
+        day.isoformat(): {
+            "advancers": advancers[day],
+            "decliners": decliners[day],
+            "unchanged": unchanged[day],
+            "coverage": coverage[day],
+        }
+        for day in ordered_dates
+        if coverage[day]
     }
 
 

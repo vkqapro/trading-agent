@@ -1,0 +1,42 @@
+{
+  "cik": "0000320193",
+  "concepts": {
+    "net_income": {
+      "rows": [
+        {
+          "end": "2023-09-30",
+          "filed": "2024-01-01",
+          "form": "10-K",
+          "fp": "FY",
+          "fy": 2023,
+          "start": "",
+          "val": 100.0
+        }
+      ],
+      "tag": "NetIncomeLoss",
+      "taxonomy": "us-gaap",
+      "unit": "USD"
+    },
+    "revenue": {
+      "rows": [
+        {
+          "end": "2023-09-30",
+          "filed": "2024-01-01",
+          "form": "10-K",
+          "fp": "FY",
+          "fy": 2023,
+          "start": "",
+          "val": 100.0
+        }
+      ],
+      "tag": "Revenues",
+      "taxonomy": "us-gaap",
+      "unit": "USD"
+    }
+  },
+  "entity_name": "Apple Inc.",
+  "fetched_at": "2026-12-26T19:03:21+00:00",
+  "schema": 5,
+  "source": "SEC EDGAR XBRL companyconcept",
+  "symbol": "AAPL"
+}

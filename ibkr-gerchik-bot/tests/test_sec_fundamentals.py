@@ -1,6 +1,8 @@
 """SEC EDGAR XBRL fundamentals: cache, fallback chains, dedupe and derived views."""
 import json
+import urllib.error
 from datetime import datetime, timedelta, timezone
+from email.message import Message
 
 import pytest
 from fastapi.testclient import TestClient
@@ -54,6 +56,47 @@ def test_load_cik_map_caches_and_resolves(router):
     assert cached_entry is not None
     assert cached_entry["cik"] == "0000320193"
     assert sf.resolve_cik("NOPE") is None
+
+
+def test_resolve_cik_maps_ibkr_safe_share_class_aliases(monkeypatch):
+    monkeypatch.setattr(
+        sf,
+        "load_cik_map",
+        lambda refresh=False: {
+            "BRK-B": {"cik": "0001067983", "title": "BERKSHIRE HATHAWAY INC"},
+            "BF-B": {"cik": "0000014693", "title": "BROWN FORMAN CORP"},
+        },
+    )
+    brkb = sf.resolve_cik("BRKB")
+    bfb = sf.resolve_cik("BFB")
+    assert brkb is not None and brkb["cik"] == "0001067983"
+    assert bfb is not None and bfb["cik"] == "0000014693"
+
+
+def test_get_json_retries_sec_rate_limit(monkeypatch):
+    calls = {"count": 0}
+
+    class Response:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *_args):
+            return False
+
+        def read(self):
+            return b'{"ok": true}'
+
+    def fake_urlopen(request, timeout=30.0):
+        calls["count"] += 1
+        if calls["count"] == 1:
+            raise urllib.error.HTTPError(request.full_url, 429, "rate limited", Message(), None)
+        return Response()
+
+    monkeypatch.setattr(sf, "SEC_RETRY_ATTEMPTS", 2)
+    monkeypatch.setattr(sf, "SEC_RETRY_BACKOFF_SECONDS", 0)
+    monkeypatch.setattr(sf.urllib.request, "urlopen", fake_urlopen)
+    assert sf._get_json("https://example.test/data") == {"ok": True}
+    assert calls["count"] == 2
 
 
 def test_fetch_concept_falls_back_and_dedupes(router):
@@ -397,3 +440,80 @@ def test_fundamentals_endpoint(monkeypatch):
     assert body["ratios"]["market_cap"] == pytest.approx(200.0 * 15.1)
     assert body["source"] == "SEC EDGAR XBRL companyconcept"
     assert client.get("/api/fundamentals/aapl!").status_code == 400
+
+
+def test_fiscal_q_and_y_acn_august_fiscal_year():
+    # Accenture FY ends Aug 31: the Aug-end period is Q4 of the ending year,
+    # the Nov-end period is Q1 of the NEXT fiscal year. The old label
+    # (EDGAR fp + calendar year of the period end) collapsed both onto
+    # "Q1 <year>" and never showed a Q4.
+    assert sf._fiscal_q_and_y("2024-08-31", 8) == (4, 2024)
+    assert sf._fiscal_q_and_y("2024-11-30", 8) == (1, 2025)
+    assert sf._fiscal_q_and_y("2025-02-28", 8) == (2, 2025)
+    assert sf._fiscal_q_and_y("2025-05-31", 8) == (3, 2025)
+    assert sf._fiscal_q_and_y("2026-11-30", 8) == (1, 2027)
+
+
+def test_fiscal_q_and_y_other_fiscal_calendars():
+    # December year-end: fiscal quarter == calendar quarter.
+    assert sf._fiscal_q_and_y("2024-12-31", 12) == (4, 2024)
+    assert sf._fiscal_q_and_y("2025-03-31", 12) == (1, 2025)
+    # Apple: FY ends late September; a Dec-end period is next FY's Q1.
+    assert sf._fiscal_q_and_y("2024-09-28", 9) == (4, 2024)
+    assert sf._fiscal_q_and_y("2024-12-28", 9) == (1, 2025)
+    # NVDA/WMT: FY ends late January; an Apr-end period is next FY's Q1.
+    assert sf._fiscal_q_and_y("2025-01-26", 1) == (4, 2025)
+    assert sf._fiscal_q_and_y("2025-04-27", 1) == (1, 2026)
+    assert sf._fiscal_q_and_y("not-a-date", 8) == (None, None)
+
+
+def test_build_view_fiscal_quarters_for_august_fiscal_year():
+    """ACN-shaped payload: the Aug-31 balance-sheet comparative column inside
+    the next year's 10-Qs carries EDGAR fp=Q1, and the 10-K files a Jun-Aug
+    Q4 revenue stub. The quarterly slots must still label Q4/<FY-end year>
+    and the Nov-end Q1 must carry the NEXT fiscal year."""
+
+    def q_row(end: str, start: str, val: float, fp: str, fy: int, filed: str) -> dict:
+        return _row(end, val, form="10-Q", fp=fp, filed=filed, fy=fy, start=start)
+
+    concepts = {
+        "revenue": {
+            "taxonomy": "us-gaap", "tag": "Revenues", "unit": "USD",
+            "rows": [
+                _row("2024-08-31", 64.9, start="2023-09-01", filed="2024-10-16", fy=2024),
+                _row("2024-08-31", 16.4, start="2024-06-01", filed="2025-10-10", fy=2025),
+                q_row("2024-11-30", "2024-09-01", 17.7, "Q1", 2026, "2025-12-18"),
+                q_row("2025-02-28", "2024-12-01", 16.7, "Q2", 2026, "2026-03-19"),
+                q_row("2025-05-31", "2025-03-01", 17.7, "Q3", 2026, "2026-06-18"),
+            ],
+        },
+        "assets": {
+            "taxonomy": "us-gaap", "tag": "Assets", "unit": "USD",
+            "rows": [
+                # Prior-fiscal-year-end comparative column: instant row from a
+                # 10-Q, tagged with the filing's fp=Q1 (the mislabel source).
+                _row("2024-08-31", 55.9, form="10-Q", fp="Q1", filed="2024-12-19", fy=2025),
+            ],
+        },
+    }
+    payload = {
+        "symbol": "ACN", "cik": "0001467373", "entity_name": "Accenture plc",
+        "fetched_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "source": "SEC EDGAR XBRL companyconcept",
+        "concepts": concepts,
+    }
+    view = sf.build_view(payload)
+    by_end = {row["fy_end"]: row for row in view["quarters"]}
+    # Aug-31 slot exists (comparative column) and gets the 10-K Q4 stub revenue.
+    assert by_end["2024-08-31"]["revenue"] == pytest.approx(16.4)
+    assert by_end["2024-08-31"]["fq"] == 4
+    assert by_end["2024-08-31"]["fy"] == 2024
+    # Nov-end Q1 belongs to fiscal 2025, not calendar 2024.
+    assert by_end["2024-11-30"]["fq"] == 1
+    assert by_end["2024-11-30"]["fy"] == 2025
+    assert by_end["2025-02-28"]["fq"] == 2
+    assert by_end["2025-02-28"]["fy"] == 2025
+    assert by_end["2025-05-31"]["fq"] == 3
+    assert by_end["2025-05-31"]["fy"] == 2025
+    # Fiscal-year-end month inferred from the 10-K end dates.
+    assert sf._fy_end_month(view["years"]) == 8

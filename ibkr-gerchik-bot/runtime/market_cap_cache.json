@@ -1,0 +1,1451 @@
+{
+  "as_of": "2026-12-24",
+  "schema_version": 1,
+  "source": "SEC diluted shares (datahub PDDL) x IBKR saved closes",
+  "symbols": {
+    "A": {
+      "market_cap": 52454050000.0
+    },
+    "AAPL": {
+      "market_cap": 5088368175020.0
+    },
+    "ABBV": {
+      "market_cap": 518815260000.0
+    },
+    "ABNB": {
+      "market_cap": 115018260000.0
+    },
+    "ABT": {
+      "market_cap": 188836440000.0
+    },
+    "ACGL": {
+      "market_cap": 38837988000.0
+    },
+    "ACN": {
+      "market_cap": 139406457522.08
+    },
+    "ADBE": {
+      "market_cap": 89371100000.0
+    },
+    "ADI": {
+      "market_cap": 175797669320.0
+    },
+    "ADM": {
+      "market_cap": 29954760000.0
+    },
+    "ADP": {
+      "market_cap": 128084047000.0
+    },
+    "ADSK": {
+      "market_cap": 47014050000.0
+    },
+    "AEE": {
+      "market_cap": 29868506000.0
+    },
+    "AEP": {
+      "market_cap": 68113302531.45
+    },
+    "AFL": {
+      "market_cap": 62206311400.0
+    },
+    "AIG": {
+      "market_cap": 44162199570.84
+    },
+    "AIZ": {
+      "market_cap": 15602373471.09
+    },
+    "AKAM": {
+      "market_cap": 17435457570.0
+    },
+    "ALB": {
+      "market_cap": 9731989440.0
+    },
+    "ALGN": {
+      "market_cap": 10687131240.0
+    },
+    "ALL": {
+      "market_cap": 70586517000.0
+    },
+    "ALLE": {
+      "market_cap": 15827016000.0
+    },
+    "AMAT": {
+      "market_cap": 237718480000.0
+    },
+    "AMCR": {
+      "market_cap": 19196682000.0
+    },
+    "AMD": {
+      "market_cap": 787079600000.0
+    },
+    "AME": {
+      "market_cap": 55837485550.0
+    },
+    "AMGN": {
+      "market_cap": 258230480000.0
+    },
+    "AMP": {
+      "market_cap": 47625036000.0
+    },
+    "AMT": {
+      "market_cap": 95762367530.0
+    },
+    "AMZN": {
+      "market_cap": 2968871670000.0
+    },
+    "ANET": {
+      "market_cap": 299202678000.0
+    },
+    "AON": {
+      "market_cap": 71382480000.0
+    },
+    "AOS": {
+      "market_cap": 8747630737.6
+    },
+    "APA": {
+      "market_cap": 15045690000.0
+    },
+    "APD": {
+      "market_cap": 66014064000.0
+    },
+    "APH": {
+      "market_cap": 100245425000.0
+    },
+    "APO": {
+      "market_cap": 69285734496.33
+    },
+    "APP": {
+      "market_cap": 172917130500.0
+    },
+    "APTV": {
+      "market_cap": 8295785000.0
+    },
+    "ATO": {
+      "market_cap": 28047933900.0
+    },
+    "AVGO": {
+      "market_cap": 1945289540000.0
+    },
+    "AVY": {
+      "market_cap": 13783932000.0
+    },
+    "AWK": {
+      "market_cap": 29989050000.0
+    },
+    "AXON": {
+      "market_cap": 36286456100.0
+    },
+    "AXP": {
+      "market_cap": 213435360000.0
+    },
+    "AZO": {
+      "market_cap": 51523586900.0
+    },
+    "BA": {
+      "market_cap": 123660306000.0
+    },
+    "BAC": {
+      "market_cap": 364458705000.0
+    },
+    "BALL": {
+      "market_cap": 17877466160.0
+    },
+    "BAX": {
+      "market_cap": 13558590000.0
+    },
+    "BBY": {
+      "market_cap": 19651065000.0
+    },
+    "BDX": {
+      "market_cap": 59461842990.0
+    },
+    "BE": {
+      "market_cap": 51066192840.0
+    },
+    "BEN": {
+      "market_cap": 16178406000.0
+    },
+    "BFB": {
+      "market_cap": 12951840750.0
+    },
+    "BG": {
+      "market_cap": 14617462001.4
+    },
+    "BIIB": {
+      "market_cap": 44781653000.0
+    },
+    "BKNG": {
+      "market_cap": 4993767000.0
+    },
+    "BLK": {
+      "market_cap": 183714392977.63
+    },
+    "BMY": {
+      "market_cap": 115264670000.0
+    },
+    "BNY": {
+      "market_cap": 101802624720.0
+    },
+    "BR": {
+      "market_cap": 23220930000.0
+    },
+    "BRO": {
+      "market_cap": 23224600000.0
+    },
+    "BSX": {
+      "market_cap": 70316225000.0
+    },
+    "BX": {
+      "market_cap": 90247568063.52
+    },
+    "BXP": {
+      "market_cap": 10143785650.0
+    },
+    "C": {
+      "market_cap": 210199282000.0
+    },
+    "CAH": {
+      "market_cap": 66087450000.0
+    },
+    "CARR": {
+      "market_cap": 43965152000.0
+    },
+    "CASY": {
+      "market_cap": 29218749905.69
+    },
+    "CAT": {
+      "market_cap": 278080794000.0
+    },
+    "CB": {
+      "market_cap": 145741311427.24
+    },
+    "CBOE": {
+      "market_cap": 39241187000.0
+    },
+    "CBRE": {
+      "market_cap": 42045065431.8
+    },
+    "CCI": {
+      "market_cap": 40155930000.0
+    },
+    "CCL": {
+      "market_cap": 42775020000.0
+    },
+    "CDNS": {
+      "market_cap": 76423501440.0
+    },
+    "CDW": {
+      "market_cap": 24842726000.0
+    },
+    "CEG": {
+      "market_cap": 88124100000.0
+    },
+    "CF": {
+      "market_cap": 17958784000.0
+    },
+    "CFG": {
+      "market_cap": 24430929677.52
+    },
+    "CHD": {
+      "market_cap": 27056225000.0
+    },
+    "CHRW": {
+      "market_cap": 17900889660.0
+    },
+    "CHTR": {
+      "market_cap": 25409575911.72
+    },
+    "CI": {
+      "market_cap": 71091311730.0
+    },
+    "CIEN": {
+      "market_cap": 39058498250.0
+    },
+    "CINF": {
+      "market_cap": 28472735000.0
+    },
+    "CL": {
+      "market_cap": 78117041000.0
+    },
+    "CLX": {
+      "market_cap": 13154536080.0
+    },
+    "CMCSA": {
+      "market_cap": 101478240000.0
+    },
+    "CME": {
+      "market_cap": 116005407600.0
+    },
+    "CMG": {
+      "market_cap": 49905036720.0
+    },
+    "CMI": {
+      "market_cap": 63319324000.0
+    },
+    "CMS": {
+      "market_cap": 21355950000.0
+    },
+    "CNC": {
+      "market_cap": 31732014600.0
+    },
+    "CNP": {
+      "market_cap": 26776746000.0
+    },
+    "COF": {
+      "market_cap": 93038644000.0
+    },
+    "COHR": {
+      "market_cap": 50292613800.0
+    },
+    "COIN": {
+      "market_cap": 29214899480.0
+    },
+    "COO": {
+      "market_cap": 11453673000.0
+    },
+    "COP": {
+      "market_cap": 170769483040.0
+    },
+    "COR": {
+      "market_cap": 70509015200.0
+    },
+    "COST": {
+      "market_cap": 467452762870.0
+    },
+    "CPAY": {
+      "market_cap": 33457659300.0
+    },
+    "CPRT": {
+      "market_cap": 32667200400.0
+    },
+    "CPT": {
+      "market_cap": 11034243840.0
+    },
+    "CRH": {
+      "market_cap": 59914500000.0
+    },
+    "CRL": {
+      "market_cap": 17856917920.0
+    },
+    "CRM": {
+      "market_cap": 149776520000.0
+    },
+    "CRWD": {
+      "market_cap": 65059552640.0
+    },
+    "CSCO": {
+      "market_cap": 531188010000.0
+    },
+    "CSGP": {
+      "market_cap": 13529712000.0
+    },
+    "CSX": {
+      "market_cap": 92732230000.0
+    },
+    "CTAS": {
+      "market_cap": 92742899040.0
+    },
+    "CTSH": {
+      "market_cap": 29652960000.0
+    },
+    "CVNA": {
+      "market_cap": 18087940050.0
+    },
+    "CVS": {
+      "market_cap": 102226530000.0
+    },
+    "CVX": {
+      "market_cap": 389258880000.0
+    },
+    "D": {
+      "market_cap": 57287994000.0
+    },
+    "DAL": {
+      "market_cap": 55099500000.0
+    },
+    "DASH": {
+      "market_cap": 77973915240.0
+    },
+    "DD": {
+      "market_cap": 63663904000.0
+    },
+    "DDOG": {
+      "market_cap": 71542193760.0
+    },
+    "DE": {
+      "market_cap": 173647792000.0
+    },
+    "DECK": {
+      "market_cap": 11135127850.0
+    },
+    "DELL": {
+      "market_cap": 252881640000.0
+    },
+    "DG": {
+      "market_cap": 30805761140.0
+    },
+    "DGX": {
+      "market_cap": 30646730000.0
+    },
+    "DHI": {
+      "market_cap": 37579842000.0
+    },
+    "DHR": {
+      "market_cap": 171498789000.0
+    },
+    "DIS": {
+      "market_cap": 239698930000.0
+    },
+    "DLR": {
+      "market_cap": 60745016500.0
+    },
+    "DLTR": {
+      "market_cap": 30390053000.0
+    },
+    "DOC": {
+      "market_cap": 14609963560.0
+    },
+    "DOV": {
+      "market_cap": 27030469630.0
+    },
+    "DOW": {
+      "market_cap": 18544296000.0
+    },
+    "DPZ": {
+      "market_cap": 12962715152.06
+    },
+    "DRI": {
+      "market_cap": 28477218000.0
+    },
+    "DTE": {
+      "market_cap": 28522530000.0
+    },
+    "DUK": {
+      "market_cap": 100341780000.0
+    },
+    "DVA": {
+      "market_cap": 12533925450.0
+    },
+    "DVN": {
+      "market_cap": 27592470000.0
+    },
+    "DXCM": {
+      "market_cap": 33096910000.0
+    },
+    "EBAY": {
+      "market_cap": 46116720000.0
+    },
+    "ECHO": {
+      "market_cap": 29590032210.0
+    },
+    "ECL": {
+      "market_cap": 87505064000.0
+    },
+    "ED": {
+      "market_cap": 42358883000.0
+    },
+    "EFX": {
+      "market_cap": 21489156000.0
+    },
+    "EG": {
+      "market_cap": 16775200000.0
+    },
+    "EIX": {
+      "market_cap": 25028240000.0
+    },
+    "EL": {
+      "market_cap": 37964736000.0
+    },
+    "ELV": {
+      "market_cap": 87039238000.0
+    },
+    "EME": {
+      "market_cap": 31154642349.03
+    },
+    "EMR": {
+      "market_cap": 92387180000.0
+    },
+    "EOG": {
+      "market_cap": 80655120000.0
+    },
+    "EQIX": {
+      "market_cap": 105282054080.0
+    },
+    "EQT": {
+      "market_cap": 30016203750.0
+    },
+    "ES": {
+      "market_cap": 26103238851.84
+    },
+    "ESS": {
+      "market_cap": 18167087383.9
+    },
+    "ETN": {
+      "market_cap": 131161536000.0
+    },
+    "ETR": {
+      "market_cap": 48044710579.32
+    },
+    "EVRG": {
+      "market_cap": 19767232000.0
+    },
+    "EW": {
+      "market_cap": 62165096000.0
+    },
+    "EXC": {
+      "market_cap": 44578600000.0
+    },
+    "EXE": {
+      "market_cap": 20705471800.0
+    },
+    "EXPD": {
+      "market_cap": 27646284590.0
+    },
+    "EXPE": {
+      "market_cap": 31122714840.0
+    },
+    "EXR": {
+      "market_cap": 33711773406.73
+    },
+    "F": {
+      "market_cap": 50732250000.0
+    },
+    "FANG": {
+      "market_cap": 50574371050.0
+    },
+    "FAST": {
+      "market_cap": 60312022315.72
+    },
+    "FCX": {
+      "market_cap": 73852740000.0
+    },
+    "FDS": {
+      "market_cap": 11365829280.0
+    },
+    "FDX": {
+      "market_cap": 74448500000.0
+    },
+    "FDXF": {
+      "market_cap": 18649284635.52
+    },
+    "FE": {
+      "market_cap": 26472400000.0
+    },
+    "FERG": {
+      "market_cap": 48184488000.0
+    },
+    "FFIV": {
+      "market_cap": 25957267000.0
+    },
+    "FICO": {
+      "market_cap": 14601287960.0
+    },
+    "FIS": {
+      "market_cap": 13130250000.0
+    },
+    "FISV": {
+      "market_cap": 27806850000.0
+    },
+    "FITB": {
+      "market_cap": 31789210003.12
+    },
+    "FIX": {
+      "market_cap": 42188569290.0
+    },
+    "FLEX": {
+      "market_cap": 32247180000.0
+    },
+    "FOX": {
+      "market_cap": 29048630000.0
+    },
+    "FOXA": {
+      "market_cap": 32543070000.0
+    },
+    "FRT": {
+      "market_cap": 9539112000.0
+    },
+    "FSLR": {
+      "market_cap": 16106891860.0
+    },
+    "FTNT": {
+      "market_cap": 154556244000.0
+    },
+    "FTV": {
+      "market_cap": 21765730000.0
+    },
+    "GD": {
+      "market_cap": 103881101000.0
+    },
+    "GDDY": {
+      "market_cap": 14787704360.0
+    },
+    "GE": {
+      "market_cap": 384608160000.0
+    },
+    "GEHC": {
+      "market_cap": 36470540000.0
+    },
+    "GEN": {
+      "market_cap": 20315580000.0
+    },
+    "GEV": {
+      "market_cap": 224592240000.0
+    },
+    "GILD": {
+      "market_cap": 204979150000.0
+    },
+    "GIS": {
+      "market_cap": 16631061000.0
+    },
+    "GL": {
+      "market_cap": 11791170856.96
+    },
+    "GLW": {
+      "market_cap": 93292810000.0
+    },
+    "GM": {
+      "market_cap": 89194910000.0
+    },
+    "GNRC": {
+      "market_cap": 14199513338.55
+    },
+    "GOOG": {
+      "market_cap": 3536916000000.0
+    },
+    "GOOGL": {
+      "market_cap": 3582289300000.0
+    },
+    "GPC": {
+      "market_cap": 16641767500.0
+    },
+    "GPN": {
+      "market_cap": 21860582640.0
+    },
+    "GRMN": {
+      "market_cap": 55318027360.0
+    },
+    "GS": {
+      "market_cap": 260174744000.0
+    },
+    "GWW": {
+      "market_cap": 68791680000.0
+    },
+    "HAL": {
+      "market_cap": 26451530000.0
+    },
+    "HAS": {
+      "market_cap": 15075706000.0
+    },
+    "HBAN": {
+      "market_cap": 20450721240.0
+    },
+    "HCA": {
+      "market_cap": 123452487650.0
+    },
+    "HD": {
+      "market_cap": 330738000000.0
+    },
+    "HIG": {
+      "market_cap": 37038720000.0
+    },
+    "HII": {
+      "market_cap": 12661674000.0
+    },
+    "HLT": {
+      "market_cap": 85032640000.0
+    },
+    "HON": {
+      "market_cap": 150723744000.0
+    },
+    "HOOD": {
+      "market_cap": 70415440677.44
+    },
+    "HPE": {
+      "market_cap": 73579400000.0
+    },
+    "HPQ": {
+      "market_cap": 30502440000.0
+    },
+    "HRL": {
+      "market_cap": 10319536990.0
+    },
+    "HSIC": {
+      "market_cap": 10532247810.28
+    },
+    "HST": {
+      "market_cap": 16651459000.0
+    },
+    "HUBB": {
+      "market_cap": 23797870000.0
+    },
+    "HUM": {
+      "market_cap": 52572600860.0
+    },
+    "HWM": {
+      "market_cap": 101435040000.0
+    },
+    "IBKR": {
+      "market_cap": 36782640577.02
+    },
+    "IBM": {
+      "market_cap": 269926562622.84
+    },
+    "ICE": {
+      "market_cap": 104581000000.0
+    },
+    "IDXX": {
+      "market_cap": 59321643500.0
+    },
+    "IEX": {
+      "market_cap": 17425926000.0
+    },
+    "IFF": {
+      "market_cap": 20175360000.0
+    },
+    "ILMN": {
+      "market_cap": 36309000000.0
+    },
+    "INCY": {
+      "market_cap": 23068458000.0
+    },
+    "INTC": {
+      "market_cap": 258527100000.0
+    },
+    "INTU": {
+      "market_cap": 78781570000.0
+    },
+    "INVH": {
+      "market_cap": 17346800131.74
+    },
+    "IP": {
+      "market_cap": 15221570000.0
+    },
+    "IQV": {
+      "market_cap": 48002245000.0
+    },
+    "IR": {
+      "market_cap": 34249410000.0
+    },
+    "IRM": {
+      "market_cap": 34415616960.0
+    },
+    "ISRG": {
+      "market_cap": 158964156000.0
+    },
+    "IT": {
+      "market_cap": 13249776250.0
+    },
+    "ITW": {
+      "market_cap": 82168453000.0
+    },
+    "IVZ": {
+      "market_cap": 12876500000.0
+    },
+    "J": {
+      "market_cap": 17477452950.0
+    },
+    "JBHT": {
+      "market_cap": 21913372160.0
+    },
+    "JBL": {
+      "market_cap": 32170486000.0
+    },
+    "JCI": {
+      "market_cap": 86988070000.0
+    },
+    "JKHY": {
+      "market_cap": 11440428400.0
+    },
+    "JNJ": {
+      "market_cap": 626202144000.0
+    },
+    "JPM": {
+      "market_cap": 866437250000.0
+    },
+    "KDP": {
+      "market_cap": 45531148000.0
+    },
+    "KEY": {
+      "market_cap": 20132250980.0
+    },
+    "KEYS": {
+      "market_cap": 53219990000.0
+    },
+    "KHC": {
+      "market_cap": 29164590000.0
+    },
+    "KIM": {
+      "market_cap": 16908986160.0
+    },
+    "KLAC": {
+      "market_cap": 182901133800.0
+    },
+    "KMB": {
+      "market_cap": 34436220000.0
+    },
+    "KMI": {
+      "market_cap": 75715380000.0
+    },
+    "KO": {
+      "market_cap": 405723910000.0
+    },
+    "KR": {
+      "market_cap": 45306350000.0
+    },
+    "L": {
+      "market_cap": 22239876000.0
+    },
+    "LDOS": {
+      "market_cap": 18151900000.0
+    },
+    "LH": {
+      "market_cap": 31950426000.0
+    },
+    "LHX": {
+      "market_cap": 51762900000.0
+    },
+    "LII": {
+      "market_cap": 12622932000.0
+    },
+    "LIN": {
+      "market_cap": 239993108750.0
+    },
+    "LITE": {
+      "market_cap": 47171818000.0
+    },
+    "LLY": {
+      "market_cap": 1213884133000.0
+    },
+    "LMT": {
+      "market_cap": 145888465000.0
+    },
+    "LNT": {
+      "market_cap": 18383718000.0
+    },
+    "LOW": {
+      "market_cap": 122864000000.0
+    },
+    "LRCX": {
+      "market_cap": 225800313100.0
+    },
+    "LULU": {
+      "market_cap": 11451960240.0
+    },
+    "LUV": {
+      "market_cap": 24356700000.0
+    },
+    "LVS": {
+      "market_cap": 25370730000.0
+    },
+    "LYV": {
+      "market_cap": 45789249250.0
+    },
+    "MA": {
+      "market_cap": 621053940000.0
+    },
+    "MAA": {
+      "market_cap": 14472587460.0
+    },
+    "MAR": {
+      "market_cap": 110383920000.0
+    },
+    "MAS": {
+      "market_cap": 16300200000.0
+    },
+    "MCHP": {
+      "market_cap": 36691960000.0
+    },
+    "MCK": {
+      "market_cap": 135623926000.0
+    },
+    "MCO": {
+      "market_cap": 87341450000.0
+    },
+    "MDLZ": {
+      "market_cap": 82929220000.0
+    },
+    "MDT": {
+      "market_cap": 121416306000.0
+    },
+    "MET": {
+      "market_cap": 62064794000.0
+    },
+    "META": {
+      "market_cap": 1896754860000.0
+    },
+    "MGM": {
+      "market_cap": 9222166500.0
+    },
+    "MKC": {
+      "market_cap": 12955446000.0
+    },
+    "MLM": {
+      "market_cap": 34301418000.0
+    },
+    "MMM": {
+      "market_cap": 101217687000.0
+    },
+    "MNST": {
+      "market_cap": 43827758520.0
+    },
+    "MO": {
+      "market_cap": 130297860000.0
+    },
+    "MPC": {
+      "market_cap": 112038840000.0
+    },
+    "MPWR": {
+      "market_cap": 69336458430.0
+    },
+    "MRK": {
+      "market_cap": 348122020000.0
+    },
+    "MRNA": {
+      "market_cap": 97584540000.0
+    },
+    "MRSH": {
+      "market_cap": 105859260000.0
+    },
+    "MRVL": {
+      "market_cap": 139682517000.0
+    },
+    "MS": {
+      "market_cap": 268506720000.0
+    },
+    "MSCI": {
+      "market_cap": 50123775800.0
+    },
+    "MSFT": {
+      "market_cap": 3477793390000.0
+    },
+    "MSI": {
+      "market_cap": 96110300000.0
+    },
+    "MTB": {
+      "market_cap": 30498987370.0
+    },
+    "MTD": {
+      "market_cap": 34987279224.16
+    },
+    "MU": {
+      "market_cap": 868897170000.0
+    },
+    "NCLH": {
+      "market_cap": 8814345637.95
+    },
+    "NDAQ": {
+      "market_cap": 66602379750.57
+    },
+    "NDSN": {
+      "market_cap": 18301766350.0
+    },
+    "NEE": {
+      "market_cap": 173826870000.0
+    },
+    "NEM": {
+      "market_cap": 120428520000.0
+    },
+    "NFLX": {
+      "market_cap": 284913974170.0
+    },
+    "NI": {
+      "market_cap": 20711925000.0
+    },
+    "NKE": {
+      "market_cap": 49302490000.0
+    },
+    "NOC": {
+      "market_cap": 83726112000.0
+    },
+    "NOW": {
+      "market_cap": 84007419660.0
+    },
+    "NRG": {
+      "market_cap": 21780550000.0
+    },
+    "NSC": {
+      "market_cap": 74900985000.0
+    },
+    "NTAP": {
+      "market_cap": 41442180000.0
+    },
+    "NTRS": {
+      "market_cap": 30094271023.5
+    },
+    "NUE": {
+      "market_cap": 63700560000.0
+    },
+    "NVDA": {
+      "market_cap": 3476820620000.0
+    },
+    "NVR": {
+      "market_cap": 14907277782.63
+    },
+    "NWS": {
+      "market_cap": 16986528000.0
+    },
+    "NWSA": {
+      "market_cap": 15004208000.0
+    },
+    "NXPI": {
+      "market_cap": 68038629120.0
+    },
+    "O": {
+      "market_cap": 54436456620.0
+    },
+    "ODFL": {
+      "market_cap": 36437175600.0
+    },
+    "OKE": {
+      "market_cap": 59397910000.0
+    },
+    "OKTA": {
+      "market_cap": 41320966300.0
+    },
+    "OMC": {
+      "market_cap": 18697125000.0
+    },
+    "ON": {
+      "market_cap": 28410082000.0
+    },
+    "ORCL": {
+      "market_cap": 349796560000.0
+    },
+    "ORLY": {
+      "market_cap": 76750256730.0
+    },
+    "OTIS": {
+      "market_cap": 28172166000.0
+    },
+    "OXY": {
+      "market_cap": 52545254000.0
+    },
+    "P": {
+      "market_cap": 48255544480.0
+    },
+    "PANW": {
+      "market_cap": 382725800000.0
+    },
+    "PAYX": {
+      "market_cap": 40651200000.0
+    },
+    "PCAR": {
+      "market_cap": 56646804000.0
+    },
+    "PCG": {
+      "market_cap": 33052020000.0
+    },
+    "PEG": {
+      "market_cap": 37865580000.0
+    },
+    "PEP": {
+      "market_cap": 194869890000.0
+    },
+    "PFE": {
+      "market_cap": 152594230000.0
+    },
+    "PFG": {
+      "market_cap": 22452636000.0
+    },
+    "PG": {
+      "market_cap": 427547025000.0
+    },
+    "PGR": {
+      "market_cap": 135533526000.0
+    },
+    "PH": {
+      "market_cap": 122425170000.0
+    },
+    "PHM": {
+      "market_cap": 22733250410.0
+    },
+    "PKG": {
+      "market_cap": 20866944000.0
+    },
+    "PLD": {
+      "market_cap": 127296929280.0
+    },
+    "PLTR": {
+      "market_cap": 533971407520.0
+    },
+    "PM": {
+      "market_cap": 287248460000.0
+    },
+    "PNC": {
+      "market_cap": 80388000000.0
+    },
+    "PNR": {
+      "market_cap": 11017335000.0
+    },
+    "PNW": {
+      "market_cap": 12169046670.0
+    },
+    "PODD": {
+      "market_cap": 10344395400.0
+    },
+    "PPG": {
+      "market_cap": 26566158000.0
+    },
+    "PPL": {
+      "market_cap": 24872424080.0
+    },
+    "PRU": {
+      "market_cap": 39366810000.0
+    },
+    "PSA": {
+      "market_cap": 57551616360.0
+    },
+    "PSX": {
+      "market_cap": 103159878930.0
+    },
+    "PTC": {
+      "market_cap": 22789109040.0
+    },
+    "PWR": {
+      "market_cap": 101039694350.0
+    },
+    "PYPL": {
+      "market_cap": 55340560000.0
+    },
+    "Q": {
+      "market_cap": 22589166000.0
+    },
+    "QCOM": {
+      "market_cap": 176894780000.0
+    },
+    "RCL": {
+      "market_cap": 84786560000.0
+    },
+    "RDDT": {
+      "market_cap": 23296986624.06
+    },
+    "REGN": {
+      "market_cap": 113976786000.0
+    },
+    "RF": {
+      "market_cap": 21996800000.0
+    },
+    "RJF": {
+      "market_cap": 30712704000.0
+    },
+    "RKT": {
+      "market_cap": 20681752753.12
+    },
+    "RL": {
+      "market_cap": 23725086000.0
+    },
+    "RMD": {
+      "market_cap": 35521793340.0
+    },
+    "ROK": {
+      "market_cap": 45284960000.0
+    },
+    "ROL": {
+      "market_cap": 18721964490.0
+    },
+    "ROP": {
+      "market_cap": 48920466000.0
+    },
+    "ROST": {
+      "market_cap": 62852355840.0
+    },
+    "RSG": {
+      "market_cap": 77555017920.0
+    },
+    "RTX": {
+      "market_cap": 286715832000.0
+    },
+    "RVTY": {
+      "market_cap": 18486137250.0
+    },
+    "SBAC": {
+      "market_cap": 20707629810.0
+    },
+    "SBUX": {
+      "market_cap": 121955044000.0
+    },
+    "SCHW": {
+      "market_cap": 172831860000.0
+    },
+    "SHW": {
+      "market_cap": 86846232000.0
+    },
+    "SKYD": {
+      "market_cap": 5823280000.0
+    },
+    "SLB": {
+      "market_cap": 67582110000.0
+    },
+    "SMCI": {
+      "market_cap": 19302592640.0
+    },
+    "SN": {
+      "market_cap": 34944136152.38
+    },
+    "SNA": {
+      "market_cap": 18672430000.0
+    },
+    "SNDK": {
+      "market_cap": 13556300000.0
+    },
+    "SNPS": {
+      "market_cap": 81797633550.0
+    },
+    "SO": {
+      "market_cap": 104667420000.0
+    },
+    "SOLV": {
+      "market_cap": 15817319000.0
+    },
+    "SPG": {
+      "market_cap": 72982106247.84
+    },
+    "SPGI": {
+      "market_cap": 143442765000.0
+    },
+    "SRE": {
+      "market_cap": 51874554840.0
+    },
+    "STE": {
+      "market_cap": 24911880000.0
+    },
+    "STLD": {
+      "market_cap": 33058475040.0
+    },
+    "STT": {
+      "market_cap": 45901997580.0
+    },
+    "STX": {
+      "market_cap": 137635870000.0
+    },
+    "SW": {
+      "market_cap": 20603420000.0
+    },
+    "SWK": {
+      "market_cap": 15517375260.0
+    },
+    "SWKS": {
+      "market_cap": 11844440000.0
+    },
+    "SYF": {
+      "market_cap": 23970729000.0
+    },
+    "SYK": {
+      "market_cap": 115555770000.0
+    },
+    "T": {
+      "market_cap": 175454760000.0
+    },
+    "TDG": {
+      "market_cap": 74781504000.0
+    },
+    "TDY": {
+      "market_cap": 31627650000.0
+    },
+    "TEL": {
+      "market_cap": 64785840000.0
+    },
+    "TER": {
+      "market_cap": 35194081650.0
+    },
+    "TFC": {
+      "market_cap": 55820695000.0
+    },
+    "TGT": {
+      "market_cap": 71962020000.0
+    },
+    "TJX": {
+      "market_cap": 157446240000.0
+    },
+    "TKO": {
+      "market_cap": 44050213897.6
+    },
+    "TMO": {
+      "market_cap": 275286060000.0
+    },
+    "TMUS": {
+      "market_cap": 195551773035.39
+    },
+    "TPL": {
+      "market_cap": 19270404941.64
+    },
+    "TPR": {
+      "market_cap": 27298674000.0
+    },
+    "TRGP": {
+      "market_cap": 68653188000.0
+    },
+    "TRMB": {
+      "market_cap": 14077035000.0
+    },
+    "TROW": {
+      "market_cap": 20954936000.0
+    },
+    "TRV": {
+      "market_cap": 87849048000.0
+    },
+    "TSCO": {
+      "market_cap": 19440462340.0
+    },
+    "TSLA": {
+      "market_cap": 1388338560000.0
+    },
+    "TSN": {
+      "market_cap": 22542720000.0
+    },
+    "TT": {
+      "market_cap": 89359517000.0
+    },
+    "TWLO": {
+      "market_cap": 28158007711.68
+    },
+    "TXN": {
+      "market_cap": 268138970000.0
+    },
+    "TXT": {
+      "market_cap": 14855061780.0
+    },
+    "TYL": {
+      "market_cap": 17930061000.0
+    },
+    "UAL": {
+      "market_cap": 35573265000.0
+    },
+    "UBER": {
+      "market_cap": 130721220630.0
+    },
+    "UDR": {
+      "market_cap": 12815061630.0
+    },
+    "UHS": {
+      "market_cap": 12766699100.0
+    },
+    "ULTA": {
+      "market_cap": 27555187860.0
+    },
+    "UNH": {
+      "market_cap": 319168850000.0
+    },
+    "UNP": {
+      "market_cap": 172870590000.0
+    },
+    "UPS": {
+      "market_cap": 97860500000.0
+    },
+    "URI": {
+      "market_cap": 73603983240.0
+    },
+    "USB": {
+      "market_cap": 83446480000.0
+    },
+    "VEEV": {
+      "market_cap": 45820088100.0
+    },
+    "VICI": {
+      "market_cap": 25600275863.58
+    },
+    "VLO": {
+      "market_cap": 112945680000.0
+    },
+    "VLTO": {
+      "market_cap": 29447795000.0
+    },
+    "VMC": {
+      "market_cap": 37984048000.0
+    },
+    "VMRK": {
+      "market_cap": 26829043920.0
+    },
+    "VRSK": {
+      "market_cap": 30180833442.85
+    },
+    "VRSN": {
+      "market_cap": 32114306000.0
+    },
+    "VRT": {
+      "market_cap": 72485631493.2
+    },
+    "VRTX": {
+      "market_cap": 135555780000.0
+    },
+    "VST": {
+      "market_cap": 51412883405.58
+    },
+    "VTR": {
+      "market_cap": 43083334950.0
+    },
+    "VZ": {
+      "market_cap": 217007990000.0
+    },
+    "WAB": {
+      "market_cap": 49761013000.0
+    },
+    "WAT": {
+      "market_cap": 29024280720.0
+    },
+    "WDAY": {
+      "market_cap": 44786263680.0
+    },
+    "WDC": {
+      "market_cap": 137791910000.0
+    },
+    "WEC": {
+      "market_cap": 38163068000.0
+    },
+    "WELL": {
+      "market_cap": 181302998010.0
+    },
+    "WFC": {
+      "market_cap": 258865232000.0
+    },
+    "WM": {
+      "market_cap": 97622384000.0
+    },
+    "WMB": {
+      "market_cap": 91642250000.0
+    },
+    "WMT": {
+      "market_cap": 1000423620000.0
+    },
+    "WRB": {
+      "market_cap": 29933594460.0
+    },
+    "WSM": {
+      "market_cap": 21807933240.0
+    },
+    "WST": {
+      "market_cap": 27884812000.0
+    },
+    "WTW": {
+      "market_cap": 35213310000.0
+    },
+    "WY": {
+      "market_cap": 14008257120.0
+    },
+    "WYNN": {
+      "market_cap": 8430131410.0
+    },
+    "XEL": {
+      "market_cap": 47249580000.0
+    },
+    "XYL": {
+      "market_cap": 24035848940.0
+    },
+    "XYZ": {
+      "market_cap": 46308005300.0
+    },
+    "YUM": {
+      "market_cap": 47174280000.0
+    },
+    "ZBH": {
+      "market_cap": 21187381000.0
+    },
+    "ZBRA": {
+      "market_cap": 16691143778.4
+    },
+    "ZTS": {
+      "market_cap": 37437482250.0
+    }
+  },
+  "updated_at": "2026-12-25T04:10:33.014663+00:00"
+}

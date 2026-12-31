@@ -10,11 +10,19 @@ from src.data.stock_sectors import (
     annotate_stock_sector_rows,
     build_market_heatmap,
     classify_ibkr_sector,
+    format_company_name,
     load_sector_cache,
     load_sector_classifications,
     load_company_names,
     save_sector_cache,
 )
+
+
+def test_format_company_name_title_cases_hyphenated_words():
+    assert format_company_name("KIMBERLY-CLARK CORPORATION") == "Kimberly-Clark Corporation"
+    assert format_company_name("PFIZER INC") == "Pfizer Inc"
+    assert format_company_name("KIMBERLY-CLARK") == "Kimberly-Clark"
+    assert format_company_name("Apple Inc.") == "Apple Inc."  # non-caps names pass through
 
 
 @pytest.mark.parametrize(

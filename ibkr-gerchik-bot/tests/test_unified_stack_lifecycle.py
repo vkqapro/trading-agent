@@ -149,8 +149,8 @@ def test_trade_desk_place_uses_two_step_ready_lane_proposal_flow():
     server = _text("dashboard_react/server.py")
 
     assert "Confirm AI Trade Desk Manual Order" in dashboard
-    assert "const tradeDeskPlaceEligible = proposal => ['READY','HUMAN_REVIEWED_BLOCKED'].includes(proposal?.status);" in dashboard
-    assert "'/api/ai-trade-desk/proposals/'+proposal.proposal_id+'/place'" in dashboard
+    assert "const tradeDeskPlaceEligible = proposal => !proposal?.order_lifecycle?.state && ['READY','HUMAN_REVIEWED_BLOCKED'].includes(proposal?.status);" in dashboard
+    assert "deskApi+'/proposals/'+proposal.proposal_id+'/place'" in dashboard
     assert "confirmed:true" in dashboard
     assert "acknowledge_blocked_signal:proposal.status==='HUMAN_REVIEWED_BLOCKED'" in dashboard
     assert "MANUAL LIFECYCLE OVERRIDE" in dashboard
@@ -178,7 +178,7 @@ def test_trade_desk_under_review_cards_expose_review_and_ready_actions():
     dashboard = _text("dashboard_react/index.html")
 
     assert "onRunReview,onMarkReady" in dashboard
-    assert "const showReviewActions = inReadyColumn || proposal.status === 'UNDER_REVIEW';" in dashboard
+    assert "const showReviewActions = !proposal.order_lifecycle?.state && (inReadyColumn || proposal.status === 'UNDER_REVIEW');" in dashboard
     assert "showReviewActions&&<><button" in dashboard
     assert ">RUN AI REVIEW</button>" in dashboard
     assert ">MARK READY</button>" in dashboard

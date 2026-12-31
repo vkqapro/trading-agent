@@ -12,6 +12,8 @@ analyst estimates.
 from __future__ import annotations
 
 import json
+import os
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -24,7 +26,13 @@ CIK_MAP_PATH = RUNTIME_DIR / "sec_cik_map.json"
 FUNDAMENTALS_DIR = RUNTIME_DIR / "sec_fundamentals"
 
 # SEC's edge rejects UAs containing bare URLs (403); contact-style UA works.
-USER_AGENT = "TradingAgentBot research (ibkr-gerchik-bot)"
+# Set SEC_CONTACT_EMAIL in the environment for an identifiable automated client.
+SEC_CONTACT_EMAIL = os.getenv("SEC_CONTACT_EMAIL", "").strip()
+USER_AGENT = (
+    f"TradingAgentBot research (ibkr-gerchik-bot; contact: {SEC_CONTACT_EMAIL})"
+    if SEC_CONTACT_EMAIL
+    else "TradingAgentBot research (ibkr-gerchik-bot; contact not configured)"
+)
 TICKER_MAP_URL = "https://www.sec.gov/files/company_tickers.json"
 CONCEPT_URL = "https://data.sec.gov/api/xbrl/companyconcept/CIK{cik}/{taxonomy}/{tag}.json"
 CIK_MAP_TTL_SECONDS = 30 * 24 * 3600
@@ -33,9 +41,22 @@ FUNDAMENTALS_TTL_SECONDS = 7 * 24 * 3600
 # (or missing) schema are refetched instead of served stale.
 SCHEMA_VERSION = 5
 REQUEST_DELAY_SECONDS = 0.12
+SEC_RETRY_ATTEMPTS = 4
+SEC_RETRY_BACKOFF_SECONDS = 2.0
+SEC_MIN_REQUEST_INTERVAL_SECONDS = 0.20
+_SEC_REQUEST_LOCK = threading.Lock()
+_SEC_LAST_REQUEST_AT = 0.0
 ANNUAL_FORM_PREFIXES = ("10-K",)
 QUARTERLY_FORM_PREFIXES = ("10-Q",)
 ANNUAL_PERIOD = "FY"
+
+# The trading universe keeps IBKR-safe alphanumeric symbols, while SEC's
+# ticker map preserves share-class punctuation. Resolve these aliases here
+# instead of silently dropping fundamentals for valid broker symbols.
+SEC_TICKER_ALIASES = {
+    "BRKB": "BRK-B",
+    "BFB": "BF-B",
+}
 
 
 class SecEdgarError(RuntimeError):
@@ -168,19 +189,36 @@ def _write_json(path: Path, payload: Dict[str, Any]) -> None:
 
 
 def _get_json(url: str, timeout: float = 30.0) -> Any:
-    request = urllib.request.Request(
-        url,
-        headers={"User-Agent": USER_AGENT, "Accept": "application/json"},
-    )
-    try:
-        with urllib.request.urlopen(request, timeout=timeout) as response:
-            return json.loads(response.read().decode("utf-8"))
-    except urllib.error.HTTPError as exc:
-        if exc.code == 404:
-            raise SecEdgarNotFound(f"404 for {url}") from exc
-        raise SecEdgarError(f"GET {url} failed: {exc}") from exc
-    except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, OSError) as exc:
-        raise SecEdgarError(f"GET {url} failed: {exc}") from exc
+    global _SEC_LAST_REQUEST_AT
+    for attempt in range(SEC_RETRY_ATTEMPTS):
+        with _SEC_REQUEST_LOCK:
+            now = time.monotonic()
+            wait_for = SEC_MIN_REQUEST_INTERVAL_SECONDS - (now - _SEC_LAST_REQUEST_AT)
+            if wait_for > 0:
+                time.sleep(wait_for)
+            _SEC_LAST_REQUEST_AT = time.monotonic()
+        request = urllib.request.Request(
+            url,
+            headers={"User-Agent": USER_AGENT, "Accept": "application/json"},
+        )
+        try:
+            with urllib.request.urlopen(request, timeout=timeout) as response:
+                return json.loads(response.read().decode("utf-8"))
+        except urllib.error.HTTPError as exc:
+            if exc.code == 404:
+                raise SecEdgarNotFound(f"404 for {url}") from exc
+            if exc.code == 429 and attempt + 1 < SEC_RETRY_ATTEMPTS:
+                retry_after = exc.headers.get("Retry-After") if exc.headers else None
+                try:
+                    delay = max(float(retry_after or 0), SEC_RETRY_BACKOFF_SECONDS * (2**attempt))
+                except ValueError:
+                    delay = SEC_RETRY_BACKOFF_SECONDS * (2**attempt)
+                time.sleep(delay)
+                continue
+            raise SecEdgarError(f"GET {url} failed: {exc}") from exc
+        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, OSError) as exc:
+            raise SecEdgarError(f"GET {url} failed: {exc}") from exc
+    raise SecEdgarError(f"GET {url} failed after {SEC_RETRY_ATTEMPTS} attempts")
 
 
 def load_cik_map(path: Optional[Path] = None, refresh: bool = False) -> Dict[str, Dict[str, str]]:
@@ -210,7 +248,9 @@ def load_cik_map(path: Optional[Path] = None, refresh: bool = False) -> Dict[str
 
 
 def resolve_cik(symbol: str, refresh: bool = False) -> Optional[Dict[str, str]]:
-    return load_cik_map(refresh=refresh).get(str(symbol).upper().strip())
+    normalized = str(symbol).upper().strip()
+    sec_ticker = SEC_TICKER_ALIASES.get(normalized, normalized)
+    return load_cik_map(refresh=refresh).get(sec_ticker)
 
 
 def _dedupe_rows(rows: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
@@ -435,6 +475,40 @@ def _spans_annual_period(row: Dict[str, Any]) -> bool:
     return days >= 270
 
 
+def _fy_end_month(annual: List[Dict[str, Any]]) -> Optional[int]:
+    """Modal month of the 10-K period ends — the company's fiscal year-end month.
+
+    Fiscal-quarter labels need each filer's fiscal calendar, and EDGAR's
+    per-row fp/fy metadata is unreliable for it: prior-fiscal-year-end
+    comparative columns inherit the *later* filing's period (Accenture's
+    Aug-31 balance sheet appears in every following 10-Q tagged fp=Q1).
+    The 10-K end dates are unambiguous — every fiscal year ends in the
+    same month (Accenture August, Apple late September, most others
+    December)."""
+    months = [int(str(row["fy_end"])[5:7]) for row in annual if row.get("fy_end")]
+    if not months:
+        return None
+    return max(set(months), key=months.count)
+
+
+def _fiscal_q_and_y(fy_end: str, fy_month: int) -> Tuple[Optional[int], Optional[int]]:
+    """(fiscal quarter 1-4, fiscal year) for a period ending on `fy_end`.
+
+    Fiscal years are named after the calendar year they end in (Accenture
+    FY2025 ends 2025-08-31). A period ending in month m falls in the fiscal
+    year ending in month `fy_month` of `end.year` when m <= fy_month, else of
+    `end.year + 1`. Month-level resolution is exact for quarter ends: 52/53-
+    week year ends (Apple late September, NVDA late January) land in the same
+    calendar month as the convention."""
+    try:
+        end = date.fromisoformat(str(fy_end))
+    except ValueError:
+        return None, None
+    quarter = ((end.month - fy_month - 1) % 12) // 3 + 1
+    fiscal_year = end.year if end.month <= fy_month else end.year + 1
+    return quarter, fiscal_year
+
+
 def _safe_div(numerator: Optional[float], denominator: Optional[float]) -> Optional[float]:
     if numerator is None or denominator is None:
         return None
@@ -551,6 +625,14 @@ def build_view(payload: Dict[str, Any], price: Optional[float] = None) -> Dict[s
             slot = qslots.setdefault(row["end"], {"fy_end": row["end"], "fp": row.get("fp") or ""})
             slot[key] = row["val"]
     quarters = [qslots[end] for end in sorted(qslots)]
+    # True fiscal quarter/year per slot. The slot's EDGAR fp is unreliable
+    # (prior-fiscal-year-end comparative columns inherit the later filing's
+    # fp=Q1), so derive labels from the company's 10-K end month instead.
+    fy_month = _fy_end_month(annual)
+    if fy_month:
+        for row in quarters:
+            quarter, fiscal_year = _fiscal_q_and_y(str(row.get("fy_end") or ""), fy_month)
+            row["fq"], row["fy"] = quarter, fiscal_year
     # Flow-gap fill: filers that tag only cumulative (YTD) durations for some
     # flow concepts (Apple files no discrete Q2/Q3 cash flow) would otherwise
     # show empty quarters. Derive the missing quarter values from YTD deltas;

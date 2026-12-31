@@ -3034,7 +3034,7 @@ function TabStrategy({refreshKey=0, asset='stock', initialSymbol=null, onInitial
         </div>
       </GlassCard>
       {showFundamentals && !isCrypto && (
-        <div style={{position:'fixed',top:0,right:0,bottom:0,width:'90vw',minWidth:860,maxWidth:2400,zIndex:1300,
+        <div style={{position:'fixed',top:0,right:0,bottom:0,width:'90vw',minWidth:'min(860px,100vw)',maxWidth:2400,zIndex:1300,
           background:R(C.surfLowest,0.95),backdropFilter:'blur(18px)',WebkitBackdropFilter:'blur(18px)',
           borderLeft:`1px solid ${R(C.cyan,0.28)}`,boxShadow:'-20px 0 60px rgba(0,0,0,0.6)',
           overflowY:'auto',padding:'14px 16px 48px'}}>
@@ -3064,7 +3064,7 @@ function TabStrategy({refreshKey=0, asset='stock', initialSymbol=null, onInitial
             const r=fundData.ratios||{}, t=fundData.ttm||{};
             const isQ=fundPeriod==='quarterly';
             const years=(isQ ? (fundData.quarters||[]) : (fundData.years||[])).filter(y=>y.revenue!=null).slice(-(isQ?12:10));
-            const labels=years.map(y=>isQ?`${y.fp||'Q'} ${y.fy_end.slice(2,4)}`:y.fy_end.slice(0,4));
+            const labels=years.map(y=>isQ?(y.fq&&y.fy?`Q${y.fq} FY${String(y.fy).slice(2)}`:`${y.fp||'Q'} FY${y.fy_end.slice(2,4)}`):`FY${y.fy_end.slice(0,4)}`);
             const pick=key=>years.map(y=>y[key]);
             const last=years[years.length-1]||{};
             const wfSteps=[];
@@ -3126,7 +3126,7 @@ function TabStrategy({refreshKey=0, asset='stock', initialSymbol=null, onInitial
                   bars={[{name:'Revenue',color:C.cyan,values:pick('revenue')},{name:'Net income',color:C.chartBlue,values:pick('net_income')}]}
                   lines={[{name:'Net margin',color:C.lime,values:pick('net_margin'),fmt:FUND_PCT}]}/>
               </FundCard>
-              {wfSteps.length>1 && <FundCard title={`Income statement · ${isQ?`${last.fp||'Q'} ${String(last.fy_end||'').slice(0,4)}`:`FY${(last.fy_end||'').slice(0,4)}`}`} subtitle="waterfall, USD">
+              {wfSteps.length>1 && <FundCard title={`Income statement · ${isQ ? 'Q'+(last.fq||'?')+' FY'+(last.fy||String(last.fy_end||'').slice(0,4)) : 'FY'+String(last.fy_end||'').slice(0,4)}`} subtitle="waterfall, USD">
                 <FundWaterfall steps={wfSteps}/>
               </FundCard>}
               <FundCard title="Margins" subtitle="gross / operating / net">
@@ -3138,7 +3138,7 @@ function TabStrategy({refreshKey=0, asset='stock', initialSymbol=null, onInitial
                 <FundChart labels={labels} height={130}
                   lines={[{name:'Gross',color:C.cyan,values:pick('gross_margin'),fmt:FUND_PCT},{name:'Operating',color:C.chartBlue,values:pick('operating_margin'),fmt:FUND_PCT},{name:'Net',color:C.lime,values:pick('net_margin'),fmt:FUND_PCT}]}/>
               </FundCard>
-              <FundCard title="EPS & dividends" subtitle="annual diluted EPS · declared DPS">
+              <FundCard title="EPS & dividends" subtitle={isQ ? 'quarterly diluted EPS · declared DPS' : 'annual diluted EPS · declared DPS'}>
                 <FundLegend items={[
                   {name:'EPS',color:C.cyan,last:t.eps_diluted,fmt:FUND_X},
                   {name:'DPS',color:C.lemon,last:t.dividends_per_share,fmt:FUND_X},
@@ -7906,14 +7906,43 @@ function HermesOpinion({review,expanded=false}){
     : verdict==='AI_REJECTED' ? 'AI REJECTED · do not enter'
     : verdict==='HUMAN_REVIEW_REQUIRED' ? 'HUMAN REVIEW REQUIRED · do not enter yet'
     : verdict ? verdict.replaceAll('_',' ') : 'NOT PROVIDED';
-  const conclusionColor = verdict==='AI_APPROVED' ? C.lime : verdict==='AI_REJECTED' ? C.chartDown2 : C.lemon;
+  const tone = verdict==='AI_APPROVED'
+    ? {color:C.lime,background:R(C.lime,0.08),border:R(C.lime,0.32),icon:'✓'}
+    : verdict==='AI_REJECTED'
+      ? {color:C.chartDown2,background:R(C.chartDown2,0.08),border:R(C.chartDown2,0.32),icon:'⛔'}
+      : {color:C.lemon,background:R(C.lemon,0.08),border:R(C.lemon,0.32),icon:'!'};
+  const reviewItems = key => {
+    const raw = review?.[key];
+    if(Array.isArray(raw)) return raw.filter(item=>item!==null&&item!==undefined&&String(item).trim()!=='');
+    return raw ? [raw] : [];
+  };
+  const itemText = item => typeof item==='object' ? String(item.text||item.message||item.reason||item.action||JSON.stringify(item)) : String(item);
+  const sections = [
+    {key:'strengths',label:'STRENGTHS',color:C.lime,icon:'✓',background:R(C.lime,0.06)},
+    {key:'weaknesses',label:'WEAKNESSES',color:C.lemon,icon:'!',background:R(C.lemon,0.06)},
+    {key:'risk_observations',label:'RISK / BLOCKERS',color:C.chartDown2,icon:'⛔',background:R(C.chartDown2,0.06)},
+  ].map(section=>({...section,items:reviewItems(section.key)})).filter(section=>section.items.length);
+  const nextActions = reviewItems('next_actions');
+  const sectionStyle = section => ({
+    padding:'10px 11px',borderRadius:7,border:`1px solid ${R(section.color,0.28)}`,
+    background:section.background,minWidth:0,
+  });
+  const BulletSection = ({section}) => <div style={sectionStyle(section)}>
+    <div style={{display:'flex',alignItems:'center',gap:6,fontSize:10,fontWeight:800,letterSpacing:'.07em',color:section.color}}>
+      <span aria-hidden="true">{section.icon}</span>{section.label}
+    </div>
+    <ul style={{margin:'8px 0 0',paddingLeft:18,color:C.onVar}}>{section.items.map((item,index)=><li key={`${section.key}-${index}`} style={{marginBottom:5,lineHeight:1.42}}>{itemText(item)}</li>)}</ul>
+  </div>;
   return <div style={{marginTop:8,fontSize:12,lineHeight:1.5,overflowWrap:'anywhere'}}>
     <b style={{color:C.ocean}}>HERMES · advisory</b>
-    <div><b style={{color:conclusionColor}}>AI CONCLUSION · {conclusion}</b></div>
-    <div><b>AI CONFIDENCE · {confidence}</b> · {ratingLabel}</div>
-    {review.review_block&&<div style={{color:C.lemon}}>{String(review.review_block)} · {String(review.evidence?.preview||'')}</div>}
-    <div>{String(review.ai_reasoning||'')}</div>
-    {expanded&&['strengths','weaknesses','risk_observations'].map(k=><div key={k}><b>{k.replaceAll('_',' ').toUpperCase()}</b> · {Array.isArray(review[k])?review[k].join(' · '):'—'}</div>)}
+    <div style={{marginTop:7,padding:'10px 11px',borderRadius:7,border:`1px solid ${tone.border}`,background:tone.background}}>
+      <div style={{display:'flex',alignItems:'center',gap:7,fontWeight:800,color:tone.color}}><span aria-hidden="true">{tone.icon}</span><span>AI CONCLUSION · {conclusion}</span></div>
+      <div style={{display:'flex',gap:14,flexWrap:'wrap',marginTop:6,fontSize:11}}><span><b>AI CONFIDENCE</b> · {confidence}</span><span><b>{ratingLabel}</b></span></div>
+    </div>
+    {review.review_block&&<div style={{marginTop:8,padding:'8px 10px',borderRadius:6,border:`1px solid ${R(C.lemon,0.3)}`,background:R(C.lemon,0.06),color:C.lemon}}><b>REVIEW NOTE</b> · {String(review.review_block)}{review.evidence?.preview&&<> · {String(review.evidence.preview)}</>}</div>}
+    {sections.length>0&&<div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(210px,1fr))',gap:8,marginTop:9}}>{sections.map(section=><BulletSection key={section.key} section={section}/>)}</div>}
+    {nextActions.length>0&&<div style={{...sectionStyle({color:C.ocean,background:R(C.ocean,0.06)}),marginTop:8}}><div style={{fontSize:10,fontWeight:800,letterSpacing:'.07em',color:C.ocean}}>NEXT ACTION</div><ul style={{margin:'8px 0 0',paddingLeft:18,color:C.onVar}}>{nextActions.map((item,index)=><li key={`next-action-${index}`} style={{marginBottom:5}}>{itemText(item)}</li>)}</ul></div>}
+    {review.ai_reasoning&&<details open={expanded} style={{marginTop:9}}><summary style={{cursor:'pointer',color:C.cyan,fontSize:11,fontWeight:700}}>FULL AI REASONING</summary><div style={{marginTop:7,color:C.onVar}}>{String(review.ai_reasoning)}</div></details>}
   </div>;
 }
 const deskReviewLabel = decision => ({

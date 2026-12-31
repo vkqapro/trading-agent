@@ -70,8 +70,23 @@ def _group_by_saved_ids(request: Mapping[str, Any], orders: list[dict[str, Any]]
     children = [by_id[key] for key in (stop_id, target_id) if key and key in by_id]
     expected_children = {key for key in (stop_id, target_id) if key}
     observed_children = {int(_number(row.get("order_id"))) for row in children}
-    if entry and expected_children.issubset(observed_children) and str(entry.get("symbol") or "").upper() == str(request.get("symbol") or "").upper() and str(entry.get("action") or "").upper() == _action(request):
+    symbol = str(request.get("symbol") or "").upper()
+    action = _action(request)
+    if entry and expected_children.issubset(observed_children) and str(entry.get("symbol") or "").upper() == symbol and str(entry.get("action") or "").upper() == action:
         return entry, children
+    # The entry may already be filled and gone from the open-orders list. The
+    # saved bracket exits (exact order ids returned at placement) can still be
+    # working at the broker for this symbol and side; that proves the trade is
+    # live even though same-day executions no longer show the entry fill. The
+    # state machine applies the open-position check before trusting this.
+    exit_action = "SELL" if action == "BUY" else "BUY"
+    live_exits = [
+        row for row in children
+        if str(row.get("symbol") or "").upper() == symbol
+        and str(row.get("action") or "").upper() == exit_action
+    ]
+    if entry is None and entry_id and live_exits:
+        return None, live_exits
     return None, []
 
 
@@ -129,7 +144,10 @@ def _make_lifecycle(
     unique_symbol_request: bool,
 ) -> dict[str, Any]:
     entry, children = _group_by_saved_ids(request, orders)
-    if entry is None:
+    if entry is None and not children:
+        # No live saved-id exits either: fall back to the price-based bracket
+        # scan. When saved-id exits are present the strict scan cannot help
+        # (the filled entry is no longer a candidate) and must not mask them.
         entry, children = _strict_bracket_match(request, orders)
     entry_id, order_ids = _request_ids(request, entry, children)
     stop_order = next((row for row in children if str(row.get("type") or "").upper() == "STP"), None)
@@ -193,6 +211,12 @@ def _make_lifecycle(
     ):
         state = "ACTIVE_ORDER"
         reason = "IBKR execution or a position following a previously matched entry confirms the trade is active."
+    elif entry is None and children and abs(position_qty) > 1e-9 and (position_qty > 0) == (_action(request) == "BUY"):
+        # Entry filled in an earlier session: reqExecutions only returns the
+        # current day, so the fill is invisible; the saved bracket exits still
+        # working at the broker plus an open position prove the trade is live.
+        state = "ACTIVE_ORDER"
+        reason = "The entry filled in an earlier session: the saved IBKR bracket exit orders are still working and the position is open."
     elif entry is not None:
         status = str(entry.get("status") or "").lower().replace(" ", "")
         filled = details["quantity_filled"]

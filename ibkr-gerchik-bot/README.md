@@ -185,12 +185,27 @@ The mobile AI Trade Desk now exposes the control surface:
 https://<tailscale-host>/trading/mobile/ai-trade-desk
 ```
 
-The route hides the desktop navigation and system controls and opens directly
-on AI Trade Desk. Mobile users can review proposal details, move cards between
-human workflow columns, run AI review, mark cards READY, reject cards, edit a
-manual setup, and queue a Paper order after an explicit second confirmation.
-The recommended remote path is Tailscale Serve, which keeps
-the dashboard bound to localhost and publishes it only inside the tailnet:
+A query string is ignored by the route (for example `?v2=1` is harmless); the
+mobile shell is detected from the pathname. The route hides the desktop
+navigation and system controls and opens directly on AI Trade Desk, with a
+horizontally scrollable section switcher offering five tabs:
+
+- **Desk** — review proposal details, move cards between human workflow
+  columns, run AI review, mark cards READY, reject cards, edit a manual
+  setup, and queue a Paper order after an explicit second confirmation.
+- **Heatmap** — the read-only sector heatmap (saved daily bars, equal-weight
+  moves, period switcher, sector drill-down).
+- **Watchlist** — current stock symbols with status, sector filter, and the
+  daily change table (horizontally scrollable on phones).
+- **Orders** — Orders Journal with PnL chart, filters, and the trade review
+  panel (the expanded review panel stacks to a single column below 700px).
+- **Reports** — generated session workbooks with download links.
+
+All tabs fetch through the same prefix-aware API. Additional mobile tabs are
+added by extending the `mobileTabs` whitelist and the switcher list in
+`dashboard_react/index.html`. The recommended remote path is Tailscale Serve,
+which keeps the dashboard bound to localhost and publishes it only inside the
+tailnet:
 
 ```bat
 run_dashboard_api.cmd
@@ -203,7 +218,7 @@ mobile link continues to open Hermes:
 
 ```text
 https://aidesktop.tail667965.ts.net/                 Hermes WebUI
-https://aidesktop.tail667965.ts.net/trading/mobile/ai-trade-desk  AI Trade Desk v1
+https://aidesktop.tail667965.ts.net/trading/mobile/ai-trade-desk  AI Trade Desk v2
 ```
 
 Do not publish port `8550` directly to the public internet. The server bind

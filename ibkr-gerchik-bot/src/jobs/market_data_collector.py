@@ -9,6 +9,7 @@ from datetime import datetime, timedelta
 from typing import Callable, Dict
 
 from src.config import LOGGER, SETTINGS
+from src.data.index_history import refresh_sp500_index_cache
 from src.data.market_data import MarketDataService
 from src.jobs.session_utils import (
     collect_watchlist_intraday_bars,
@@ -259,6 +260,13 @@ def run_market_data_collector(
         if cycle_health["fresh"]:
             totals["latest_fresh_cycle_at"] = cycle_at
         _write_runtime_status(totals, state="CYCLE_COMPLETE", now=now, cycle_health=cycle_health)
+        # Keep the dashboard's real S&P 500 index cache fresh on the existing
+        # data-only IBKR session. Non-fatal: the dashboard serves the last
+        # cached history (with a staleness flag) if this ever fails.
+        try:
+            refresh_sp500_index_cache(broker=market_data.broker)
+        except Exception as exc:  # noqa: BLE001 - collector must survive index-refresh failures
+            LOGGER.warning("SPX index cache refresh failed: %s", exc)
         LOGGER.info(
             "Market-data cycle %s requested=%s received=%s fresh=%s advanced=%s fresh_unchanged=%s stale=%s no_data=%s errors=%s stale_symbols=%s",
             totals["cycles"], cycle_health["requested"], cycle_health["received"], cycle_health["fresh"],
