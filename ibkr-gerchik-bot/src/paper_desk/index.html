@@ -137,7 +137,13 @@ function update(data){
   table('shadowTrades',['Simulated','Shares','Limit','Stop','Target','Outcome','Net'],[...(a?.trades||[]),...(p?[p]:[])].map(t=>[t.symbol,t.qty,money(t.entry),money(t.stop),money(t.target),t.reason||(a.incomplete?'Unresolved':a.action),money(t.pnl)]));
  }
  const lp=data['lp-prb'],lpDay=lp?.day||{},lpScan=data['lp-prb-scan'];
- $('lpPrbBox').hidden=!lp;
+ $('lpPrbBox').hidden=!lp&&!lpScan;
+ if(lpScan)$('lpPrbScan').textContent=`scan ${lpScan.scan_date} → entry ${lpScan.entry_date} · ${lpScan.planned} planned`;
+ if(!lp&&lpScan){
+  $('lpPrbStatus').textContent='Worker has not run yet · nightly scan ready — the first session will size and bracket these plans.';
+  $('lpPrbOpen').innerHTML='<p class="muted">No open LP/PRB positions — the worker has not run yet.</p>';
+  $('lpPrbRows').innerHTML='<p class="muted">No session rows yet — the nightly scan creates plans; the first worker session executes them.</p>';
+ }
  if(lp){
   const lpBad=lp.halted||/Blocked|Unresolved/i.test(lp.status||'');
   $('lpPrbStatus').textContent=`${lp.at?.slice(0,19).replace('T',' ')} ET · session ${lp.session} · rr 2.0 · LONG · ${lp.halted?'HALTED · ':''}${lp.status}${lp.stale?' · Stale snapshot':''}`;
@@ -153,7 +159,6 @@ function update(data){
   $('lpPrbAllNet').textContent=lpA.trades?`${money(lpA.net_usd*100)} net · ${lpA.trades} trades`:'';
   $('lpPrbBudget').textContent=money(lpDay.remaining);
   $('lpPrbError').hidden=!(lp.errors||[]).length;$('lpPrbError').textContent=(lp.errors||[]).join(' · ');
-  if(lpScan)$('lpPrbScan').textContent=`scan ${lpScan.scan_date} → entry ${lpScan.entry_date} · ${lpScan.planned} planned`;
   const lpOpen=lp.open_positions||[];
   if(!lpOpen.length)$('lpPrbOpen').innerHTML='<p class="muted">No open LP/PRB positions.</p>';
   else table('lpPrbOpen',['Symbol','Strategy','State','Shares','Entry','Stop','Target'],lpOpen.map(r=>[r.symbol,r.strategy||'—',r.state,r.qty,money(r.entry_c),money(r.stop_c),money(r.target_c)]));
