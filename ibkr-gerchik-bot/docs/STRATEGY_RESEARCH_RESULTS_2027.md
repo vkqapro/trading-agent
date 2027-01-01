@@ -236,6 +236,46 @@ cherry-picking the prompt forbids.)
      intraday registry families on equal footing.
    - Nothing here tested short-side setups (excluded by the LONG-only gate; borrow costs unmodeled).
 
+## Addendum (2027-01-01, post-verdict): selection-filter research
+
+**Question:** can post-hoc selection filters lift net WR to/past the >50% gate?
+
+**Method:** 8 pre-declared filter configurations × 5 scopes × 2 windows, identical
+capacity-constrained sim (cap, rr2.0). Filters as-of `signal_bar_date` (no look-ahead),
+natural ex-ante thresholds — none tuned to cross the gate:
+F1 trend (close>EMA50 & EMA50 rising vs 20d ago), F2 leader (20d return ≥ universe
+median), F3 breadth (≥50% of universe above EMA50), plus combos.
+
+**Result: no filter reaches >50% holdout WR for any family.**
+
+| Filter | PRB2 disc→hold win% | LP2 disc→hold win% | LP1 disc→hold win% |
+|---|---|---|---|
+| base | 45.6 → 50.9 | 40.1 → 42.9 | 36.1 → 38.4 |
+| F1 trend | 47.1 → **39.6** | 41.6 → **32.4** | 36.3 → 34.1 |
+| F2 leader | 43.4 → 46.6 | 43.3 → 40.5 | **38.8 → 40.3** |
+| F3 breadth | 45.2 → 39.7 | 38.6 → 42.9 | 37.9 → 37.2 |
+| F1F2F3 | 42.0 → 29.0 | 39.5 → 36.0 | **47.3 → 26.1** |
+
+Findings:
+- **Trend filtering actively hurts** these pullback/reclaim families (PRB2 holdout
+  50.9→39.6; LP2 42.9→32.4) — consistent with mechanism: pullback entries buy weakness
+  at levels; a trend filter selects chasing entries, the opposite.
+- **Leader filter** is the only mild two-window improver (LP1 +2.7pp disc / +1.9pp hold,
+  flips LP1 net positive both windows) but holdout n=67 — noise-grade, still ~10pp short.
+- **Breadth filter** neutral-to-harmful.
+- **Cautionary example:** LP1 with all three filters shows 47.3% on discovery and
+  26.1% on holdout — discovery-only filter tuning would have manufactured a false
+  "almost there" result. The locked holdout caught it.
+
+**Conclusion:** selection filters cannot bridge the 3–15pp gap to the gate for this
+family. Remaining honest levers: (1) intraday-precision entries via 5m backfill (tighter
+stops raise WR without breaking the R:R gate — needs data investment), (2) earlier
+profit-taking (raises WR but breaks the ≥1:2 gate — rejected by design), (3) regime
+timing at portfolio level (must be pre-registered and validated forward; testing it on
+these 6 holdout months is a multiple-comparisons trap), (4) accept ~45–47% at 2:1 —
+already positive expectancy (+0.35–0.45R/trade) — and validate PRB2/LP2 forward in
+paper months. Raw results: scratch `out/filter_results.json`.
+
 ## Reproduction
 
 ```
