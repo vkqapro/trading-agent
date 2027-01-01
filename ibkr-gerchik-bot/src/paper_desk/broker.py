@@ -50,7 +50,11 @@ def bracket(ib, plan, account):
     )
 
 
-def connect(book, session):
+def connect(book, session, *, factory=None, client_id_env="PAPER_DESK_CLIENT_ID",
+            default_cid=120):
+    """Connect a dedicated Paper client. `factory` builds the worker (default
+    ORB Paper); LP/PRB passes its own class and a separate client-id namespace
+    so the two workers can share one paper account without colliding."""
     account = os.getenv("PAPER_DESK_ACCOUNT", "")
     require(
         os.getenv("PAPER_DESK_ENABLE") == "YES"
@@ -65,7 +69,7 @@ def connect(book, session):
     clock = lambda: datetime.now(ET)
     require(session == str(clock().date()) and closing(clock().date()), "Session not authorized")
     client = IBKRClient()
-    cid = int(os.getenv("PAPER_DESK_CLIENT_ID", "120"))
+    cid = int(os.getenv(client_id_env, str(default_cid)))
     require(
         client.config.host in {"localhost", "127.0.0.1"}
         and client.config.port in (7497, 4002)
@@ -78,7 +82,7 @@ def connect(book, session):
     client.ib.RaiseRequestErrors = True
     try:
         client.connect()
-        paper = Paper(client, account, cid, book, clock)
+        paper = (factory or Paper)(client, account, cid, book, clock)
         paper.check()
         return paper
     except Exception:

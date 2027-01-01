@@ -18,17 +18,17 @@
 - **$5,000 sleeve option**: `--capital 5000` on preflight and worker — $250 daily planned risk (5%), $25 per-trade planned risk (0.5%), 2.5R minimum bracket R:R; ledger pins capital and rejects mismatched restarts; 75 focused tests passed.
 - **Shared-account safety model**: the worker no longer requires a flat account. It blocks only on its own state — open orders in its `PD` orderRef namespace and positions on contracts it traded that day. Foreign-client fills and orders (other clientIds/refs) are ignored and never cancelled. `submit()` refuses to trade a contract that already carries a position, and `snapshot()` cross-checks the broker's net position on the traded contract against the worker's own fills, so foreign activity on a traded contract blocks instead of mis-attributing.
 - **Verification**: 77 paper-desk tests green, incl. shared-account ownership and close-evidence tests. Docs updated (`docs/PAPER_DESK.md`); SecondBrain memory note updated and committed.
+- **LP/PRB auto paper desk bot (2027-01-01, authorized paper-only by Vitaly)**: `src/paper_desk/lp_prb.py` — nightly `lp-prb-scan` (read-only canonical detector → PLANNED rows) + `lp-prb-paper --session … --accept-experimental-losses` (sizes at the observed open per research conventions, BUY limit parent DAY RTH + GTC stop/target bracket at 2R on the $5,000 sleeve, cancel unfilled 10:00 ET, 10 attempts/day, partial-fill drain, halt drains but never erases closed evidence). Dedicated client id 124, `PL` ref namespace, pinned config (rr 2.0 · LP2/PRB2 · LONG · $5K sleeve · universe fingerprint) refused on mismatch. Monitor gained the LP/PRB dashboard section (status, planned/attempts, net today, month + all-time win rate, budget left, open positions, session ledger, scan line). 14 new offline tests; full paper-desk suite 188 green. See `docs/PAPER_DESK.md` § "LP/PRB auto paper desk".
 
 ## What was NOT done
 
-- No orders placed, no worker launched, no production restarts, no live trading, no strategy promoted.
-- No real IBKR order/execution round trip has been tested.
+- No real-money orders, no live trading, no strategy promoted; the ORB worker stays disarmed and the LP/PRB worker has not been launched against TWS yet.
+- No real IBKR order/execution round trip has been tested (everything runs against the offline Sim harness + read-only preflight).
 - No monthly P&L is scored (account net stays unscored until a full-day account-wide statement is ingested).
-- Changes are committed locally on the branch; not pushed.
 
 ## What is needed now
 
-1. **Account ID set privately** as `PAPER_DESK_ACCOUNT` on AiDesktop (never paste it in chat). A flat account is **no longer required** — the shared-account model lets the worker run alongside your existing positions and blocks only on its own orders/positions.
+1. **Account ID set privately** as `PAPER_DESK_ACCOUNT` on AiDesktop (never paste it in chat). ✅ Done — set and verified. A flat account is **no longer required** — the shared-account model lets the worker run alongside your existing positions and blocks only on its own orders/positions.
 2. **Available USD funds** must cover the intended trade size (preflight still compares funds vs. sleeve; open positions consume buying power).
-3. Your explicit approval for **one supervised Paper bracket trade**, then a single-day Activity Flex XML export saved locally so fills can be reconciled.
-4. Next trading session is **Mon 2027-01-04** (Jan 1 is a market holiday). Paper Desk work is committed locally on the branch; pushing is a separate decision.
+3. **First supervised LP/PRB paper run**: nightly `lp-prb-scan`, then `lp-prb-paper --session 2027-01-04 --accept-experimental-losses` on the first trading session (Mon 2027-01-04; Jan 1 is a market holiday), with the monitor open. Optional: schedule the scan nightly (e.g. Task Scheduler after bar refresh).
+4. Research + LP/PRB work is committed on `feature/rethink_Qwen4_Q6` and pushed to origin (`d51bae6`, `b2ff327`); pushing further commits is a separate decision.

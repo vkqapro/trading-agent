@@ -14,6 +14,12 @@
 </section>
 <section id="scanBox" hidden aria-labelledby="scanHeading"><div class="line"><h2 id="scanHeading">Latest decision slot</h2><small>Planned brackets · not broker orders</small></div>
 <p id="scanBasis" class="muted"></p><div id="candidateRows"></div></section>
+<section id="lpPrbBox" hidden aria-labelledby="lpPrbHeading"><div class="line"><h2 id="lpPrbHeading">LP/PRB auto paper desk</h2><small>Nightly LP2/PRB2 LONG scan · bracket orders · $5,000 paper sleeve · paper account only</small></div>
+<p id="lpPrbStatus" role="status" class="muted"></p>
+<dl class="stats"><div><dt>Planned today</dt><dd id="lpPrbPlanned">—</dd><small id="lpPrbScan">nightly scan pending</small></div><div><dt>Attempts</dt><dd id="lpPrbAttempts">—</dd><small>of 10 daily max</small></div><div><dt>Net today</dt><dd id="lpPrbNet">—</dd><small id="lpPrbClosed">0 closed</small></div><div><dt>Month win rate</dt><dd id="lpPrbMonth">—</dd><small id="lpPrbMonthNet"></small></div><div><dt>All-time win rate</dt><dd id="lpPrbWr">—</dd><small id="lpPrbAllNet"></small></div><div><dt>Risk budget left</dt><dd id="lpPrbBudget">—</dd><small>5% sleeve · wins do not refill</small></div></dl>
+<p id="lpPrbError" class="loss" hidden></p>
+<h2>Open positions · GTC brackets</h2><div id="lpPrbOpen"></div>
+<h2>Session ledger</h2><div id="lpPrbRows"></div></section>
 <section aria-labelledby="objective"><div class="line"><h2 id="objective">IBKR Paper · Monthly net</h2><small>Research objective · $1,000 threshold / $5,000 stretch</small></div>
 <p id="paperBasis">No broker close evidence. Paper P&amp;L is unscored.</p><div id="paperMonths"></div>
 <h2>Historical replay benchmark</h2><small>Legacy comparison · $200 threshold / $500 stretch · not Paper fills</small>
@@ -129,6 +135,31 @@ function update(data){
   $('shadowState').className=s.stale||a?.incomplete?'loss':'';
   $('shadowStats').textContent=[a?`Last slot ${a.slot.slice(0,16).replace('T',' ')} ET · ${a.symbols} stocks · ${a.attempts} signals · Net ${money(a.net)} · Risk left ${money(a.remaining)}`:'No recorded session',`${s.summary.traded} traded days · ${s.summary.incomplete} incomplete or pending`].join(' · ');
   table('shadowTrades',['Simulated','Shares','Limit','Stop','Target','Outcome','Net'],[...(a?.trades||[]),...(p?[p]:[])].map(t=>[t.symbol,t.qty,money(t.entry),money(t.stop),money(t.target),t.reason||(a.incomplete?'Unresolved':a.action),money(t.pnl)]));
+ }
+ const lp=data['lp-prb'],lpDay=lp?.day||{},lpScan=data['lp-prb-scan'];
+ $('lpPrbBox').hidden=!lp;
+ if(lp){
+  const lpBad=lp.halted||/Blocked|Unresolved/i.test(lp.status||'');
+  $('lpPrbStatus').textContent=`${lp.at?.slice(0,19).replace('T',' ')} ET · session ${lp.session} · rr 2.0 · LONG · ${lp.halted?'HALTED · ':''}${lp.status}${lp.stale?' · Stale snapshot':''}`;
+  $('lpPrbStatus').className=lpBad?'loss':'muted';
+  $('lpPrbPlanned').textContent=lpDay.planned_today??'—';
+  $('lpPrbAttempts').textContent=lpDay.attempts??'—';
+  $('lpPrbNet').textContent=money(lpDay.net_today);$('lpPrbNet').className=tone(lpDay.net_today);
+  $('lpPrbClosed').textContent=`${lpDay.closed_today||0} closed · ${lpDay.wins_today||0} wins`;
+  const lpM=lp.scorecard?.month||{},lpA=lp.scorecard?.all_time||{};
+  $('lpPrbMonth').textContent=lpM.trades?lpM.win_pct+'%':'—';
+  $('lpPrbMonthNet').textContent=lpM.trades?`${money(lpM.net_usd*100)} net · ${lpM.trades} trades`:'';
+  $('lpPrbWr').textContent=lpA.trades?lpA.win_pct+'%':'—';
+  $('lpPrbAllNet').textContent=lpA.trades?`${money(lpA.net_usd*100)} net · ${lpA.trades} trades`:'';
+  $('lpPrbBudget').textContent=money(lpDay.remaining);
+  $('lpPrbError').hidden=!(lp.errors||[]).length;$('lpPrbError').textContent=(lp.errors||[]).join(' · ');
+  if(lpScan)$('lpPrbScan').textContent=`scan ${lpScan.scan_date} → entry ${lpScan.entry_date} · ${lpScan.planned} planned`;
+  const lpOpen=lp.open_positions||[];
+  if(!lpOpen.length)$('lpPrbOpen').innerHTML='<p class="muted">No open LP/PRB positions.</p>';
+  else table('lpPrbOpen',['Symbol','Strategy','State','Shares','Entry','Stop','Target'],lpOpen.map(r=>[r.symbol,r.strategy||'—',r.state,r.qty,money(r.entry_c),money(r.stop_c),money(r.target_c)]));
+  const lpRows=lp.rows||[];
+  if(!lpRows.length)$('lpPrbRows').innerHTML='<p class="muted">No LP/PRB rows today yet — the nightly scan creates them.</p>';
+  else table('lpPrbRows',['Symbol','Strategy','State','Filled','Entry','Stop','Target','Exit','Net'],lpRows.map(r=>[r.symbol,r.strategy||'—',r.state,r.filled||0,money(r.entry),money(r.stop),money(r.target),r.exit||'—',r.pnl==null?'—':money(r.pnl)]));
  }
  $('error').textContent=data.errors.length?'Unreadable cache: '+data.errors.join(', '):'';
  $('state').textContent=!w?'No worker report':w.stale?'Stale worker report':w.status;

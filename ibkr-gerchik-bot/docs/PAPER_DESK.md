@@ -8,6 +8,23 @@
 
 **Strategy research verdict (2027-01-01, `docs/STRATEGY_RESEARCH_PROMPT.md` gates: $5K sleeve · 5% daily risk · >50% net win rate · R:R ≥ 1:2 · LONG-only):** the Gerchik LP1/LP2/PRB1/PRB2 daily family was evaluated on the full 560-symbol universe with the canonical detector and a capacity-constrained, cost-modeled simulation, on a locked holdout (2026-07-01 → 2026-12-31). **No strategy passes both gates.** Holdout net win rates: LP1 38.36%, LP2 42.86%, PRB1 30.26%, PRB2 50.85% (single-month artifact — ex-October 35.7%; binomial p=0.46 vs 50%; pooled with discovery 47.16%). Best holdout monthly net: +$150.43 (PRB2, not robust) vs the $1,000 aspiration. Full table, method, equivalence proof, sensitivity and recommendations: **`docs/STRATEGY_RESEARCH_RESULTS_2027.md`**; reproducible harness: `trading_research/strategy_research_2027/`. Nothing promoted; execution remains disarmed.
 
+## LP/PRB auto paper desk (forward validation)
+
+**Authorized 2027-01-01 by Vitaly, paper account only:** *"auto paper desk trading bot that will place orders with brackets per the strategy the account is paper we have no risks to loose real money."* This is the pre-registered forward-validation vehicle for the two best candidate families (LP2, PRB2). It generates fresh out-of-sample evidence; it does **not** assume an edge and promotes nothing. The live path is untouched; the worker refuses to start without `PAPER_DESK_ENABLE=YES`, a `DU…` paper account, and the paper gateway.
+
+**Two commands, two phases:**
+
+- `python -m src.paper_desk lp-prb-scan [--scan-date YYYY-MM-DD]` — nightly, read-only: runs the production canonical detector (`evaluate_symbol_canonical`) over the configured universe on daily bars, records `PLANNED` rows for the next session (best strategy per symbol). No TWS, no orders.
+- `python -m src.paper_desk lp-prb-paper --session YYYY-MM-DD --accept-experimental-losses` — during the session: sizes each plan at the **observed session open** with the research conventions (5% daily budget, $25 per-trade cap on the $5,000 sleeve, `qty = min((cap − FEES)//(gap+SLIP), (cash − FEES)//open)`, target `open + ceil(rr·gap)`, rr = **2.0**), submits a **BUY limit** parent (open + 2¢, DAY RTH) with **GTC** stop-market and limit-at-2R bracket legs, cancels unfilled parents at 10:00 ET, max 10 attempts/day, drains partial fills to a market exit.
+
+**Pinned config, refused on mismatch:** rr 2.0 · LP2/PRB2 · LONG · $5,000 sleeve · universe fingerprint · canonical detector. The ledger (`runtime/paper_desk/lp-prb-ledger.sqlite3`, separate from the ORB ledger) pins the config at creation and blocks any restart with a different fingerprint.
+
+**Safety (inherited + extended):** dedicated client id 124 (`PAPER_DESK_LP_PRB_CLIENT_ID`), `PL` order-ref namespace, ownership checked on every execution, foreign `PD`/`PL` orders or unexplained positions block, HALT drains all exposure — but a halt **never erases closed evidence** (a flat item with settled P&L is closed, not voided). The worker never flattens by design: GTC brackets protect overnight, and close evidence records open positions plus working brackets instead of a flat check.
+
+**Dashboard:** the monitor (http://127.0.0.1:8558/) gained an **LP/PRB auto paper desk** section — status/halt, planned today, attempts, net today, month and all-time win rate + net, remaining risk budget, nightly scan line, open positions with bracket levels, and the full session ledger.
+
+**Verification:** 14 offline tests (`tests/test_paper_lp_prb.py`) on the shared Sim broker harness — config pin, plan idempotency, rr/window/budget/cash reservation gates, research sizing conventions, the full state machine, a complete enter→fill→target→close round trip (GTC legs, pnl, scorecard), deadline cancel-and-void, halt drain to market exit, multi-day execution windows, unowned-execution blocks, and scan idempotency/fail-closed. Full paper-desk suite: 188 green.
+
 ## Start here
 
 From `ibkr-gerchik-bot`, use `run_paper_desk.cmd`. The launcher runs the replay, then the read-only monitor at http://127.0.0.1:8558/. Close the monitor with Ctrl+C in its terminal. No trading worker starts. To refresh while it is running, use `..\.venv\Scripts\python.exe -B -m src.paper_desk replay`. With an empty bar store there is no synthetic fallback. Check the date of any previous replay. `runtime/paper_desk/report.html` is the standalone historical report. The server serves only `/` and `/api/desk`, and never connects to TWS. No data leaves the host through the UI. A missing or stale heartbeat does not prove that TWS is flat.

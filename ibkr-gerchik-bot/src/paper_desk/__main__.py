@@ -20,6 +20,18 @@ def main():
     paper.add_argument("--session", required=True, metavar="YYYY-MM-DD")
     paper.add_argument("--capital", type=int, choices=SLEEVE_DOLLARS, default=10_000, help="Paper sleeve in USD")
     paper.add_argument("--accept-experimental-losses", action="store_true", required=True)
+    scan = commands.add_parser(
+        "lp-prb-scan",
+        help="Nightly LP/PRB plan scan (read-only: records PLANNED rows, no TWS, no orders)",
+    )
+    scan.add_argument("--scan-date", metavar="YYYY-MM-DD", default=None,
+                      help="Signal session to scan (default: latest completed session)")
+    lp = commands.add_parser(
+        "lp-prb-paper",
+        help="Run one authorized LP/PRB IBKR Paper session (bracket orders on the paper account)",
+    )
+    lp.add_argument("--session", required=True, metavar="YYYY-MM-DD")
+    lp.add_argument("--accept-experimental-losses", action="store_true", required=True)
     args = parser.parse_args()
     if args.cmd == "serve":
         import uvicorn
@@ -49,6 +61,23 @@ def main():
 
         try:
             run(args.session, capital=args.capital * 100)
+        except Blocked as exc:
+            parser.exit(1, f"Blocked: {exc}\n")
+    elif args.cmd == "lp-prb-scan":
+        from .lp_prb import run_scan
+
+        summary = run_scan(args.scan_date)
+        print(json.dumps({k: summary[k] for k in
+                          ("scan_date", "entry_date", "planned", "symbols_scanned",
+                           "symbols_skipped_unpinned")}))
+        if summary["errors"]:
+            print(f"Detector errors: {len(summary['errors'])} (see lp-prb-scan.json)", flush=True)
+    elif args.cmd == "lp-prb-paper":
+        from .lp_prb import run_session
+        from .ledger import Blocked
+
+        try:
+            run_session(args.session)
         except Blocked as exc:
             parser.exit(1, f"Blocked: {exc}\n")
 
