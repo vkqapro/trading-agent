@@ -128,6 +128,7 @@ def config_fingerprint(config: dict) -> str:
 class LPPrBBook:
     def __init__(self, path: Path, *, capital: int = SLEEVE_CENTS, config: dict | None = None):
         require(capital == SLEEVE_CENTS, "LP/PRB worker supports the $5,000 sleeve only")
+        path = Path(path)
         path.parent.mkdir(parents=True, exist_ok=True)
         self.db = sqlite3.connect(path)
         self.db.execute(
@@ -306,6 +307,12 @@ def _cents(value):
 def canonical_signals(symbol: str, as_of: str) -> list[dict]:
     """Normalized READY LONG plan candidates from the production adapter.
 
+    ``entry_day`` is the frame's last bar (== ``as_of`` when the symbol's bar
+    cache is current); ``signal_date`` is the signal-bar date (the frame's
+    second-to-last bar — normally the trading day before ``as_of``, earlier
+    when a symbol's cache has gaps). The canonical detector only ever
+    evaluates the frame's last three bars.
+
     Fail-closed: any unexpected shape raises (recorded per symbol by the
     caller), never silently dropped.
     """
@@ -317,21 +324,26 @@ def canonical_signals(symbol: str, as_of: str) -> list[dict]:
     for strat in STRATEGIES:
         res = evaluate(symbol, strat, {"1D": frame}, "LONG", as_of=as_of,
                        params={"rr": RR, "equity": 5_000.0})
-        status = res.status.value if hasattr(res.status, "value") else str(res.status)
-        if status != "READY" or not res.matched:
+        # res.matched IS the READY contract: the adapter sets it only when the
+        # inner signal status == "READY" (ScanStatus.ENTRY_SIGNAL); res.status is
+        # the scan verdict enum ("entry_signal"/"no_signal"/...), never "READY".
+        if not res.matched:
             continue
         sig, lvl, tp = res.signal or {}, res.level or {}, res.trade_plan or {}
         side = str(sig.get("side") or tp.get("side") or "LONG").upper()
         require(side == "LONG", f"{symbol}/{strat}: non-LONG signal from canonical path")
         stop_c = _cents(tp.get("stop_price", tp.get("stop")))
         level_c = _cents(lvl.get("price", tp.get("level_price")))
+        entry_day = str(sig.get("entry_day") or "")[:10]
         signal_date = str(sig.get("date") or sig.get("signal_bar_date") or as_of)[:10]
         score = float((res.quality or {}).get("score") or sig.get("score") or 0.0)
         require(stop_c is not None and stop_c > 0 and level_c is not None and level_c > 0,
                 f"{symbol}/{strat}: canonical signal missing level or stop")
+        require(entry_day, f"{symbol}/{strat}: canonical signal missing entry_day")
         out.append({
-            "symbol": symbol, "strategy": strat, "signal_date": signal_date,
-            "level_c": level_c, "stop_c": stop_c, "score": score, "status": status,
+            "symbol": symbol, "strategy": strat, "entry_day": entry_day,
+            "signal_date": signal_date,
+            "level_c": level_c, "stop_c": stop_c, "score": score, "status": "READY",
         })
     return out
 
@@ -381,7 +393,11 @@ def run_scan(scan_date: str | None = None, *, book_path: Path | None = None) -> 
             errors.append({"symbol": symbol,
                            "error": type(exc).__name__ + ": " + str(exc)[:120]})
             continue
-        fresh = [c for c in candidates if c["signal_date"] == scan_date]
+        # Freshness anchor: the frame's last bar (signal entry_day) must BE the
+        # scan date — a stale bar cache would otherwise plan entries off setups
+        # whose entry session already passed. signal_date (signal-bar date) is
+        # audit info only and may trail scan_date when a symbol has cache gaps.
+        fresh = [c for c in candidates if c.get("entry_day") == scan_date]
         if not fresh:
             continue
         fresh.sort(key=lambda c: -c["score"])  # one attempt per symbol per day: best score wins

@@ -324,11 +324,19 @@ def test_scan_pipeline_is_idempotent_and_fail_closed(tmp_path, monkeypatch):
         if symbol == "BAD":
             raise ValueError("detector exploded")
         if symbol == "TSLA":
-            return []
+            # stale bar cache: the frame's last bar trails the scan date →
+            # the setup's entry session already passed → must not be planned
+            return [
+                {"symbol": symbol, "strategy": "LP2", "entry_day": "2026-12-23",
+                 "signal_date": "2026-12-22", "level_c": 10050, "stop_c": 9975,
+                 "score": 3.0, "status": "READY"},
+            ]
         return [
-            {"symbol": symbol, "strategy": "LP2", "signal_date": as_of, "level_c": 10050,
+            {"symbol": symbol, "strategy": "LP2", "entry_day": as_of,
+             "signal_date": as_of, "level_c": 10050,
              "stop_c": 9975, "score": 2.0, "status": "READY"},
-            {"symbol": symbol, "strategy": "PRB2", "signal_date": as_of, "level_c": 10040,
+            {"symbol": symbol, "strategy": "PRB2", "entry_day": as_of,
+             "signal_date": as_of, "level_c": 10040,
              "stop_c": 9960, "score": 1.0, "status": "READY"},
         ]
 
