@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paper Desk · Intraday stocks</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f7f4;color:#142622;font:15px/1.5 'Segoe UI',sans-serif;font-variant-numeric:tabular-nums}main,header>div{max-width:1240px;margin:auto;padding:0 clamp(16px,4vw,60px)}header{background:#102c29;color:white}header>div,.line{display:flex;align-items:center;gap:16px;justify-content:space-between;flex-wrap:wrap}header>div{padding-block:17px}header b{font-size:19px;letter-spacing:-.5px}header small{color:#bbe3d8}small,.muted,dt{color:#50645f;font-size:13px}section{margin:32px 0}h1,h2,p,dd{margin:0}h1{font-size:clamp(25px,4vw,35px);line-height:1.2;letter-spacing:-1px}h2{font-size:20px;font-weight:600;letter-spacing:-.4px}button,select{border:1px solid #a6b4ac;background:white;border-radius:5px;color:inherit;padding:9px 12px;font:inherit;cursor:pointer}button:hover,select:hover{border-color:#006558}button:focus-visible,select:focus-visible{outline:3px solid #167bce}#state{font-weight:600}#worker{display:flex;gap:6px 24px;flex-wrap:wrap;align-items:baseline}#worker p{flex:1 1 410px}#workerBox{padding:16px 0;border-bottom:1px solid #bbc9bf}#workerBox[hidden],[hidden]{display:none!important}#error,.loss{color:#ac3429}.gain{color:#00684f}.stats{display:grid;grid-template-columns:repeat(4,1fr);margin:22px 0 12px;padding:18px 0;border-block:1px solid #bcc9c0;gap:20px}dd{font-size:clamp(23px,3vw,34px);font-weight:600;letter-spacing:-1px}figure{margin:16px 0 8px}canvas{width:100%;height:208px;display:block}figcaption{display:flex;justify-content:space-between;color:#50645f;font-size:12px}#days{border-top:2px solid #203a34;padding-top:18px}.group{display:flex;gap:6px;flex-wrap:wrap}.scroll{overflow:auto;margin-top:14px}table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:right}th,td{padding:11px 12px;border-bottom:1px solid #ccd5cf}th{color:#49645a;font-weight:500;font-size:13px}th:first-child,td:first-child{text-align:left;padding-left:0;font-weight:600}details{margin:22px 0;padding:14px 0;border-top:1px solid #ccd5cf}summary{cursor:pointer;font-weight:600}details p{max-width:85ch;margin-top:10px}#note{margin-top:8px}#empty{margin:50px 0}#error:not(:empty){padding-top:14px}#dayStatus{font-weight:600;margin-top:12px}footer{padding-bottom:40px} @media(max-width:700px){.stats{grid-template-columns:1fr 1fr;gap:12px}header>div,.line{gap:8px}section{margin:22px 0}canvas{height:160px}select,button{padding:9px}th,td{padding:9px}dd{font-size:25px}}
+</style></head>
+<body><header><div><b>Paper Desk</b><small id="mode">IBKR Paper · Read only</small></div></header>
+<main><p id="error" role="alert"></p><div id="workerBox"><div id="worker" role="status"><strong id="state">Checking worker…</strong><p id="live" class="muted"></p></div><div id="working"></div></div>
+<section id="feedBox" hidden><div class="line"><h2>Paper TWS · Direct feed</h2><small>Read-only data · No orders</small></div>
+<p id="diagnostic" role="status"></p><p id="direct" class="muted"></p></section>
+<section id="shadowBox" hidden><div class="line"><h2>Relative strength · Cache shadow</h2><small>Simulation only · No orders</small></div>
+<p id="shadowState" role="status"></p><p id="shadowStats" class="muted"></p><div id="shadowTrades"></div></section>
+<p id="empty" hidden>No replay available. Run the local replay with saved IBKR five-minute bars.</p>
+<div id="report" hidden><section><div class="line"><div><h1>Opening range replay</h1><p id="range" class="muted"></p></div>
+<select id="period" aria-label="Replay window"><option value="0">All sessions</option><option value="20">Last 20 sessions</option></select></div>
+<dl class="stats"><div><dt>Net simulated P&amp;L</dt><dd id="net"></dd><small id="count"></small></div>
+<div><dt>Winning trades</dt><dd id="wins"></dd><small id="rate"></small></div><div><dt>Profitable days</dt><dd id="green"></dd><small>Of scored trading days</small></div>
+<div><dt>Month to date</dt><dd id="passed"></dd><small id="target">$1,000–$5,000 net monthly</small></div></dl>
+<figure><div class="line"><h2>Cumulative net P&amp;L</h2><small>USD · after modeled costs</small></div><canvas id="chart" role="img" aria-label="Cumulative replay P and L by session"></canvas><figcaption><span id="first"></span><span id="last"></span></figcaption></figure>
+<p id="note" class="muted"></p></section>
+<section id="days"><div class="line"><h2>Session ledger</h2><div class="group"><button id="older" aria-label="Previous session">Previous</button><select id="date" aria-label="Session date"></select><button id="newer">Next</button></div></div><p id="dayStatus"></p><div id="rows"></div></section>
+<details><summary>Risk rules, coverage and fill assumptions</summary><p>$10,000 fixed starting capital per day. One long position at a time. $50 planned risk per trade, $500 daily ceiling. Wins do not replenish the loss budget. A stop order cannot guarantee a maximum loss.</p><p>Buy a break above the first 30 minutes on elevated volume. Target at least 2.5 times the distance to the stop. Stop entries one hour before the close. Start flattening 15 minutes before the close.</p><p>Historical simulation, not broker fills. Next five-minute bar, limit trade-through, stop first on ambiguity. $2 round trip plus 2¢ per share on stop or timed exit. No queue, partial fills, real-time spread gate or network latency modeled. Missing active-trade bars invalidate a session.</p><p id="coverage"></p></details></div>
+<footer class="muted">US equities · Times Eastern · Monitoring only. No order controls.</footer></main>
+<script>
+const snapshot=/*SNAPSHOT*/null, $=id=>document.getElementById(id), usd=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'});
+const money=v=>v==null?'—':usd.format(v/100), tone=v=>v>0?'gain':v<0?'loss':'';
+let report,days=[],index=0;
+function table(id,labels,values){
+ const area=$(id);area.replaceChildren();if(!values.length)return;
+ const wrap=document.createElement('div'),tab=document.createElement('table');wrap.className='scroll';
+ for(const [i,row] of [labels,...values].entries()){
+  const tr=tab.insertRow();for(const v of row){const c=document.createElement(i?'td':'th');c.textContent=v;tr.append(c)}
+ }wrap.append(tab);area.append(wrap)
+}
+function chart(){
+ if(!days.length)return;
+ const el=$('chart'),ctx=el.getContext('2d'),w=el.clientWidth,h=el.clientHeight,r=devicePixelRatio||1;
+ el.width=w*r;el.height=h*r;ctx.scale(r,r);
+ let total=0;const vals=[0,...days.map(d=>d.net==null?null:(total+=d.net))];
+ const lo=Math.min(0,...vals),hi=Math.max(0,...vals),x=i=>6+i*(w-83)/days.length,y=v=>16+(hi-v)*(h-32)/(hi-lo||1);
+ ctx.font='12px Segoe UI';ctx.textAlign='right';
+ for(const v of new Set([hi,0,lo])){if(v&&Math.abs(y(0)-y(v))<17)continue;ctx.strokeStyle=v?'#d5dcd7':'#899c95';ctx.beginPath();ctx.moveTo(0,y(v));ctx.lineTo(w-70,y(v));ctx.stroke();ctx.fillStyle='#415951';ctx.fillText('$'+Math.round(v/100),w-2,y(v)+4)}
+ ctx.lineWidth=2;ctx.strokeStyle=total<0?'#ac3429':'#00684f';ctx.beginPath();vals.forEach((v,i)=>{if(v!=null){if(!i||vals[i-1]==null)ctx.moveTo(x(i),y(v));else ctx.lineTo(x(i),y(v))}});ctx.stroke();
+ const v=vals[index+1];if(v!=null){ctx.fillStyle='#102c29';ctx.beginPath();ctx.arc(x(index+1),y(v),4,0,Math.PI*2);ctx.fill()}
+ el.setAttribute('aria-label',`Cumulative net P&L: ${money(total)}. Low ${money(lo)}, high ${money(hi)}.`)
+}
+function select(i){
+ index=i;const d=days[i];$('date').value=d.date;$('older').disabled=i===0;$('newer').disabled=i===days.length-1;
+ const month=report.days.filter(x=>x.date.slice(0,7)===d.date.slice(0,7)&&x.date<=d.date);
+ $('passed').textContent=month.some(x=>x.net==null)?'Incomplete':money(month.reduce((a,x)=>a+x.net,0));
+ $('target').textContent=`${d.date.slice(0,7)} · observed only · $1,000–$5,000`;
+ $('dayStatus').textContent=(d.net==null?'Incomplete · excluded':!d.count?'No trades':`${money(d.net)} · ${d.wins}/${d.count} winners`)+` · ${d.symbols} symbols with data`;
+ table('rows',['Stock','Time ET','Shares','Entry','Stop','Target','Exit','Reason','Net'],d.trades.map(t=>[t.symbol,t.start+'–'+t.end,t.qty,money(t.entry),money(t.stop),money(t.target),money(t.exit),t.reason,money(t.pnl)]));chart()
+}
+function render(){
+ const n=Number($('period').value),s=n?report.recent:report.summary;days=report.days.slice(-n);
+ $('range').textContent=`Local five-minute cache · ${s.sessions} sessions · ${report.symbols.length} selected stocks`;
+ $('net').textContent=money(s.net);$('net').className=tone(s.net);$('count').textContent=s.count+' closed trades';$('wins').textContent=s.rate==null?'—':s.rate+'%';$('rate').textContent=s.wins+' winners';
+ $('green').textContent=s.green+' / '+s.traded;
+ $('first').textContent=days[0].date;$('last').textContent=days.at(-1).date;
+ $('note').textContent=`${s.incomplete} incomplete and ${s.sessions-s.traded-s.incomplete} no-trade sessions excluded from scoring. Worst scored day: ${money(s.worst)}.`;
+ $('coverage').textContent=`Watchlist: ${report.symbols.join(', ')}. File errors: ${report.errors.join(', ')||'none'}. Coverage varies. Generated ${report.generated.slice(0,16).replace('T',' ')} ET.`;
+ $('date').replaceChildren(...days.map(d=>new Option(d.date,d.date)));select(days.length-1)
+}
+$('period').onchange=render;
+$('date').onchange=e=>select(e.target.selectedIndex);
+$('older').onclick=()=>select(index-1);
+$('newer').onclick=()=>select(index+1);
+new ResizeObserver(()=>{if($('chart').clientWidth)chart()}).observe($('chart'));
+function update(data){
+ const probe=data['direct-probe'],direct=data.direct;
+ $('feedBox').hidden=!probe&&!direct;
+ for(const [id,label,v] of [['diagnostic','After-close check',probe],['direct','Last direct observation',direct]]){
+  const el=$(id);el.hidden=!v;if(!v)continue;
+  el.className=v.stale||v.status.startsWith('Blocked')?'loss':'muted';
+  el.textContent=`${label} · ${v.at.slice(0,19).replace('T',' ')} ET · ${v.stale?'Stale · ':''}${v.status}`;
+  if(v.collection)el.textContent+=` · ${v.ready} valid · ${Object.keys(v.collection.rejected).length} skipped · ${v.collection.elapsed}s`;
+  if(v.day)el.textContent+=` · ${v.day.count} simulated trades · Net ${money(v.day.net)}`;
+ }
+ const s=data.shadow,a=s?.day,p=a?.active;
+ $('shadowBox').hidden=!s;
+ if(s){
+  $('shadowState').textContent=`${s.stale?'Stale observer · ':''}${s.status} · ${s.at.slice(0,19).replace('T',' ')} ET`;
+  $('shadowState').className=s.stale||a?.incomplete?'loss':'';
+  $('shadowStats').textContent=[a?`Last slot ${a.slot.slice(0,16).replace('T',' ')} ET · ${a.symbols} stocks · ${a.attempts} signals · Net ${money(a.net)} · Risk left ${money(a.remaining)}`:'No recorded session',`${s.summary.traded} traded days · ${s.summary.incomplete} incomplete or pending`].join(' · ');
+  table('shadowTrades',['Simulated','Shares','Limit','Stop','Target','Outcome','Net'],[...(a?.trades||[]),...(p?[p]:[])].map(t=>[t.symbol,t.qty,money(t.entry),money(t.stop),money(t.target),t.reason||(a.incomplete?'Unresolved':a.action),money(t.pnl)]));
+ }
+ $('error').textContent=data.errors.length?'Unreadable cache: '+data.errors.join(', '):'';
+ const w=data.worker,d=w?.day;
+ $('state').textContent=!w?'No worker report':w.stale?'Stale worker report':w.status;
+ $('state').className=w&&(w.stale||/Blocked|Unresolved/.test(w.status))?'loss':'';
+ $('live').textContent=w?`${w.at.slice(0,19).replace('T',' ')} ET · ${w.stale?'Last reported: '+w.status+' · ':''}${d?`Net ${money(d.net)} · Reserved ${money(d.held)} · Risk left ${money(d.remaining)} · ${d.wins}/${d.count} wins`:''}`:'No current IBKR execution evidence. Replay results are separate.';
+ if(w?.scanned!=null)$('live').textContent+=` · ${w.scanned} scanned · ${w.skipped.length} skipped · ${w.candidates.length} setups`;
+
+ table('working',['Paper order','Shares','Limit','Stop','Target','State','Net'],(d?.rows||[]).map(t=>[t.symbol,t.qty,money(t.entry),money(t.stop),money(t.target),t.state,money(t.pnl)]));
+ $('report').hidden=!data.replay;$('empty').hidden=!!data.replay;
+ if(data.replay&&report?.generated!==data.replay.generated){report=data.replay;render()}
+}
+async function poll(){try{const res=await fetch('./api/desk',{cache:'no-store',signal:AbortSignal.timeout(6000)});if(!res.ok)throw Error();update(await res.json())}catch{$('error').textContent='Monitor disconnected. Displayed data may be stale.';$('state').textContent='Unknown'}finally{setTimeout(poll,5000)}}
+if(snapshot){$('workerBox').hidden=true;$('mode').textContent='Historical simulation · Offline';update(snapshot)}else poll();
+</script></body></html>

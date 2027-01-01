@@ -144,9 +144,9 @@
     "semantic_hash": "23418854ad66bc63b710e90bef73318c"
   },
   "memory/daily_decisions.json": {
-    "mtime": 1798472098.2208123,
-    "seen": 1798472894.5361867,
-    "ast_hash": "62d688638cc84eb484664aaeaab6f6bb",
+    "mtime": 1798645275.4492378,
+    "seen": 1798750082.3610413,
+    "ast_hash": "d50ba5950ec6205448f25d68f51fd06c",
     "semantic_hash": ""
   },
   "memory/order_journal_reviews.json": {
@@ -156,9 +156,9 @@
     "semantic_hash": "a47f92efff8d7a388062745b50785c68"
   },
   "memory/order_requests.json": {
-    "mtime": 1798494306.957453,
-    "seen": 1798497220.648241,
-    "ast_hash": "22c9f225348f348cf24cc9d9d7cfb5d4",
+    "mtime": 1798764921.364792,
+    "seen": 1798764925.434529,
+    "ast_hash": "064ddec1b374fc69cc7860933e68761a",
     "semantic_hash": ""
   },
   "migrations/001_inefficiency_reclaim_down.sql": {
@@ -6012,9 +6012,9 @@
     "semantic_hash": ""
   },
   "runtime/sp500_index_history.json": {
-    "mtime": 1798493887.4441137,
-    "seen": 1798497220.650809,
-    "ast_hash": "3ce8402b6c56634895897fa2d39918e4",
+    "mtime": 1798749994.795609,
+    "seen": 1798750082.3625984,
+    "ast_hash": "304f4d9ba4517ddc211942e6123d8d1b",
     "semantic_hash": ""
   },
   "scripts/refresh_sp500_index.py": {
@@ -9407,2128 +9407,724 @@
     "ast_hash": "886758e6ed740dd0a8920d15724d0194",
     "semantic_hash": ""
   },
-  ".claude/settings.local.json": {
-    "mtime": 1782132345.5665512,
-    "seen": 1798497220.646907,
-    "ast_hash": "55d1403a565be42a62c8c94aae5cbe92",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_test_tmp/test_after_hours_downloader_di0/cache/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793712405.2055597,
-    "seen": 1798497220.6482446,
-    "ast_hash": "c87c0e450f0dedbb8d75e14844f58840",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_test_tmp/test_after_hours_downloader_di0/fail.json": {
-    "mtime": 1793712405.276018,
-    "seen": 1798497220.648247,
-    "ast_hash": "d476d56f7324bc9a4471caca2f434c6c",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_test_tmp/test_after_hours_downloader_di0/state.json": {
-    "mtime": 1793712405.2581923,
-    "seen": 1798497220.6482487,
-    "ast_hash": "9bacb6d6b74df05e60d783160a8806c9",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_test_tmp/test_corrupt_missing_and_overs0/corrupt.json": {
-    "mtime": 1793712410.9397676,
-    "seen": 1798497220.6482503,
-    "ast_hash": "f95b70fdc3088560732a5ac135644506",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_test_tmp/test_corrupt_missing_and_overs0/large.json": {
-    "mtime": 1793712410.9407701,
-    "seen": 1798497220.6482522,
-    "ast_hash": "cfb767f225d58469c5de3632a8803958",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_test_tmp/test_existing_spy_snapshot_run0/research/frozen/snapshots/SNAP-6d5f0e1b1c93c7d07c524816.json": {
-    "mtime": 1793712411.3331008,
-    "seen": 1798497220.6482537,
-    "ast_hash": "39eb9be9549b7c0ebd908dfc46403fa0",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_test_tmp/test_existing_spy_snapshot_run0/research/frozen/snapshots/SNAP-91c21a2a413382165f745d32.json": {
-    "mtime": 1793712411.390599,
-    "seen": 1798497220.6482553,
-    "ast_hash": "97bf1d09d67f762ac9ad51bf5f95f8c6",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_test_tmp/test_existing_spy_snapshot_run0/research/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793712411.2481651,
-    "seen": 1798497220.648257,
-    "ast_hash": "02e321034c118f5b45a69e07989aa587",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_test_tmp/test_explicit_scheduler_manual0/cache/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793712405.319318,
-    "seen": 1798497220.6482584,
-    "ast_hash": "ce9357534893e0898a578d4601b55b8e",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_test_tmp/test_explicit_scheduler_manual0/state.json": {
-    "mtime": 1793712405.3383672,
-    "seen": 1798497220.6482606,
-    "ast_hash": "4b44c4d078748b6abe04a6005d122cfa",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_test_tmp/test_file_probe_parses_complet0/status.json": {
-    "mtime": 1793712410.890728,
-    "seen": 1798497220.648263,
-    "ast_hash": "99ce829c128de5e7c4bef3a9ec89574f",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_test_tmp/test_gaussian_original_snapsho0/research/frozen/snapshots/SNAP-1324ac8f6534e6f3684aa890.json": {
-    "mtime": 1793712405.6044698,
-    "seen": 1798497220.6482644,
-    "ast_hash": "cf84e972823aa0cf994c0f9521d2e2b0",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_test_tmp/test_gaussian_original_snapsho0/research/frozen/snapshots/SNAP-4b85622704edc7148bbc26e5.json": {
-    "mtime": 1793712405.5689237,
-    "seen": 1798497220.6482663,
-    "ast_hash": "c2e03218dcd1cf1982ebe2162afb0f7e",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_test_tmp/test_gaussian_original_snapsho0/research/frozen/snapshots/SNAP-8433a03a3ad9bf7ee16b982a.json": {
-    "mtime": 1793712407.2487996,
-    "seen": 1798497220.648268,
-    "ast_hash": "c216591d4baa22b42f01ffb420369695",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_test_tmp/test_gaussian_original_snapsho0/research/frozen/snapshots/SNAP-b72f08e44aa0c33cc4f32f5d.json": {
-    "mtime": 1793712407.2872744,
-    "seen": 1798497220.6482701,
-    "ast_hash": "98b0fc591d1223ab3aeba1c7b4c98aa3",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_test_tmp/test_gaussian_original_snapsho0/research/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793712407.1802118,
-    "seen": 1798497220.6482718,
-    "ast_hash": "fb4fc777467744c6fe23f9d4fc2374c0",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_test_tmp/test_offline_data_status_repor0/research/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793712408.9586444,
-    "seen": 1798497220.6482737,
-    "ast_hash": "8364e0552d632258f69284d32a5155cb",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_test_tmp/test_portfolio_and_benchmark_s0/frozen/snapshots/SNAP-3819dcab67d6fd23efd0db00.json": {
-    "mtime": 1793712405.1603005,
-    "seen": 1798497220.6482751,
-    "ast_hash": "ff299334fae7820bd6c7bf22c1327ee3",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_test_tmp/test_portfolio_and_benchmark_s0/frozen/snapshots/SNAP-9805911e313aac9733175611.json": {
-    "mtime": 1793712405.1304088,
-    "seen": 1798497220.648277,
-    "ast_hash": "de499a7c91f64ee0c8da18dab34443ee",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_test_tmp/test_production_gate_requires_0/status.json": {
-    "mtime": 1793712408.9946904,
-    "seen": 1798497220.6482785,
-    "ast_hash": "166940eea374071c6fd17c4aad575d51",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_test_tmp/test_research_cache_and_snapsh0/research/frozen/snapshots/SNAP-253b515019de99a727d6e331.json": {
-    "mtime": 1793712404.7908056,
-    "seen": 1798497220.6482801,
-    "ast_hash": "15868d577a0b4c106c943775eb1a2da6",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_test_tmp/test_research_cache_and_snapsh0/research/frozen/snapshots/SNAP-74b1bf680d84c73f2bb9d5ba.json": {
-    "mtime": 1793712404.889937,
-    "seen": 1798497220.6482816,
-    "ast_hash": "4a517c0166b276fc50b6642797d91576",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_test_tmp/test_research_cache_and_snapsh0/research/mutable/manifests/AMD__daily.json": {
-    "mtime": 1793712404.965483,
-    "seen": 1798497220.6482835,
-    "ast_hash": "934932fe147bb0e4c52da04e7cb3d4d8",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_test_tmp/test_research_cache_and_snapsh0/research/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793712404.8682952,
-    "seen": 1798497220.6482852,
-    "ast_hash": "010d0b81aa9f9e5072cc01f6fbc834b7",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_test_tmp/test_snapshot_corruption_missi0/frozen/snapshots/SNAP-253b515019de99a727d6e331.json": {
-    "mtime": 1793712405.0911531,
-    "seen": 1798497220.6482868,
-    "ast_hash": "d85dbde7732acfd9e81169066b9e17f8",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v161_finalcheck/test_collector_range_checkpoin0/checkpoints/spy-test.json": {
-    "mtime": 1793719170.5736392,
-    "seen": 1798497220.648288,
-    "ast_hash": "5af3177bc716e14840c7af2bc12e9f25",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v161_finalcheck/test_collector_range_checkpoin0/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793719170.570639,
-    "seen": 1798497220.6482897,
-    "ast_hash": "475e1bbed4f32663b41c302f086b22b2",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v161_finalcheck/test_collector_writes_research0/frozen/snapshots/SNAP-4807f147a12078a336462baa.json": {
-    "mtime": 1793719140.5090892,
-    "seen": 1798497220.6482916,
-    "ast_hash": "f8297a5ebcc514b0eac63af01df5d890",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v161_finalcheck/test_collector_writes_research0/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793719140.497853,
-    "seen": 1798497220.648294,
-    "ast_hash": "153db3901351a323f0210c5348ac32d7",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v161_finalcheck/test_corrupted_snapshot_is_rej0/frozen/snapshots/SNAP-c5ba73cc9ac966639ff50246.json": {
-    "mtime": 1793719170.6573455,
-    "seen": 1798497220.648296,
-    "ast_hash": "01a3e156fa51b206ccdf0ce11d6ba5fd",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v161_finalcheck/test_lifecycle_owns_only_its_r0/health.json": {
-    "mtime": 1793719140.1931045,
-    "seen": 1798497220.6482985,
-    "ast_hash": "38c6b7c1d9a912130cf255bf2ae80cf6",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v161_finalcheck/test_snapshot_is_immutable_and0/frozen/snapshots/SNAP-4c682d83c4f9a0b897f3abd1.json": {
-    "mtime": 1793719170.6020038,
-    "seen": 1798497220.6483002,
-    "ast_hash": "1f162ac157c474351ae430629fb2978f",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v161_preflight/test_collector_range_checkpoin0/checkpoints/spy-test.json": {
-    "mtime": 1793719083.1289792,
-    "seen": 1798497220.648302,
-    "ast_hash": "7eb9c88a29cdac725e9d89e0e6824ca2",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v161_preflight/test_collector_range_checkpoin0/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793719083.1269796,
-    "seen": 1798497220.6483035,
-    "ast_hash": "52d7783d1229abc6055dd91cb7bc44c6",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v161_preflight/test_collector_writes_research0/frozen/snapshots/SNAP-4807f147a12078a336462baa.json": {
-    "mtime": 1793719053.0481527,
-    "seen": 1798497220.6483054,
-    "ast_hash": "0ba27ebff3f109beae8ff8073baf7c02",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v161_preflight/test_collector_writes_research0/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793719053.0349646,
-    "seen": 1798497220.6483068,
-    "ast_hash": "85d39d29842736682130b2e134808d0e",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v161_preflight/test_corrupted_snapshot_is_rej0/frozen/snapshots/SNAP-c5ba73cc9ac966639ff50246.json": {
-    "mtime": 1793719083.2039685,
-    "seen": 1798497220.6483088,
-    "ast_hash": "3d26e85a0a1c2cd37588b0dd3e466202",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v161_preflight/test_lifecycle_owns_only_its_r0/health.json": {
-    "mtime": 1793719052.6742303,
-    "seen": 1798497220.6483104,
-    "ast_hash": "146d3e4a724428403d84db38a9630109",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v161_preflight/test_snapshot_is_immutable_and0/frozen/snapshots/SNAP-4c682d83c4f9a0b897f3abd1.json": {
-    "mtime": 1793719083.154406,
-    "seen": 1798497220.648312,
-    "ast_hash": "4eabcc1ca7b69593a069fdcbe9c90fbd",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_core_extract/test_collector_range_checkpoin0/checkpoints/spy-test.json": {
-    "mtime": 1793716280.3622699,
-    "seen": 1798497220.6483135,
-    "ast_hash": "ee87c1c76658d1d3b11fe82ef81085b1",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_core_extract/test_collector_range_checkpoin0/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793716280.3574023,
-    "seen": 1798497220.6483154,
-    "ast_hash": "ef7a64da5f8b25bebe4fdaad01f13679",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_core_extract/test_collector_writes_research0/frozen/snapshots/SNAP-4807f147a12078a336462baa.json": {
-    "mtime": 1793716250.2927766,
-    "seen": 1798497220.6483169,
-    "ast_hash": "c16b526c9d83ee36ea235edb5e390a90",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_core_extract/test_collector_writes_research0/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793716250.2804105,
-    "seen": 1798497220.6483183,
-    "ast_hash": "136cd72c7a5d9d152d1bc4483552b5a1",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_core_extract/test_corrupted_snapshot_is_rej0/frozen/snapshots/SNAP-c5ba73cc9ac966639ff50246.json": {
-    "mtime": 1793716280.4417663,
-    "seen": 1798497220.64832,
-    "ast_hash": "e63439966a635e43e0672237befe8eba",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_core_extract/test_lifecycle_owns_only_its_r0/health.json": {
-    "mtime": 1793716249.9347267,
-    "seen": 1798497220.6483219,
-    "ast_hash": "bf6cfa5bdd77fda5c09731072a7871b0",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_core_extract/test_snapshot_is_immutable_and0/frozen/snapshots/SNAP-4c682d83c4f9a0b897f3abd1.json": {
-    "mtime": 1793716280.38764,
-    "seen": 1798497220.648323,
-    "ast_hash": "20578cae249a7322372f44d3c873410e",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_core_isolation/test_lifecycle_owns_only_its_r0/health.json": {
-    "mtime": 1793716299.424718,
-    "seen": 1798497220.6483245,
-    "ast_hash": "e150f2f09e60c70b2d9bde7d0a4c9d55",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_frontend/test_lifecycle_owns_only_its_r0/health.json": {
-    "mtime": 1793716819.618086,
-    "seen": 1798497220.6483262,
-    "ast_hash": "45151199e637118cd6b949cf07a31793",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_lock_retry2/test_snapshot_corruption_missi0/frozen/snapshots/SNAP-253b515019de99a727d6e331.json": {
-    "mtime": 1793715406.038821,
-    "seen": 1798497220.6483283,
-    "ast_hash": "68db0882e1c72687c5b717a0c7754395",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_lock_retry3/test_snapshot_corruption_missi0/frozen/snapshots/SNAP-253b515019de99a727d6e331.json": {
-    "mtime": 1793715880.5221777,
-    "seen": 1798497220.64833,
-    "ast_hash": "195dc5479e164ac3d9e3a10797f8dacc",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_lock_retry/test_snapshot_corruption_missi0/frozen/snapshots/SNAP-253b515019de99a727d6e331.json": {
-    "mtime": 1793715383.1629205,
-    "seen": 1798497220.648332,
-    "ast_hash": "9856f28ed3a9ec9154eb98efaef1cd2e",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_core/test_after_hours_downloader_di0/cache/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793716327.7303407,
-    "seen": 1798497220.648334,
-    "ast_hash": "b7ea4a50da01d336dd0d77c9b245b2ac",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_core/test_after_hours_downloader_di0/fail.json": {
-    "mtime": 1793716327.787405,
-    "seen": 1798497220.648336,
-    "ast_hash": "a4ac0cc2cbba1a2aecddc2376ce7cfcd",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_core/test_after_hours_downloader_di0/state.json": {
-    "mtime": 1793716327.7735069,
-    "seen": 1798497220.6483376,
-    "ast_hash": "4acd3c7f901b7ede604858b131dab333",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_core/test_collector_range_checkpoin0/checkpoints/spy-test.json": {
-    "mtime": 1793716364.7086608,
-    "seen": 1798497220.6483395,
-    "ast_hash": "fa762d33a96c3381041b9b2a582fbd0e",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_core/test_collector_range_checkpoin0/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793716364.7033517,
-    "seen": 1798497220.648341,
-    "ast_hash": "c562e97412791e777323afb534c18220",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_core/test_collector_writes_research0/frozen/snapshots/SNAP-4807f147a12078a336462baa.json": {
-    "mtime": 1793716334.6339874,
-    "seen": 1798497220.6483426,
-    "ast_hash": "cd7adf5cade95a42d7fc51c3fc6af867",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_core/test_collector_writes_research0/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793716334.6210036,
-    "seen": 1798497220.648344,
-    "ast_hash": "61d614b106605193213b3718fae0ae41",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_core/test_corrupt_missing_and_overs0/corrupt.json": {
-    "mtime": 1793716332.159034,
-    "seen": 1798497220.6483457,
-    "ast_hash": "f95b70fdc3088560732a5ac135644506",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_core/test_corrupt_missing_and_overs0/large.json": {
-    "mtime": 1793716332.1602569,
-    "seen": 1798497220.6483474,
-    "ast_hash": "cfb767f225d58469c5de3632a8803958",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_core/test_corrupted_snapshot_is_rej0/frozen/snapshots/SNAP-c5ba73cc9ac966639ff50246.json": {
-    "mtime": 1793716364.7912087,
-    "seen": 1798497220.6483495,
-    "ast_hash": "ad23561498dc703bccaf4d311e2d9085",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_core/test_existing_spy_snapshot_run0/research/frozen/snapshots/SNAP-6d5f0e1b1c93c7d07c524816.json": {
-    "mtime": 1793716330.5278776,
-    "seen": 1798497220.648351,
-    "ast_hash": "895ddaf332c8a0502b9a3a7f93ab8974",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_core/test_existing_spy_snapshot_run0/research/frozen/snapshots/SNAP-91c21a2a413382165f745d32.json": {
-    "mtime": 1793716330.5658011,
-    "seen": 1798497220.6483526,
-    "ast_hash": "75cdda9d9ab270be7848a2d6d71eabfc",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_core/test_existing_spy_snapshot_run0/research/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793716330.4729817,
-    "seen": 1798497220.6483538,
-    "ast_hash": "373bdde00e4904cdaae6d689ad3f4885",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_core/test_explicit_scheduler_manual0/cache/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793716327.8264074,
-    "seen": 1798497220.6483552,
-    "ast_hash": "c7a3f2beca0c88e93e56fba75c5e4075",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_core/test_explicit_scheduler_manual0/state.json": {
-    "mtime": 1793716327.8416057,
-    "seen": 1798497220.648357,
-    "ast_hash": "f84c59d90282836486b3ec1ccbf8f24f",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_core/test_file_probe_parses_complet0/status.json": {
-    "mtime": 1793716332.1212792,
-    "seen": 1798497220.6483583,
-    "ast_hash": "99ce829c128de5e7c4bef3a9ec89574f",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_core/test_gaussian_original_snapsho0/research/frozen/snapshots/SNAP-1324ac8f6534e6f3684aa890.json": {
-    "mtime": 1793716328.013428,
-    "seen": 1798497220.6483598,
-    "ast_hash": "2e0c51aa7c85f7b7dc6bb22e51b25703",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_core/test_gaussian_original_snapsho0/research/frozen/snapshots/SNAP-4b85622704edc7148bbc26e5.json": {
-    "mtime": 1793716327.980572,
-    "seen": 1798497220.648361,
-    "ast_hash": "4ea87ac8e22733f44994647776c464d2",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_core/test_gaussian_original_snapsho0/research/frozen/snapshots/SNAP-8433a03a3ad9bf7ee16b982a.json": {
-    "mtime": 1793716329.0310266,
-    "seen": 1798497220.6483624,
-    "ast_hash": "c416c53417a377439679e3e0a08feda3",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_core/test_gaussian_original_snapsho0/research/frozen/snapshots/SNAP-b72f08e44aa0c33cc4f32f5d.json": {
-    "mtime": 1793716329.0606205,
-    "seen": 1798497220.6483643,
-    "ast_hash": "31113cea33ef1d8a8af663925f08410d",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_core/test_gaussian_original_snapsho0/research/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793716328.9883356,
-    "seen": 1798497220.6483657,
-    "ast_hash": "3055639610721b280f64490354bfe9f7",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_core/test_lifecycle_owns_only_its_r0/health.json": {
-    "mtime": 1793716334.3341403,
-    "seen": 1798497220.6483676,
-    "ast_hash": "78c2d040e2ea68ce3173a57c246791ff",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_core/test_offline_data_status_repor0/research/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793716330.3108363,
-    "seen": 1798497220.648369,
-    "ast_hash": "49e0380129697b8caafb534f3335256f",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_core/test_portfolio_and_benchmark_s0/frozen/snapshots/SNAP-3819dcab67d6fd23efd0db00.json": {
-    "mtime": 1793716327.692398,
-    "seen": 1798497220.648371,
-    "ast_hash": "1d89b8281df44c5ec404d2e6de3405e2",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_core/test_portfolio_and_benchmark_s0/frozen/snapshots/SNAP-9805911e313aac9733175611.json": {
-    "mtime": 1793716327.65773,
-    "seen": 1798497220.648373,
-    "ast_hash": "406ebaca81b24fa50db5c73a5305f5a4",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_core/test_production_gate_requires_0/status.json": {
-    "mtime": 1793716332.4065838,
-    "seen": 1798497220.6483746,
-    "ast_hash": "5b41be85a4166b3908558c5c0df9f2b0",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_core/test_research_cache_and_snapsh0/research/frozen/snapshots/SNAP-253b515019de99a727d6e331.json": {
-    "mtime": 1793716327.4087975,
-    "seen": 1798497220.6483757,
-    "ast_hash": "4e988ee2d3643e08bf3df122d4681efa",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_core/test_research_cache_and_snapsh0/research/frozen/snapshots/SNAP-74b1bf680d84c73f2bb9d5ba.json": {
-    "mtime": 1793716327.473701,
-    "seen": 1798497220.6483772,
-    "ast_hash": "6508fc844d27d73e7151f867eeeda8a3",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_core/test_research_cache_and_snapsh0/research/mutable/manifests/AMD__daily.json": {
-    "mtime": 1793716327.522223,
-    "seen": 1798497220.6483786,
-    "ast_hash": "a7b1670244c23061d06ecd21a5ddb7f0",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_core/test_research_cache_and_snapsh0/research/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793716327.4524057,
-    "seen": 1798497220.64838,
-    "ast_hash": "b0068ed6dad6a4254af2fbc809545d31",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_core/test_snapshot_corruption_missi0/frozen/snapshots/SNAP-253b515019de99a727d6e331.json": {
-    "mtime": 1793716327.6191845,
-    "seen": 1798497220.6483817,
-    "ast_hash": "336b7ecd2950ace3c7a5e8ebedfea739",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_core/test_snapshot_is_immutable_and0/frozen/snapshots/SNAP-4c682d83c4f9a0b897f3abd1.json": {
-    "mtime": 1793716364.735993,
-    "seen": 1798497220.6483834,
-    "ast_hash": "8b96426862a974128c6eb039a88691db",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_final2/test_after_hours_downloader_di0/cache/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793715901.2937007,
-    "seen": 1798497220.648385,
-    "ast_hash": "8f7767acdf88acc9241173b9be16618a",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_final2/test_after_hours_downloader_di0/fail.json": {
-    "mtime": 1793715901.3829637,
-    "seen": 1798497220.6483865,
-    "ast_hash": "ed5f2b18439b450713da7eaf9a2fc0d0",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_final2/test_after_hours_downloader_di0/state.json": {
-    "mtime": 1793715901.3698475,
-    "seen": 1798497220.6483881,
-    "ast_hash": "c511aabb5e1b91b134744c4ad06c639d",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_final2/test_collector_range_checkpoin0/checkpoints/spy-test.json": {
-    "mtime": 1793715939.9222493,
-    "seen": 1798497220.6483896,
-    "ast_hash": "3c437d16eff23556f391b2337e1d1302",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_final2/test_collector_range_checkpoin0/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793715939.917719,
-    "seen": 1798497220.6483912,
-    "ast_hash": "6d7b14d0e54741de7726d237978eb2eb",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_final2/test_collector_writes_research0/frozen/snapshots/SNAP-4807f147a12078a336462baa.json": {
-    "mtime": 1793715909.8524618,
-    "seen": 1798497220.6483927,
-    "ast_hash": "2608fec9e2e2565d4ccadc697fe7a941",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_final2/test_collector_writes_research0/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793715909.8397799,
-    "seen": 1798497220.6483946,
-    "ast_hash": "0304f6611617aab973b702213933193e",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_final2/test_corrupt_missing_and_overs0/corrupt.json": {
-    "mtime": 1793715907.559212,
-    "seen": 1798497220.648396,
-    "ast_hash": "f95b70fdc3088560732a5ac135644506",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_final2/test_corrupt_missing_and_overs0/large.json": {
-    "mtime": 1793715907.5612166,
-    "seen": 1798497220.6483972,
-    "ast_hash": "cfb767f225d58469c5de3632a8803958",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_final2/test_corrupted_snapshot_is_rej0/frozen/snapshots/SNAP-c5ba73cc9ac966639ff50246.json": {
-    "mtime": 1793715940.0072427,
-    "seen": 1798497220.6483986,
-    "ast_hash": "b06e9422ca7ba4206ea3494be95c6b40",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_final2/test_existing_spy_snapshot_run0/research/frozen/snapshots/SNAP-6d5f0e1b1c93c7d07c524816.json": {
-    "mtime": 1793715905.3654592,
-    "seen": 1798497220.6483998,
-    "ast_hash": "18a1a7b5a6a0933f82aed82b8eaff96d",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_final2/test_existing_spy_snapshot_run0/research/frozen/snapshots/SNAP-91c21a2a413382165f745d32.json": {
-    "mtime": 1793715905.405118,
-    "seen": 1798497220.6484015,
-    "ast_hash": "01af1e2e608636e79b2d60c5dde2a5ea",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_final2/test_existing_spy_snapshot_run0/research/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793715905.3005505,
-    "seen": 1798497220.648403,
-    "ast_hash": "b35eb2ec7bbcc1ea7f820f97ccbfb300",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_final2/test_explicit_scheduler_manual0/cache/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793715901.4219491,
-    "seen": 1798497220.6484048,
-    "ast_hash": "3292d6164981db28ee9df124a49039b8",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_final2/test_explicit_scheduler_manual0/state.json": {
-    "mtime": 1793715901.4378464,
-    "seen": 1798497220.6484072,
-    "ast_hash": "41435ff0e2d4d584084e1da509fc6701",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_final2/test_file_probe_parses_complet0/status.json": {
-    "mtime": 1793715907.5308156,
-    "seen": 1798497220.6484094,
-    "ast_hash": "99ce829c128de5e7c4bef3a9ec89574f",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_final2/test_gaussian_original_snapsho0/research/frozen/snapshots/SNAP-1324ac8f6534e6f3684aa890.json": {
-    "mtime": 1793715901.6358204,
-    "seen": 1798497220.648411,
-    "ast_hash": "9d9da33aac287c1928f543d9d3dada86",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_final2/test_gaussian_original_snapsho0/research/frozen/snapshots/SNAP-4b85622704edc7148bbc26e5.json": {
-    "mtime": 1793715901.6023536,
-    "seen": 1798497220.6484141,
-    "ast_hash": "662015d7d531774b378528e6aebc9bfe",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_final2/test_gaussian_original_snapsho0/research/frozen/snapshots/SNAP-8433a03a3ad9bf7ee16b982a.json": {
-    "mtime": 1793715903.1909418,
-    "seen": 1798497220.648417,
-    "ast_hash": "e28621c5e75cb9be3554a10fbbdccc2e",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_final2/test_gaussian_original_snapsho0/research/frozen/snapshots/SNAP-b72f08e44aa0c33cc4f32f5d.json": {
-    "mtime": 1793715903.2223196,
-    "seen": 1798497220.6484194,
-    "ast_hash": "9a13ac91ce1de1e017c117dd36802bf3",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_final2/test_gaussian_original_snapsho0/research/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793715903.1470714,
-    "seen": 1798497220.648421,
-    "ast_hash": "7c011737dfeadf4537f62989b7906593",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_final2/test_lifecycle_owns_only_its_r0/health.json": {
-    "mtime": 1793715909.5642319,
-    "seen": 1798497220.648423,
-    "ast_hash": "86c6d6ca1f353c978405171ad210d26f",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_final2/test_offline_data_status_repor0/research/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793715905.0770912,
-    "seen": 1798497220.648425,
-    "ast_hash": "cefba274dbd1b0de9dd4e5540a5d98f0",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_final2/test_portfolio_and_benchmark_s0/frozen/snapshots/SNAP-3819dcab67d6fd23efd0db00.json": {
-    "mtime": 1793715901.1443417,
-    "seen": 1798497220.648427,
-    "ast_hash": "97f42b6d1e39faa87e73c80e109eeac9",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_final2/test_portfolio_and_benchmark_s0/frozen/snapshots/SNAP-9805911e313aac9733175611.json": {
-    "mtime": 1793715901.114991,
-    "seen": 1798497220.648429,
-    "ast_hash": "56111ac926e45329e0f087bc8d9ed90c",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_final2/test_production_gate_requires_0/status.json": {
-    "mtime": 1793715907.8651297,
-    "seen": 1798497220.648431,
-    "ast_hash": "da5282fa7f25fbc56a27935b7c8830cc",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_final2/test_research_cache_and_snapsh0/research/frozen/snapshots/SNAP-253b515019de99a727d6e331.json": {
-    "mtime": 1793715900.8399856,
-    "seen": 1798497220.6484334,
-    "ast_hash": "fe11f001b987049f928d7dbcaa2b2bf9",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_final2/test_research_cache_and_snapsh0/research/frozen/snapshots/SNAP-74b1bf680d84c73f2bb9d5ba.json": {
-    "mtime": 1793715900.9066615,
-    "seen": 1798497220.648436,
-    "ast_hash": "518f05d54bd1b148fd09f92b219c7f5b",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_final2/test_research_cache_and_snapsh0/research/mutable/manifests/AMD__daily.json": {
-    "mtime": 1793715900.9618683,
-    "seen": 1798497220.6484382,
-    "ast_hash": "f444c588e2897c0c6b8b8e003c23fbb2",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_final2/test_research_cache_and_snapsh0/research/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793715900.8852034,
-    "seen": 1798497220.6484404,
-    "ast_hash": "daeb481859339decb1aad50bae987051",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_final2/test_snapshot_corruption_missi0/frozen/snapshots/SNAP-253b515019de99a727d6e331.json": {
-    "mtime": 1793715901.0802104,
-    "seen": 1798497220.648442,
-    "ast_hash": "1a6e5be0167248e4ba5e583d3f6ed474",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_final2/test_snapshot_is_immutable_and0/frozen/snapshots/SNAP-4c682d83c4f9a0b897f3abd1.json": {
-    "mtime": 1793715939.9501414,
-    "seen": 1798497220.6484442,
-    "ast_hash": "dcb846b53f3562d169d65a198fdd57cd",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_final/test_after_hours_downloader_di0/cache/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793715824.0383468,
-    "seen": 1798497220.6484463,
-    "ast_hash": "27bcc06015ef73a987512418060d1470",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_final/test_after_hours_downloader_di0/fail.json": {
-    "mtime": 1793715824.1032097,
-    "seen": 1798497220.6484482,
-    "ast_hash": "3cf4691d06ea22c89074c8281e31cd8d",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_final/test_after_hours_downloader_di0/state.json": {
-    "mtime": 1793715824.089552,
-    "seen": 1798497220.6484504,
-    "ast_hash": "7037d7ccba094b03545cd0d80c44530f",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_final/test_collector_range_checkpoin0/checkpoints/spy-test.json": {
-    "mtime": 1793715861.7275345,
-    "seen": 1798497220.6484535,
-    "ast_hash": "dc39daf3fde12ceb73520d033b3b4540",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_final/test_collector_range_checkpoin0/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793715861.7231195,
-    "seen": 1798497220.6484563,
-    "ast_hash": "c6332c047e0dd56ebc510433a0ebc1fb",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_final/test_collector_writes_research0/frozen/snapshots/SNAP-4807f147a12078a336462baa.json": {
-    "mtime": 1793715831.6572115,
-    "seen": 1798497220.6484585,
-    "ast_hash": "853368236cd6a577bda6d514f9894d07",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_final/test_collector_writes_research0/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793715831.6445844,
-    "seen": 1798497220.6484601,
-    "ast_hash": "14ff9c74d041807bc0351c91bf264bc1",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_final/test_corrupt_missing_and_overs0/corrupt.json": {
-    "mtime": 1793715829.139869,
-    "seen": 1798497220.6484613,
-    "ast_hash": "f95b70fdc3088560732a5ac135644506",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_final/test_corrupt_missing_and_overs0/large.json": {
-    "mtime": 1793715829.1421194,
-    "seen": 1798497220.6484628,
-    "ast_hash": "cfb767f225d58469c5de3632a8803958",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_final/test_corrupted_snapshot_is_rej0/frozen/snapshots/SNAP-c5ba73cc9ac966639ff50246.json": {
-    "mtime": 1793715861.8366697,
-    "seen": 1798497220.6484644,
-    "ast_hash": "03d2cdb2015193cf126b31208ef8a936",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_final/test_existing_spy_snapshot_run0/research/frozen/snapshots/SNAP-6d5f0e1b1c93c7d07c524816.json": {
-    "mtime": 1793715827.6430862,
-    "seen": 1798497220.648466,
-    "ast_hash": "a7bde8430c7c1b21b2f328c4284a6eef",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_final/test_existing_spy_snapshot_run0/research/frozen/snapshots/SNAP-91c21a2a413382165f745d32.json": {
-    "mtime": 1793715827.681864,
-    "seen": 1798497220.6484678,
-    "ast_hash": "3fe3bf399236f38621d3609ce4d57923",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_final/test_existing_spy_snapshot_run0/research/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793715827.586776,
-    "seen": 1798497220.6484692,
-    "ast_hash": "76c707a52ee433d0ec5410e043749558",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_final/test_explicit_scheduler_manual0/cache/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793715824.1412246,
-    "seen": 1798497220.648471,
-    "ast_hash": "ac5fc66b9762ca3941547f262961aece",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_final/test_explicit_scheduler_manual0/state.json": {
-    "mtime": 1793715824.153664,
-    "seen": 1798497220.6484728,
-    "ast_hash": "1ebdba9eb76b321c982f9a929821690d",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_final/test_file_probe_parses_complet0/status.json": {
-    "mtime": 1793715829.1146088,
-    "seen": 1798497220.6484747,
-    "ast_hash": "99ce829c128de5e7c4bef3a9ec89574f",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_final/test_gaussian_original_snapsho0/research/frozen/snapshots/SNAP-1324ac8f6534e6f3684aa890.json": {
-    "mtime": 1793715824.3804958,
-    "seen": 1798497220.6484761,
-    "ast_hash": "2b779cf883bf261bf1a881d93a8c3f68",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_final/test_gaussian_original_snapsho0/research/frozen/snapshots/SNAP-4b85622704edc7148bbc26e5.json": {
-    "mtime": 1793715824.329919,
-    "seen": 1798497220.648478,
-    "ast_hash": "e17086e908c2c262e220eaa5fc743e9f",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_final/test_gaussian_original_snapsho0/research/frozen/snapshots/SNAP-8433a03a3ad9bf7ee16b982a.json": {
-    "mtime": 1793715825.8984196,
-    "seen": 1798497220.64848,
-    "ast_hash": "d83bd6fc9e8ba2ace609992110f98f87",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_final/test_gaussian_original_snapsho0/research/frozen/snapshots/SNAP-b72f08e44aa0c33cc4f32f5d.json": {
-    "mtime": 1793715825.9306288,
-    "seen": 1798497220.648483,
-    "ast_hash": "56dcc5394313029709b8c33dbc8c82e0",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_final/test_gaussian_original_snapsho0/research/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793715825.8453605,
-    "seen": 1798497220.6484854,
-    "ast_hash": "1985e6d164af92128ba5246d143ff378",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_final/test_lifecycle_owns_only_its_r0/health.json": {
-    "mtime": 1793715831.3698218,
-    "seen": 1798497220.6484869,
-    "ast_hash": "ddcbdb0f98615e2e5318218a13547a9f",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_final/test_offline_data_status_repor0/research/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793715827.3656487,
-    "seen": 1798497220.6484888,
-    "ast_hash": "6acc7b9f7f2b1e33f92d70ba11b56a9c",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_final/test_portfolio_and_benchmark_s0/frozen/snapshots/SNAP-3819dcab67d6fd23efd0db00.json": {
-    "mtime": 1793715823.987592,
-    "seen": 1798497220.6484916,
-    "ast_hash": "76c04a35051125d547384e8a51bc04a4",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_final/test_portfolio_and_benchmark_s0/frozen/snapshots/SNAP-9805911e313aac9733175611.json": {
-    "mtime": 1793715823.962611,
-    "seen": 1798497220.6484942,
-    "ast_hash": "228d1bbaa009d763c4734f4a853a39ec",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_final/test_production_gate_requires_0/status.json": {
-    "mtime": 1793715829.5010128,
-    "seen": 1798497220.6484964,
-    "ast_hash": "069a3d6027e49f6eb43595689d46b72e",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_final/test_research_cache_and_snapsh0/research/frozen/snapshots/SNAP-253b515019de99a727d6e331.json": {
-    "mtime": 1793715822.93989,
-    "seen": 1798497220.6484997,
-    "ast_hash": "7d0ac201bac82b7aedad4bfdb8794db8",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_final/test_research_cache_and_snapsh0/research/frozen/snapshots/SNAP-74b1bf680d84c73f2bb9d5ba.json": {
-    "mtime": 1793715822.9997773,
-    "seen": 1798497220.648502,
-    "ast_hash": "8a8692975dccf3a20fdc96bd4881b72f",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_final/test_research_cache_and_snapsh0/research/mutable/manifests/AMD__daily.json": {
-    "mtime": 1793715823.0511024,
-    "seen": 1798497220.6485038,
-    "ast_hash": "bf71e43f3f6ede1abd718c6da7923800",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_final/test_research_cache_and_snapsh0/research/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793715822.9834151,
-    "seen": 1798497220.6485057,
-    "ast_hash": "94ab360a7e6eccaf365f78661cc8102e",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_final/test_snapshot_corruption_missi0/frozen/snapshots/SNAP-253b515019de99a727d6e331.json": {
-    "mtime": 1793715823.0872488,
-    "seen": 1798497220.6485074,
-    "ast_hash": "e6279e3a98c3d6b61e85f560df962a2e",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_final/test_snapshot_is_immutable_and0/frozen/snapshots/SNAP-4c682d83c4f9a0b897f3abd1.json": {
-    "mtime": 1793715861.7607918,
-    "seen": 1798497220.6485093,
-    "ast_hash": "130568a60b0b41cf5171428b5e77833e",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_parity/test_after_hours_downloader_di0/cache/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793716846.9387639,
-    "seen": 1798497220.6485112,
-    "ast_hash": "627696e3569b82edc28058fc04983eb7",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_parity/test_after_hours_downloader_di0/fail.json": {
-    "mtime": 1793716847.0032165,
-    "seen": 1798497220.6485133,
-    "ast_hash": "d008b36b462f705d7de0d289cb8cd29e",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_parity/test_after_hours_downloader_di0/state.json": {
-    "mtime": 1793716846.9894297,
-    "seen": 1798497220.6485157,
-    "ast_hash": "0a460047c1eadf8e799af14a7b728c59",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_parity/test_collector_range_checkpoin0/checkpoints/spy-test.json": {
-    "mtime": 1793716885.60492,
-    "seen": 1798497220.6485174,
-    "ast_hash": "e82422df2ee5f3c59ae24cf2b82ccb44",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_parity/test_collector_range_checkpoin0/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793716885.6002808,
-    "seen": 1798497220.6485195,
-    "ast_hash": "e5033f9a0725639403945631ca10582e",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_parity/test_collector_writes_research0/frozen/snapshots/SNAP-4807f147a12078a336462baa.json": {
-    "mtime": 1793716855.51238,
-    "seen": 1798497220.6485217,
-    "ast_hash": "48390ff6c7bc7cdaf6fef64a14549ed7",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_parity/test_collector_writes_research0/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793716855.4939728,
-    "seen": 1798497220.6485236,
-    "ast_hash": "65b3773203c00c768c790ab71c489738",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_parity/test_corrupt_missing_and_overs0/corrupt.json": {
-    "mtime": 1793716852.8525262,
-    "seen": 1798497220.6485279,
-    "ast_hash": "f95b70fdc3088560732a5ac135644506",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_parity/test_corrupt_missing_and_overs0/large.json": {
-    "mtime": 1793716852.85457,
-    "seen": 1798497220.6485307,
-    "ast_hash": "cfb767f225d58469c5de3632a8803958",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_parity/test_corrupted_snapshot_is_rej0/frozen/snapshots/SNAP-c5ba73cc9ac966639ff50246.json": {
-    "mtime": 1793716885.698379,
-    "seen": 1798497220.6485324,
-    "ast_hash": "28e404ddf054124f16f561bec62a1f85",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_parity/test_existing_spy_snapshot_run0/research/frozen/snapshots/SNAP-6d5f0e1b1c93c7d07c524816.json": {
-    "mtime": 1793716850.9480007,
-    "seen": 1798497220.648535,
-    "ast_hash": "d01e84770109e896dab2d68e8ca1cced",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_parity/test_existing_spy_snapshot_run0/research/frozen/snapshots/SNAP-91c21a2a413382165f745d32.json": {
-    "mtime": 1793716850.9976447,
-    "seen": 1798497220.6485372,
-    "ast_hash": "54443c55dc895296b1cd3f83252d5d57",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_parity/test_existing_spy_snapshot_run0/research/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793716850.868738,
-    "seen": 1798497220.6485403,
-    "ast_hash": "06c2b247027db9b96365b68b7073cbe9",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_parity/test_explicit_scheduler_manual0/cache/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793716847.0455327,
-    "seen": 1798497220.6485465,
-    "ast_hash": "4cb8fe4e07b4018f66ce54f23cbeab89",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_parity/test_explicit_scheduler_manual0/state.json": {
-    "mtime": 1793716847.0630617,
-    "seen": 1798497220.6485493,
-    "ast_hash": "554211fe478cb708538d09fe6f5a682e",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_parity/test_file_probe_parses_complet0/status.json": {
-    "mtime": 1793716852.8167083,
-    "seen": 1798497220.648552,
-    "ast_hash": "99ce829c128de5e7c4bef3a9ec89574f",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_parity/test_gaussian_original_snapsho0/research/frozen/snapshots/SNAP-1324ac8f6534e6f3684aa890.json": {
-    "mtime": 1793716847.27889,
-    "seen": 1798497220.6485548,
-    "ast_hash": "a94231b6e05d84a2fd32f2012f7a76b9",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_parity/test_gaussian_original_snapsho0/research/frozen/snapshots/SNAP-4b85622704edc7148bbc26e5.json": {
-    "mtime": 1793716847.2335505,
-    "seen": 1798497220.648557,
-    "ast_hash": "4f49efdc00f8cf9d222dac4ef0a1a25f",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_parity/test_gaussian_original_snapsho0/research/frozen/snapshots/SNAP-8433a03a3ad9bf7ee16b982a.json": {
-    "mtime": 1793716848.839442,
-    "seen": 1798497220.6485596,
-    "ast_hash": "aa1b858da6efb1c34828b0ed1f3137dc",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_parity/test_gaussian_original_snapsho0/research/frozen/snapshots/SNAP-b72f08e44aa0c33cc4f32f5d.json": {
-    "mtime": 1793716848.8781762,
-    "seen": 1798497220.6485627,
-    "ast_hash": "b2db39029f39bc16cd65b20ca4daeb4a",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_parity/test_gaussian_original_snapsho0/research/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793716848.7867162,
-    "seen": 1798497220.648565,
-    "ast_hash": "e8e3d00bdf5e0774b2add3301a9cff48",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_parity/test_lifecycle_owns_only_its_r0/health.json": {
-    "mtime": 1793716855.1364565,
-    "seen": 1798497220.6485684,
-    "ast_hash": "38d13faa112f1184c1cf5edcfe953301",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_parity/test_offline_data_status_repor0/research/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793716850.677449,
-    "seen": 1798497220.648572,
-    "ast_hash": "d6e77c44ce61c7719e53844c5a780adc",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_parity/test_portfolio_and_benchmark_s0/frozen/snapshots/SNAP-3819dcab67d6fd23efd0db00.json": {
-    "mtime": 1793716846.89246,
-    "seen": 1798497220.648575,
-    "ast_hash": "83e48a32103efb4a9975f1e72d5421ab",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_parity/test_portfolio_and_benchmark_s0/frozen/snapshots/SNAP-9805911e313aac9733175611.json": {
-    "mtime": 1793716846.8567715,
-    "seen": 1798497220.6485782,
-    "ast_hash": "3f1458b0b96b7edf554f5f9bf0a31dcc",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_parity/test_production_gate_requires_0/status.json": {
-    "mtime": 1793716853.1308932,
-    "seen": 1798497220.648581,
-    "ast_hash": "75082034a9be575205327e82901878f9",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_parity/test_research_cache_and_snapsh0/research/frozen/snapshots/SNAP-253b515019de99a727d6e331.json": {
-    "mtime": 1793716846.4612472,
-    "seen": 1798497220.6485834,
-    "ast_hash": "5ea8225bfe5156667423385704270ff5",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_parity/test_research_cache_and_snapsh0/research/frozen/snapshots/SNAP-74b1bf680d84c73f2bb9d5ba.json": {
-    "mtime": 1793716846.5462668,
-    "seen": 1798497220.6485858,
-    "ast_hash": "4891bd4aca3fcd8ec131e7388efb0f2a",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_parity/test_research_cache_and_snapsh0/research/mutable/manifests/AMD__daily.json": {
-    "mtime": 1793716846.6311564,
-    "seen": 1798497220.6485882,
-    "ast_hash": "51a3931331ee4ca660b4721232d52620",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_parity/test_research_cache_and_snapsh0/research/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793716846.5229692,
-    "seen": 1798497220.6485906,
-    "ast_hash": "f462b94658c768ff051272c034b8b5b9",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_parity/test_snapshot_corruption_missi0/frozen/snapshots/SNAP-253b515019de99a727d6e331.json": {
-    "mtime": 1793716846.7954352,
-    "seen": 1798497220.648593,
-    "ast_hash": "9924b13236cb167826eaf46aade0d0c7",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_parity/test_snapshot_is_immutable_and0/frozen/snapshots/SNAP-4c682d83c4f9a0b897f3abd1.json": {
-    "mtime": 1793716885.641019,
-    "seen": 1798497220.6485958,
-    "ast_hash": "76c6bf17ad0a08df3f52f9f5b80204b0",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp2/test_after_hours_downloader_di0/cache/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793715023.8627577,
-    "seen": 1798497220.6485977,
-    "ast_hash": "92a2c6bd504f40d48e2a038576a31fa6",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp2/test_after_hours_downloader_di0/fail.json": {
-    "mtime": 1793715023.9261303,
-    "seen": 1798497220.6486,
-    "ast_hash": "c90205cbed5220a42cdbcf1e3b9cc3a7",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp2/test_after_hours_downloader_di0/state.json": {
-    "mtime": 1793715023.9092155,
-    "seen": 1798497220.648602,
-    "ast_hash": "4c3f772c6b5147182c15ed6893f52bdd",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp2/test_collector_range_checkpoin0/checkpoints/spy-test.json": {
-    "mtime": 1793715061.232144,
-    "seen": 1798497220.6486042,
-    "ast_hash": "6c609f25200572bb8289bb338cf63c06",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp2/test_collector_range_checkpoin0/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793715061.2268913,
-    "seen": 1798497220.6486063,
-    "ast_hash": "e1b49c1dcda69531d2489321f6c3cca1",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp2/test_collector_writes_research0/frozen/snapshots/SNAP-4807f147a12078a336462baa.json": {
-    "mtime": 1793715031.1602898,
-    "seen": 1798497220.6486092,
-    "ast_hash": "c28a3ae40ac64c295043bed5cb3ea283",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp2/test_collector_writes_research0/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793715031.1481485,
-    "seen": 1798497220.6486125,
-    "ast_hash": "e0c5d8c4377da24a760dcb54c0fe7cdb",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp2/test_corrupt_missing_and_overs0/corrupt.json": {
-    "mtime": 1793715028.827309,
-    "seen": 1798497220.6486146,
-    "ast_hash": "f95b70fdc3088560732a5ac135644506",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp2/test_corrupt_missing_and_overs0/large.json": {
-    "mtime": 1793715028.8283408,
-    "seen": 1798497220.6486168,
-    "ast_hash": "cfb767f225d58469c5de3632a8803958",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp2/test_corrupted_snapshot_is_rej0/frozen/snapshots/SNAP-c5ba73cc9ac966639ff50246.json": {
-    "mtime": 1793715061.3314672,
-    "seen": 1798497220.6486182,
-    "ast_hash": "1bc3fa195604514800295a79e07a0aef",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp2/test_existing_spy_snapshot_run0/research/frozen/snapshots/SNAP-6d5f0e1b1c93c7d07c524816.json": {
-    "mtime": 1793715027.0959513,
-    "seen": 1798497220.6486201,
-    "ast_hash": "b1c4809bac35bd0411021381bd01f509",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp2/test_existing_spy_snapshot_run0/research/frozen/snapshots/SNAP-91c21a2a413382165f745d32.json": {
-    "mtime": 1793715027.1384907,
-    "seen": 1798497220.6486218,
-    "ast_hash": "723dd9f3c65902126d5b74a821d06d30",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp2/test_existing_spy_snapshot_run0/research/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793715027.028304,
-    "seen": 1798497220.6486242,
-    "ast_hash": "45aaf2607d17d8d305b3ca477c6490e1",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp2/test_explicit_scheduler_manual0/cache/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793715023.9855056,
-    "seen": 1798497220.6486268,
-    "ast_hash": "99deb035cbfdafb50eea123f73e1ecb9",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp2/test_explicit_scheduler_manual0/state.json": {
-    "mtime": 1793715024.0024283,
-    "seen": 1798497220.6486285,
-    "ast_hash": "792cc711d4e2567e02acee236fe20221",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp2/test_file_probe_parses_complet0/status.json": {
-    "mtime": 1793715028.7948744,
-    "seen": 1798497220.648631,
-    "ast_hash": "99ce829c128de5e7c4bef3a9ec89574f",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp2/test_gaussian_original_snapsho0/research/frozen/snapshots/SNAP-1324ac8f6534e6f3684aa890.json": {
-    "mtime": 1793715024.1943307,
-    "seen": 1798497220.6486337,
-    "ast_hash": "e178c9266a7e03ea4c726b63caad0a55",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp2/test_gaussian_original_snapsho0/research/frozen/snapshots/SNAP-4b85622704edc7148bbc26e5.json": {
-    "mtime": 1793715024.158131,
-    "seen": 1798497220.6486359,
-    "ast_hash": "21cbda3c64286e5776a3af499ac55c35",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp2/test_gaussian_original_snapsho0/research/frozen/snapshots/SNAP-8433a03a3ad9bf7ee16b982a.json": {
-    "mtime": 1793715025.5092201,
-    "seen": 1798497220.6486382,
-    "ast_hash": "78a5dbb9550aa24a2b6e8118eed91a5d",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp2/test_gaussian_original_snapsho0/research/frozen/snapshots/SNAP-b72f08e44aa0c33cc4f32f5d.json": {
-    "mtime": 1793715025.5488415,
-    "seen": 1798497220.6486402,
-    "ast_hash": "ac1048a55312a6aa77563fe6e4b13366",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp2/test_gaussian_original_snapsho0/research/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793715025.4553242,
-    "seen": 1798497220.6486418,
-    "ast_hash": "664e6a6b4e719f7e390ae9029a4df5ac",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp2/test_offline_data_status_repor0/research/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793715026.823774,
-    "seen": 1798497220.6486444,
-    "ast_hash": "24e78b49bb5b076afd62e741b8f3dbcd",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp2/test_portfolio_and_benchmark_s0/frozen/snapshots/SNAP-3819dcab67d6fd23efd0db00.json": {
-    "mtime": 1793715023.817085,
-    "seen": 1798497220.6486466,
-    "ast_hash": "922129f684b16fd99aa7bfca49cee953",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp2/test_portfolio_and_benchmark_s0/frozen/snapshots/SNAP-9805911e313aac9733175611.json": {
-    "mtime": 1793715023.7907276,
-    "seen": 1798497220.6486495,
-    "ast_hash": "88f5841b25c7d757a7c60a1254d30114",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp2/test_production_gate_requires_0/status.json": {
-    "mtime": 1793715029.1889374,
-    "seen": 1798497220.6486518,
-    "ast_hash": "db102b9a05ea942a7b105bc30258bc77",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp2/test_research_cache_and_snapsh0/research/frozen/snapshots/SNAP-253b515019de99a727d6e331.json": {
-    "mtime": 1793715023.511528,
-    "seen": 1798497220.6486537,
-    "ast_hash": "d44b6f11540fe9a36816718521e775ba",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp2/test_research_cache_and_snapsh0/research/frozen/snapshots/SNAP-74b1bf680d84c73f2bb9d5ba.json": {
-    "mtime": 1793715023.5932052,
-    "seen": 1798497220.6486561,
-    "ast_hash": "b55b8af3d1a4ee6ffba5a840a0e2882a",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp2/test_research_cache_and_snapsh0/research/mutable/manifests/AMD__daily.json": {
-    "mtime": 1793715023.6505866,
-    "seen": 1798497220.648659,
-    "ast_hash": "4b1d67ad2f436b90cd0dd2b4f173be64",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp2/test_research_cache_and_snapsh0/research/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793715023.575002,
-    "seen": 1798497220.6486611,
-    "ast_hash": "435e328e382c2682824ff7a00ee9da87",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp2/test_snapshot_corruption_missi0/frozen/snapshots/SNAP-253b515019de99a727d6e331.json": {
-    "mtime": 1793715023.760448,
-    "seen": 1798497220.6486645,
-    "ast_hash": "5edc8f1a0a25e7e352452bbda0a6951b",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp2/test_snapshot_is_immutable_and0/frozen/snapshots/SNAP-4c682d83c4f9a0b897f3abd1.json": {
-    "mtime": 1793715061.263929,
-    "seen": 1798497220.6486673,
-    "ast_hash": "05b6246fe280e3b53900d3caffb1fc15",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp3/test_after_hours_downloader_di0/cache/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793715122.3377812,
-    "seen": 1798497220.6486704,
-    "ast_hash": "9772508efb322a9a84337925d90cf07c",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp3/test_after_hours_downloader_di0/fail.json": {
-    "mtime": 1793715122.4023733,
-    "seen": 1798497220.648674,
-    "ast_hash": "790bd0800de3406387054bc0b4820a86",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp3/test_after_hours_downloader_di0/state.json": {
-    "mtime": 1793715122.386192,
-    "seen": 1798497220.6486773,
-    "ast_hash": "fd663b7430583c531f224f6ec40f69dc",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp3/test_collector_range_checkpoin0/checkpoints/spy-test.json": {
-    "mtime": 1793715159.318029,
-    "seen": 1798497220.64868,
-    "ast_hash": "5cc9b5e848e8a986c3ffaf600c3eb98f",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp3/test_collector_range_checkpoin0/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793715159.314912,
-    "seen": 1798497220.648683,
-    "ast_hash": "4bffd096ddca9649084e9a3391eaf2eb",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp3/test_collector_writes_research0/frozen/snapshots/SNAP-4807f147a12078a336462baa.json": {
-    "mtime": 1793715129.24421,
-    "seen": 1798497220.648686,
-    "ast_hash": "494088d927e6bc707bc32ab730bc7bd3",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp3/test_collector_writes_research0/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793715129.2313783,
-    "seen": 1798497220.6486886,
-    "ast_hash": "5b21ae628e23bf6c3e65f16a4ff64515",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp3/test_corrupt_missing_and_overs0/corrupt.json": {
-    "mtime": 1793715126.9100726,
-    "seen": 1798497220.6486912,
-    "ast_hash": "f95b70fdc3088560732a5ac135644506",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp3/test_corrupt_missing_and_overs0/large.json": {
-    "mtime": 1793715126.9120896,
-    "seen": 1798497220.648694,
-    "ast_hash": "cfb767f225d58469c5de3632a8803958",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp3/test_corrupted_snapshot_is_rej0/frozen/snapshots/SNAP-c5ba73cc9ac966639ff50246.json": {
-    "mtime": 1793715159.397565,
-    "seen": 1798497220.6486971,
-    "ast_hash": "0233af5a5b6aa0f344f08988f225333d",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp3/test_existing_spy_snapshot_run0/research/frozen/snapshots/SNAP-6d5f0e1b1c93c7d07c524816.json": {
-    "mtime": 1793715125.562368,
-    "seen": 1798497220.6487002,
-    "ast_hash": "c0e8a5453612d16e628b9649980ad706",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp3/test_existing_spy_snapshot_run0/research/frozen/snapshots/SNAP-91c21a2a413382165f745d32.json": {
-    "mtime": 1793715125.604226,
-    "seen": 1798497220.6487029,
-    "ast_hash": "95d48a0e708f7b984250b61146699c5a",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp3/test_existing_spy_snapshot_run0/research/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793715125.4983838,
-    "seen": 1798497220.648706,
-    "ast_hash": "bc9ac08ce719fe4e419c11f4a9c6e5e4",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp3/test_explicit_scheduler_manual0/cache/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793715122.452201,
-    "seen": 1798497220.6487088,
-    "ast_hash": "c16fc0cfb69f234ab88b2eef184e94d3",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp3/test_explicit_scheduler_manual0/state.json": {
-    "mtime": 1793715122.465662,
-    "seen": 1798497220.648712,
-    "ast_hash": "18c8080bce3d32ee655cc6593e8292e9",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp3/test_file_probe_parses_complet0/status.json": {
-    "mtime": 1793715126.8818736,
-    "seen": 1798497220.648715,
-    "ast_hash": "99ce829c128de5e7c4bef3a9ec89574f",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp3/test_gaussian_original_snapsho0/research/frozen/snapshots/SNAP-1324ac8f6534e6f3684aa890.json": {
-    "mtime": 1793715122.650226,
-    "seen": 1798497220.6487184,
-    "ast_hash": "71c4d4aecb9eea2eb4dc42efd1219f5f",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp3/test_gaussian_original_snapsho0/research/frozen/snapshots/SNAP-4b85622704edc7148bbc26e5.json": {
-    "mtime": 1793715122.617891,
-    "seen": 1798497220.6487215,
-    "ast_hash": "f27e63524750b745c8dbdf1440193711",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp3/test_gaussian_original_snapsho0/research/frozen/snapshots/SNAP-8433a03a3ad9bf7ee16b982a.json": {
-    "mtime": 1793715124.0440204,
-    "seen": 1798497220.6487246,
-    "ast_hash": "1096fbdbff569e12ca7533a70060cc8e",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp3/test_gaussian_original_snapsho0/research/frozen/snapshots/SNAP-b72f08e44aa0c33cc4f32f5d.json": {
-    "mtime": 1793715124.0795746,
-    "seen": 1798497220.648728,
-    "ast_hash": "7365a13384635503f1d40440aff3c63d",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp3/test_gaussian_original_snapsho0/research/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793715123.9790838,
-    "seen": 1798497220.6487303,
-    "ast_hash": "572f9a56f930c8062338a9bea1fa0317",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp3/test_lifecycle_owns_only_its_r0/health.json": {
-    "mtime": 1793715128.8972335,
-    "seen": 1798497220.648733,
-    "ast_hash": "a8fbf67eddc20f45f83519875ed5da3b",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp3/test_offline_data_status_repor0/research/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793715125.310351,
-    "seen": 1798497220.648737,
-    "ast_hash": "c92c0169f59bc2ea13df1abf028ea04e",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp3/test_portfolio_and_benchmark_s0/frozen/snapshots/SNAP-3819dcab67d6fd23efd0db00.json": {
-    "mtime": 1793715122.2873201,
-    "seen": 1798497220.6487415,
-    "ast_hash": "c75c2ed27b08ebde9a8623727c08e1ee",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp3/test_portfolio_and_benchmark_s0/frozen/snapshots/SNAP-9805911e313aac9733175611.json": {
-    "mtime": 1793715122.255872,
-    "seen": 1798497220.6487448,
-    "ast_hash": "b10436fd72b3276ccd55c50a2970e9a2",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp3/test_production_gate_requires_0/status.json": {
-    "mtime": 1793715127.2141857,
-    "seen": 1798497220.6487477,
-    "ast_hash": "95202d80e06b6d343996ce65f1637e9e",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp3/test_research_cache_and_snapsh0/research/frozen/snapshots/SNAP-253b515019de99a727d6e331.json": {
-    "mtime": 1793715121.9333057,
-    "seen": 1798497220.648751,
-    "ast_hash": "a0b59ec4e611a417c8148679256b59e7",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp3/test_research_cache_and_snapsh0/research/frozen/snapshots/SNAP-74b1bf680d84c73f2bb9d5ba.json": {
-    "mtime": 1793715122.0147345,
-    "seen": 1798497220.648754,
-    "ast_hash": "5a02a4eb0c07c081b2e219cf541133d6",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp3/test_research_cache_and_snapsh0/research/mutable/manifests/AMD__daily.json": {
-    "mtime": 1793715122.0813665,
-    "seen": 1798497220.6487565,
-    "ast_hash": "314acd34f6da46b53c4a422bc5812c76",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp3/test_research_cache_and_snapsh0/research/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793715121.9974174,
-    "seen": 1798497220.6487594,
-    "ast_hash": "af37bc631c387a80a016f508a11b7237",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp3/test_snapshot_corruption_missi0/frozen/snapshots/SNAP-253b515019de99a727d6e331.json": {
-    "mtime": 1793715122.221545,
-    "seen": 1798497220.6487625,
-    "ast_hash": "878998f6564dc6e5630e9bf6a7b7750f",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp3/test_snapshot_is_immutable_and0/frozen/snapshots/SNAP-4c682d83c4f9a0b897f3abd1.json": {
-    "mtime": 1793715159.344952,
-    "seen": 1798497220.6487648,
-    "ast_hash": "46df5869f6cdb5cac319b256b791cb75",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp4/test_after_hours_downloader_di0/cache/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793715330.9150536,
-    "seen": 1798497220.6487677,
-    "ast_hash": "21187d347433a4b0a469f126c5562bf2",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp4/test_after_hours_downloader_di0/fail.json": {
-    "mtime": 1793715330.9766183,
-    "seen": 1798497220.6487708,
-    "ast_hash": "2c700b9776ff6e91c5b5e6f00d57f7e7",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp4/test_after_hours_downloader_di0/state.json": {
-    "mtime": 1793715330.95869,
-    "seen": 1798497220.648774,
-    "ast_hash": "08722deb0bc614d91c70e7431ecfce7d",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp4/test_collector_range_checkpoin0/checkpoints/spy-test.json": {
-    "mtime": 1793715368.150767,
-    "seen": 1798497220.6487768,
-    "ast_hash": "404d0909eaf973a61936a0558e2723f8",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp4/test_collector_range_checkpoin0/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793715368.1477547,
-    "seen": 1798497220.64878,
-    "ast_hash": "c6d536f1e2337671b94ad304c6c0b9b1",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp4/test_collector_writes_research0/frozen/snapshots/SNAP-4807f147a12078a336462baa.json": {
-    "mtime": 1793715338.0665302,
-    "seen": 1798497220.6487825,
-    "ast_hash": "30a11c976a5e408e9e337694eb5ad877",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp4/test_collector_writes_research0/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793715338.0403922,
-    "seen": 1798497220.6487854,
-    "ast_hash": "4068f78c6552f7b9e043daaeb702a400",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp4/test_corrupt_missing_and_overs0/corrupt.json": {
-    "mtime": 1793715335.57354,
-    "seen": 1798497220.6487882,
-    "ast_hash": "f95b70fdc3088560732a5ac135644506",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp4/test_corrupt_missing_and_overs0/large.json": {
-    "mtime": 1793715335.5760515,
-    "seen": 1798497220.6487913,
-    "ast_hash": "cfb767f225d58469c5de3632a8803958",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp4/test_corrupted_snapshot_is_rej0/frozen/snapshots/SNAP-c5ba73cc9ac966639ff50246.json": {
-    "mtime": 1793715368.2464037,
-    "seen": 1798497220.6487942,
-    "ast_hash": "8c1fcc0a35fa29cdfe9259b6fc7d85e2",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp4/test_existing_spy_snapshot_run0/research/frozen/snapshots/SNAP-6d5f0e1b1c93c7d07c524816.json": {
-    "mtime": 1793715334.1103628,
-    "seen": 1798497220.648797,
-    "ast_hash": "984fa2928a5f7e65bc2c210048c1c4ab",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp4/test_existing_spy_snapshot_run0/research/frozen/snapshots/SNAP-91c21a2a413382165f745d32.json": {
-    "mtime": 1793715334.1498134,
-    "seen": 1798497220.6487994,
-    "ast_hash": "6f02286a828639cf9e66c14b4957a8a5",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp4/test_existing_spy_snapshot_run0/research/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793715334.0525198,
-    "seen": 1798497220.6488025,
-    "ast_hash": "c6b6f4fae433e24417f1fba4bf1064be",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp4/test_explicit_scheduler_manual0/cache/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793715331.0167098,
-    "seen": 1798497220.6488051,
-    "ast_hash": "4ad92711c9d4702a762e226516317117",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp4/test_explicit_scheduler_manual0/state.json": {
-    "mtime": 1793715331.0358627,
-    "seen": 1798497220.6488075,
-    "ast_hash": "2e4fd5740402643edb7d3a4362b4df2f",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp4/test_file_probe_parses_complet0/status.json": {
-    "mtime": 1793715335.5401535,
-    "seen": 1798497220.64881,
-    "ast_hash": "99ce829c128de5e7c4bef3a9ec89574f",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp4/test_gaussian_original_snapsho0/research/frozen/snapshots/SNAP-1324ac8f6534e6f3684aa890.json": {
-    "mtime": 1793715331.2263758,
-    "seen": 1798497220.6488123,
-    "ast_hash": "d9225697a25c38bbe47b45ed5f54625c",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp4/test_gaussian_original_snapsho0/research/frozen/snapshots/SNAP-4b85622704edc7148bbc26e5.json": {
-    "mtime": 1793715331.1876156,
-    "seen": 1798497220.6488152,
-    "ast_hash": "dded8ef7f2d394b44efef84d70ff5cd7",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp4/test_gaussian_original_snapsho0/research/frozen/snapshots/SNAP-8433a03a3ad9bf7ee16b982a.json": {
-    "mtime": 1793715332.5990598,
-    "seen": 1798497220.6488178,
-    "ast_hash": "08fd04642822d1e04a57b01c0add8c76",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp4/test_gaussian_original_snapsho0/research/frozen/snapshots/SNAP-b72f08e44aa0c33cc4f32f5d.json": {
-    "mtime": 1793715332.6374524,
-    "seen": 1798497220.6488202,
-    "ast_hash": "78e2b6d18a2d194f262387b6e1a11e32",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp4/test_gaussian_original_snapsho0/research/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793715332.5502682,
-    "seen": 1798497220.6488233,
-    "ast_hash": "f63a748a709aa05713582d1bc98361e0",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp4/test_lifecycle_owns_only_its_r0/health.json": {
-    "mtime": 1793715337.718359,
-    "seen": 1798497220.6488256,
-    "ast_hash": "bd9af19ec2ba4d472c390fcbd9e86d6f",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp4/test_offline_data_status_repor0/research/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793715333.8875277,
-    "seen": 1798497220.6488285,
-    "ast_hash": "c99b48669f47c82b618b4340e5093a21",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp4/test_portfolio_and_benchmark_s0/frozen/snapshots/SNAP-3819dcab67d6fd23efd0db00.json": {
-    "mtime": 1793715330.877813,
-    "seen": 1798497220.6488307,
-    "ast_hash": "59143185442ee0b763270d452b9518a5",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp4/test_portfolio_and_benchmark_s0/frozen/snapshots/SNAP-9805911e313aac9733175611.json": {
-    "mtime": 1793715330.8491776,
-    "seen": 1798497220.6488333,
-    "ast_hash": "e79c2162bd8e985d8749a9b8bbe0914c",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp4/test_production_gate_requires_0/status.json": {
-    "mtime": 1793715335.8302276,
-    "seen": 1798497220.6488366,
-    "ast_hash": "e851541ac443d54b4cfda32b91717d14",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp4/test_research_cache_and_snapsh0/research/frozen/snapshots/SNAP-253b515019de99a727d6e331.json": {
-    "mtime": 1793715329.719619,
-    "seen": 1798497220.648842,
-    "ast_hash": "ce4f4528eed970a7e579d374192269d0",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp4/test_research_cache_and_snapsh0/research/frozen/snapshots/SNAP-74b1bf680d84c73f2bb9d5ba.json": {
-    "mtime": 1793715329.7844567,
-    "seen": 1798497220.648846,
-    "ast_hash": "97aa34249f71019671d01c4dea2d059c",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp4/test_research_cache_and_snapsh0/research/mutable/manifests/AMD__daily.json": {
-    "mtime": 1793715329.841391,
-    "seen": 1798497220.648849,
-    "ast_hash": "3b37bbdb6092bd98bd37b769c74935e5",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp4/test_research_cache_and_snapsh0/research/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793715329.768162,
-    "seen": 1798497220.6488547,
-    "ast_hash": "7a1b3510664f6c0a155b76efca9ddd14",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp4/test_snapshot_corruption_missi0/frozen/snapshots/SNAP-253b515019de99a727d6e331.json": {
-    "mtime": 1793715329.8833563,
-    "seen": 1798497220.6488588,
-    "ast_hash": "ec5d13baa6d8798c53f9fea7cfa75a50",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp4/test_snapshot_is_immutable_and0/frozen/snapshots/SNAP-4c682d83c4f9a0b897f3abd1.json": {
-    "mtime": 1793715368.1896818,
-    "seen": 1798497220.6488628,
-    "ast_hash": "139b4c5157b8fe0e2c2cbcee0fc57aec",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp5/test_after_hours_downloader_di0/cache/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793715426.470778,
-    "seen": 1798497220.6488664,
-    "ast_hash": "83918ada1b80a3c5645a7f673a077301",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp5/test_after_hours_downloader_di0/fail.json": {
-    "mtime": 1793715426.5261555,
-    "seen": 1798497220.6488702,
-    "ast_hash": "9e39ecb0c15c977f5dc8cfd943fe3e7d",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp5/test_after_hours_downloader_di0/state.json": {
-    "mtime": 1793715426.5127242,
-    "seen": 1798497220.6488726,
-    "ast_hash": "bacce2725645deba72bce1637e531aca",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp5/test_collector_range_checkpoin0/checkpoints/spy-test.json": {
-    "mtime": 1793715463.5624273,
-    "seen": 1798497220.6488762,
-    "ast_hash": "6e9d4aa2f9bc0a30a07054bf8afaad74",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp5/test_collector_range_checkpoin0/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793715463.5586586,
-    "seen": 1798497220.6488814,
-    "ast_hash": "934d97ded8208aa5a60710dc90f4f39c",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp5/test_collector_writes_research0/frozen/snapshots/SNAP-4807f147a12078a336462baa.json": {
-    "mtime": 1793715433.4972484,
-    "seen": 1798497220.6488845,
-    "ast_hash": "669b2f927163d5785554c2977e8c6592",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp5/test_collector_writes_research0/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793715433.485048,
-    "seen": 1798497220.6488883,
-    "ast_hash": "1aec2641d16d7c6a112beee1dcff9d26",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp5/test_corrupt_missing_and_overs0/corrupt.json": {
-    "mtime": 1793715431.2530632,
-    "seen": 1798497220.6488924,
-    "ast_hash": "f95b70fdc3088560732a5ac135644506",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp5/test_corrupt_missing_and_overs0/large.json": {
-    "mtime": 1793715431.254063,
-    "seen": 1798497220.6488955,
-    "ast_hash": "cfb767f225d58469c5de3632a8803958",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp5/test_corrupted_snapshot_is_rej0/frozen/snapshots/SNAP-c5ba73cc9ac966639ff50246.json": {
-    "mtime": 1793715463.6446342,
-    "seen": 1798497220.648898,
-    "ast_hash": "dd176a8e90eb664ef6cefb53912da8b4",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp5/test_existing_spy_snapshot_run0/research/frozen/snapshots/SNAP-6d5f0e1b1c93c7d07c524816.json": {
-    "mtime": 1793715429.7111914,
-    "seen": 1798497220.6489007,
-    "ast_hash": "311603da7f68fcacffc9b2f8f14a00cb",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp5/test_existing_spy_snapshot_run0/research/frozen/snapshots/SNAP-91c21a2a413382165f745d32.json": {
-    "mtime": 1793715429.7572012,
-    "seen": 1798497220.6489031,
-    "ast_hash": "a335539251a6007dae586be3e5428401",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp5/test_existing_spy_snapshot_run0/research/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793715429.6376264,
-    "seen": 1798497220.6489058,
-    "ast_hash": "53be888cad73e22dff7e71c7631a5fa0",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp5/test_explicit_scheduler_manual0/cache/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793715426.56292,
-    "seen": 1798497220.6489089,
-    "ast_hash": "0ea11af675706fd65ced3e190e22de05",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp5/test_explicit_scheduler_manual0/state.json": {
-    "mtime": 1793715426.574926,
-    "seen": 1798497220.6489117,
-    "ast_hash": "de5338b2b441143b1c6e0d4213b94553",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp5/test_file_probe_parses_complet0/status.json": {
-    "mtime": 1793715431.2234864,
-    "seen": 1798497220.648915,
-    "ast_hash": "99ce829c128de5e7c4bef3a9ec89574f",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp5/test_gaussian_original_snapsho0/research/frozen/snapshots/SNAP-1324ac8f6534e6f3684aa890.json": {
-    "mtime": 1793715426.75046,
-    "seen": 1798497220.6489174,
-    "ast_hash": "85d964e3d27feb81085dba5e7dd6f23e",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp5/test_gaussian_original_snapsho0/research/frozen/snapshots/SNAP-4b85622704edc7148bbc26e5.json": {
-    "mtime": 1793715426.71255,
-    "seen": 1798497220.6489203,
-    "ast_hash": "a9c032128955c59e5cc6206c36e3cb56",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp5/test_gaussian_original_snapsho0/research/frozen/snapshots/SNAP-8433a03a3ad9bf7ee16b982a.json": {
-    "mtime": 1793715427.8913693,
-    "seen": 1798497220.648923,
-    "ast_hash": "7175f50ff14f977f75fbe065fd772f7a",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp5/test_gaussian_original_snapsho0/research/frozen/snapshots/SNAP-b72f08e44aa0c33cc4f32f5d.json": {
-    "mtime": 1793715427.9210937,
-    "seen": 1798497220.6489258,
-    "ast_hash": "7c81580ece2005811f6af2b7d26cb351",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp5/test_gaussian_original_snapsho0/research/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793715427.8440752,
-    "seen": 1798497220.6489282,
-    "ast_hash": "8e2d43038c0681f4b7886ae9e0ea1538",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp5/test_lifecycle_owns_only_its_r0/health.json": {
-    "mtime": 1793715433.2137883,
-    "seen": 1798497220.6489313,
-    "ast_hash": "f5eefdfc855f1dc0cc0ccfc7a761f7df",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp5/test_offline_data_status_repor0/research/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793715429.423401,
-    "seen": 1798497220.6489348,
-    "ast_hash": "5381ed3abcd0abff66dae3935afe138d",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp5/test_portfolio_and_benchmark_s0/frozen/snapshots/SNAP-3819dcab67d6fd23efd0db00.json": {
-    "mtime": 1793715426.4356198,
-    "seen": 1798497220.6489375,
-    "ast_hash": "219bc91f3f2fd9112ce8d3beefde3e0d",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp5/test_portfolio_and_benchmark_s0/frozen/snapshots/SNAP-9805911e313aac9733175611.json": {
-    "mtime": 1793715426.4072495,
-    "seen": 1798497220.6489403,
-    "ast_hash": "1ac1ad02b0721c669575ed1026399683",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp5/test_production_gate_requires_0/status.json": {
-    "mtime": 1793715431.544626,
-    "seen": 1798497220.6489432,
-    "ast_hash": "e2205c21b980b7187d9730f2ff674322",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp5/test_research_cache_and_snapsh0/research/frozen/snapshots/SNAP-253b515019de99a727d6e331.json": {
-    "mtime": 1793715426.1225224,
-    "seen": 1798497220.6489465,
-    "ast_hash": "6e0a16aaa228e2259ee7c71f94d67f13",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp5/test_research_cache_and_snapsh0/research/frozen/snapshots/SNAP-74b1bf680d84c73f2bb9d5ba.json": {
-    "mtime": 1793715426.1878488,
-    "seen": 1798497220.648949,
-    "ast_hash": "24e8897b80c87b427508d534b7a561d3",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp5/test_research_cache_and_snapsh0/research/mutable/manifests/AMD__daily.json": {
-    "mtime": 1793715426.24851,
-    "seen": 1798497220.6489513,
-    "ast_hash": "0cdec08845b89652f5ab0c5324e559a3",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp5/test_research_cache_and_snapsh0/research/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793715426.1649022,
-    "seen": 1798497220.6489542,
-    "ast_hash": "947704ed18f36e4cbcd044eca6c21f5e",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp5/test_snapshot_corruption_missi0/frozen/snapshots/SNAP-253b515019de99a727d6e331.json": {
-    "mtime": 1793715426.3812647,
-    "seen": 1798497220.6489568,
-    "ast_hash": "040a9c3de528b22153bee8fdc9969218",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp5/test_snapshot_is_immutable_and0/frozen/snapshots/SNAP-4c682d83c4f9a0b897f3abd1.json": {
-    "mtime": 1793715463.5909607,
-    "seen": 1798497220.6489592,
-    "ast_hash": "700e716dd1871a34b4abb5fba2a4a65c",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp/test_after_hours_downloader_di0/cache/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793714380.5216713,
-    "seen": 1798497220.6489623,
-    "ast_hash": "be1409bae98068834b075073f2d08191",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp/test_after_hours_downloader_di0/fail.json": {
-    "mtime": 1793714380.5916944,
-    "seen": 1798497220.6489646,
-    "ast_hash": "0243b8c23ffe26089d7bb39fcbbeeac8",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp/test_after_hours_downloader_di0/state.json": {
-    "mtime": 1793714380.5762928,
-    "seen": 1798497220.6489675,
-    "ast_hash": "e642bd0f55197694fa443e251baeddd6",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp/test_collector_writes_research0/frozen/snapshots/SNAP-4807f147a12078a336462baa.json": {
-    "mtime": 1793714387.8964434,
-    "seen": 1798497220.6489701,
-    "ast_hash": "3d12ccf019365926b7d5b860c2b6d697",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp/test_collector_writes_research0/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793714387.882402,
-    "seen": 1798497220.648973,
-    "ast_hash": "e9f038f73939f449cc93fb1b2ef638f3",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp/test_corrupt_missing_and_overs0/corrupt.json": {
-    "mtime": 1793714385.8000424,
-    "seen": 1798497220.6489758,
-    "ast_hash": "f95b70fdc3088560732a5ac135644506",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp/test_corrupt_missing_and_overs0/large.json": {
-    "mtime": 1793714385.801339,
-    "seen": 1798497220.6489787,
-    "ast_hash": "cfb767f225d58469c5de3632a8803958",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp/test_existing_spy_snapshot_run0/research/frozen/snapshots/SNAP-6d5f0e1b1c93c7d07c524816.json": {
-    "mtime": 1793714384.0186355,
-    "seen": 1798497220.6489816,
-    "ast_hash": "7652d1da550631e9f1fe7f1d72797f4a",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp/test_existing_spy_snapshot_run0/research/frozen/snapshots/SNAP-91c21a2a413382165f745d32.json": {
-    "mtime": 1793714384.0651946,
-    "seen": 1798497220.6489837,
-    "ast_hash": "0bc1bbda64282a3df2729f9075d28a63",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp/test_existing_spy_snapshot_run0/research/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793714383.9445412,
-    "seen": 1798497220.6489868,
-    "ast_hash": "0b20856c292e40075e978b6d31df3fc6",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp/test_explicit_scheduler_manual0/cache/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793714380.6297193,
-    "seen": 1798497220.64899,
-    "ast_hash": "02747481c5a352c2a5c35db3a437e6c3",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp/test_explicit_scheduler_manual0/state.json": {
-    "mtime": 1793714380.6442451,
-    "seen": 1798497220.6489937,
-    "ast_hash": "0079486b15af2bd15801cbd7420b72ca",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp/test_file_probe_parses_complet0/status.json": {
-    "mtime": 1793714385.77178,
-    "seen": 1798497220.6489968,
-    "ast_hash": "99ce829c128de5e7c4bef3a9ec89574f",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp/test_gaussian_original_snapsho0/research/frozen/snapshots/SNAP-1324ac8f6534e6f3684aa890.json": {
-    "mtime": 1793714380.8206666,
-    "seen": 1798497220.6489995,
-    "ast_hash": "ceddcb30202a28080d38db9d439fa01b",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp/test_gaussian_original_snapsho0/research/frozen/snapshots/SNAP-4b85622704edc7148bbc26e5.json": {
-    "mtime": 1793714380.7881951,
-    "seen": 1798497220.649003,
-    "ast_hash": "5b3518a03ee458f907daf0a290e07248",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp/test_gaussian_original_snapsho0/research/frozen/snapshots/SNAP-8433a03a3ad9bf7ee16b982a.json": {
-    "mtime": 1793714382.3281126,
-    "seen": 1798497220.649006,
-    "ast_hash": "7397a0ca97f28620979779f734b62f48",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp/test_gaussian_original_snapsho0/research/frozen/snapshots/SNAP-b72f08e44aa0c33cc4f32f5d.json": {
-    "mtime": 1793714382.3610535,
-    "seen": 1798497220.649009,
-    "ast_hash": "3c91796acc33a2af07b24ac884986262",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp/test_gaussian_original_snapsho0/research/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793714382.2612112,
-    "seen": 1798497220.6490111,
-    "ast_hash": "a52420656af03a165fce53b746c492d9",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp/test_offline_data_status_repor0/research/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793714383.7786586,
-    "seen": 1798497220.649014,
-    "ast_hash": "1944ee70c00cc05aca05e50606f98fc6",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp/test_portfolio_and_benchmark_s0/frozen/snapshots/SNAP-3819dcab67d6fd23efd0db00.json": {
-    "mtime": 1793714380.466693,
-    "seen": 1798497220.6490178,
-    "ast_hash": "8cd5ddf937b21bf4a3dc0929c5c73a89",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp/test_portfolio_and_benchmark_s0/frozen/snapshots/SNAP-9805911e313aac9733175611.json": {
-    "mtime": 1793714380.4396842,
-    "seen": 1798497220.6490216,
-    "ast_hash": "73af8b2c0d490a2fa07f586ec6a671fa",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp/test_production_gate_requires_0/status.json": {
-    "mtime": 1793714386.0500488,
-    "seen": 1798497220.6490252,
-    "ast_hash": "957317ae6ef5cb8f2f0bcc54bd824590",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp/test_research_cache_and_snapsh0/research/frozen/snapshots/SNAP-253b515019de99a727d6e331.json": {
-    "mtime": 1793714380.1733582,
-    "seen": 1798497220.64903,
-    "ast_hash": "8f84ec58bde6123398c7cd7be9fe844e",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp/test_research_cache_and_snapsh0/research/frozen/snapshots/SNAP-74b1bf680d84c73f2bb9d5ba.json": {
-    "mtime": 1793714380.2402174,
-    "seen": 1798497220.649032,
-    "ast_hash": "e0753132021f7986a03c542badff2084",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp/test_research_cache_and_snapsh0/research/mutable/manifests/AMD__daily.json": {
-    "mtime": 1793714380.2876453,
-    "seen": 1798497220.649035,
-    "ast_hash": "75bfd3b84b7de6e072d85c131d810f6a",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp/test_research_cache_and_snapsh0/research/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793714380.2251368,
-    "seen": 1798497220.6490388,
-    "ast_hash": "ad6934c4738c4f750a0782d2b4083c79",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_regression_tmp/test_snapshot_corruption_missi0/frozen/snapshots/SNAP-253b515019de99a727d6e331.json": {
-    "mtime": 1793714380.4042537,
-    "seen": 1798497220.6490417,
-    "ast_hash": "7dd23da1dcacd6cd293764cc93d16cb0",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_test_tmp2/test_collector_writes_research0/frozen/snapshots/SNAP-4807f147a12078a336462baa.json": {
-    "mtime": 1793714678.3598783,
-    "seen": 1798497220.6490443,
-    "ast_hash": "c1c4262a02691fba4adb78d71010022e",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_test_tmp2/test_collector_writes_research0/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793714678.345675,
-    "seen": 1798497220.6490471,
-    "ast_hash": "b1fdb045a4a1c24ea1b4ca4c67981a53",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_test_tmp3/test_collector_range_checkpoin0/checkpoints/spy-test.json": {
-    "mtime": 1793714940.0153403,
-    "seen": 1798497220.6490493,
-    "ast_hash": "4ac6264c7210923518b984b36720aadc",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_test_tmp3/test_collector_range_checkpoin0/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793714940.010516,
-    "seen": 1798497220.649052,
-    "ast_hash": "a7997720e2e7ccb9cb56a85a7a00aada",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_test_tmp3/test_collector_writes_research0/frozen/snapshots/SNAP-4807f147a12078a336462baa.json": {
-    "mtime": 1793714939.9453638,
-    "seen": 1798497220.6490545,
-    "ast_hash": "6088237371a717a1e768d277f9eeac81",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_test_tmp3/test_collector_writes_research0/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793714939.9303503,
-    "seen": 1798497220.6490576,
-    "ast_hash": "85992582f3b46ed7c35fff829e123712",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_test_tmp4/test_collector_range_checkpoin0/checkpoints/spy-test.json": {
-    "mtime": 1793714990.7945077,
-    "seen": 1798497220.64906,
-    "ast_hash": "ed564c71937022b1321e1d987a7d95af",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_test_tmp4/test_collector_range_checkpoin0/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793714990.7909772,
-    "seen": 1798497220.6490624,
-    "ast_hash": "169e34ac2aba17cd40585a7ab12c140e",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_test_tmp4/test_collector_writes_research0/frozen/snapshots/SNAP-4807f147a12078a336462baa.json": {
-    "mtime": 1793714960.7141469,
-    "seen": 1798497220.6490648,
-    "ast_hash": "475af524a8019e1cda9b65d5c0815c6a",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_test_tmp4/test_collector_writes_research0/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793714960.6985898,
-    "seen": 1798497220.649067,
-    "ast_hash": "f8b553799e6f0508d854c95208f55521",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_test_tmp5/test_corrupted_snapshot_is_rej0/frozen/snapshots/SNAP-c5ba73cc9ac966639ff50246.json": {
-    "mtime": 1793715099.6674917,
-    "seen": 1798497220.6490693,
-    "ast_hash": "34551376119c6d24f446dc36f3be11f2",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_test_tmp5/test_lifecycle_owns_only_its_r0/health.json": {
-    "mtime": 1793715099.3197978,
-    "seen": 1798497220.6490722,
-    "ast_hash": "4f64c19bce003c36737aae94f62ec6bf",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_test_tmp5/test_snapshot_is_immutable_and0/frozen/snapshots/SNAP-4c682d83c4f9a0b897f3abd1.json": {
-    "mtime": 1793715099.6102858,
-    "seen": 1798497220.6490748,
-    "ast_hash": "868e053e877e613850b56377edf1b88f",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_test_tmp6/test_corrupted_snapshot_is_rej0/frozen/snapshots/SNAP-c5ba73cc9ac966639ff50246.json": {
-    "mtime": 1793715309.3357012,
-    "seen": 1798497220.649077,
-    "ast_hash": "27e3923c30e4fc5755cf8c976e8bda5c",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_test_tmp6/test_lifecycle_owns_only_its_r0/health.json": {
-    "mtime": 1793715308.9585903,
-    "seen": 1798497220.6490798,
-    "ast_hash": "bcb458832412c747eee61077882169b6",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_test_tmp6/test_snapshot_is_immutable_and0/frozen/snapshots/SNAP-4c682d83c4f9a0b897f3abd1.json": {
-    "mtime": 1793715309.28032,
-    "seen": 1798497220.6490822,
-    "ast_hash": "bcb7d45c07c20b5b992a6d7639fe81df",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_test_tmp7/test_lifecycle_owns_only_its_r0/health.json": {
-    "mtime": 1793715580.4719565,
-    "seen": 1798497220.6490846,
-    "ast_hash": "baa51d6e02d064cd48e7a1fa0ed79057",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_test_tmp/test_collector_writes_research0/frozen/snapshots/SNAP-4807f147a12078a336462baa.json": {
-    "mtime": 1793714139.492573,
-    "seen": 1798497220.6490881,
-    "ast_hash": "6796a88ba0f008a6d97c88a390c8c191",
-    "semantic_hash": ""
-  },
-  "memory/strategy_lab_v16_test_tmp/test_collector_writes_research0/mutable/manifests/SPY__daily.json": {
-    "mtime": 1793714139.4738054,
-    "seen": 1798497220.649091,
-    "ast_hash": "41a69583256a9c618481777507012693",
-    "semantic_hash": ""
-  },
   "ops/hermes/apply_card_free_flow.ps1": {
     "mtime": 1798503830.7854106,
     "seen": 1798503949.1187255,
     "ast_hash": "393b64935a3032b633bc7c43a7484faf",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/page-2026-08-27T22-49-43-742Z.yml": {
+    "mtime": 1787870983.744355,
+    "seen": 1798750082.359912,
+    "ast_hash": "cfd9d27d84d06ad09a176efaf448aef4",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/page-2026-08-27T22-49-51-298Z.yml": {
+    "mtime": 1787870991.3008885,
+    "seen": 1798750082.3599172,
+    "ast_hash": "b9024d244202dcecb1bba767a8730e94",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/page-2026-08-27T23-05-39-633Z.yml": {
+    "mtime": 1787871939.634986,
+    "seen": 1798750082.3599205,
+    "ast_hash": "fa9999381ae0b4ab1673923328470f1d",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/page-2026-08-27T23-05-50-982Z.yml": {
+    "mtime": 1787871950.9845219,
+    "seen": 1798750082.3599231,
+    "ast_hash": "dcd48ce2d3ad83d9095b868cda250060",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/page-2026-08-28T02-54-03-502Z.yml": {
+    "mtime": 1787885643.504241,
+    "seen": 1798750082.3599255,
+    "ast_hash": "cfd9d27d84d06ad09a176efaf448aef4",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/page-2026-08-28T02-54-14-939Z.yml": {
+    "mtime": 1787885654.9423583,
+    "seen": 1798750082.3599277,
+    "ast_hash": "eb91946b33801f8337f60a99faf3cdf8",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/page-2026-09-28T17-17-50-963Z.yml": {
+    "mtime": 1790615870.9668002,
+    "seen": 1798750082.35993,
+    "ast_hash": "008cca2685e499c14be9af99f82903a0",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/page-2026-09-28T17-17-59-516Z.yml": {
+    "mtime": 1790615879.5188725,
+    "seen": 1798750082.3599324,
+    "ast_hash": "bce76d7804156410a9ea06cd3ead1bee",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/page-2026-09-28T17-18-16-964Z.yml": {
+    "mtime": 1790615896.9674187,
+    "seen": 1798750082.3599348,
+    "ast_hash": "8e728d457df52a2f66424d22b4830cef",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/page-2026-09-28T17-18-33-266Z.yml": {
+    "mtime": 1790615913.2699294,
+    "seen": 1798750082.3599372,
+    "ast_hash": "4c5abcaea40833e3c901f6d9442c3c60",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/page-2026-09-28T17-19-10-962Z.yml": {
+    "mtime": 1790615950.964028,
+    "seen": 1798750082.35994,
+    "ast_hash": "4c5abcaea40833e3c901f6d9442c3c60",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/page-2026-09-28T17-21-25-428Z.yml": {
+    "mtime": 1790616085.431796,
+    "seen": 1798750082.3599424,
+    "ast_hash": "86ea1b11b08665f7d0c3e78385a2710d",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/page-2026-09-28T17-21-38-616Z.yml": {
+    "mtime": 1790616098.6179414,
+    "seen": 1798750082.3599443,
+    "ast_hash": "c26e87bdb9c83e6bed0bb8514344fdd9",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/page-2026-09-28T17-23-52-483Z.yml": {
+    "mtime": 1790616232.4858027,
+    "seen": 1798750082.3599465,
+    "ast_hash": "74f6ae8ba51528db8e4730a9589eacc4",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/page-2026-09-28T17-24-05-212Z.yml": {
+    "mtime": 1790616245.2155318,
+    "seen": 1798750082.3599496,
+    "ast_hash": "0bce9b867564a29eb93e8ea3f45cccfd",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/page-2026-09-28T20-44-40-025Z.yml": {
+    "mtime": 1790628280.0292754,
+    "seen": 1798750082.359953,
+    "ast_hash": "01c9e277818ccf48a4e3041352426232",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/page-2026-09-28T20-44-54-108Z.yml": {
+    "mtime": 1790628294.11056,
+    "seen": 1798750082.3599558,
+    "ast_hash": "eac65cc9db9087bf25261bd4d7298921",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/page-2026-09-28T20-45-05-678Z.yml": {
+    "mtime": 1790628305.679978,
+    "seen": 1798750082.359959,
+    "ast_hash": "3454473ed6ee2bbeff7e8aae66b654d4",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/page-2026-09-28T20-48-33-855Z.yml": {
+    "mtime": 1790628513.8588946,
+    "seen": 1798750082.3599615,
+    "ast_hash": "6e24ffa0220d8840caffea5d203a88e3",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/page-2026-09-28T20-48-47-217Z.yml": {
+    "mtime": 1790628527.219462,
+    "seen": 1798750082.3599644,
+    "ast_hash": "130d109678c8353e7b6d11016a99ebad",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/page-2026-09-28T20-49-00-735Z.yml": {
+    "mtime": 1790628540.7386904,
+    "seen": 1798750082.3599668,
+    "ast_hash": "6f5c8cd1b6384075d15ac83289b42be4",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/page-2026-09-28T20-50-36-937Z.yml": {
+    "mtime": 1790628636.939387,
+    "seen": 1798750082.3599691,
+    "ast_hash": "4a3489b086f962b40dd046e2de91d396",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/page-2026-09-28T20-50-48-304Z.yml": {
+    "mtime": 1790628648.3058124,
+    "seen": 1798750082.3599713,
+    "ast_hash": "4e6c490976d83e9da97d75cf8cfe5de6",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/page-2026-09-28T20-52-05-502Z.yml": {
+    "mtime": 1790628725.505346,
+    "seen": 1798750082.359974,
+    "ast_hash": "cf89c8b79d29a2de7f71b2c68c4574a0",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/page-2026-09-28T20-52-29-100Z.yml": {
+    "mtime": 1790628749.10226,
+    "seen": 1798750082.3599763,
+    "ast_hash": "cf89c8b79d29a2de7f71b2c68c4574a0",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/page-2026-09-28T20-54-33-292Z.yml": {
+    "mtime": 1790628873.294856,
+    "seen": 1798750082.3599782,
+    "ast_hash": "071d2c3077cd2eb87044da6bc40d51bf",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/page-2026-10-13T19-06-18-070Z.yml": {
+    "mtime": 1791918378.0735526,
+    "seen": 1798750082.3599808,
+    "ast_hash": "c7cfc7e642e400f6f2107da3e29494f0",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/page-2026-10-13T19-06-56-157Z.yml": {
+    "mtime": 1791918416.159126,
+    "seen": 1798750082.3599834,
+    "ast_hash": "74ac7cdbea70359298f450f994cf3cf6",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/page-2026-10-13T19-07-01-065Z.yml": {
+    "mtime": 1791918421.0683935,
+    "seen": 1798750082.3599858,
+    "ast_hash": "fd41151c80046674f8882c768ed19c10",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/page-2026-10-13T19-07-25-362Z.yml": {
+    "mtime": 1791918445.3675945,
+    "seen": 1798750082.359988,
+    "ast_hash": "267564afa95a05d404827eef8619658b",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/page-2026-10-21T03-44-46-822Z.yml": {
+    "mtime": 1792554286.8249795,
+    "seen": 1798750082.3599908,
+    "ast_hash": "0642b168e42ac433844ca3539e83bc22",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/page-2026-10-21T03-44-52-232Z.yml": {
+    "mtime": 1792554292.2341645,
+    "seen": 1798750082.359993,
+    "ast_hash": "9a552de985d0ac57987008e34b1966a9",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/page-2026-10-21T03-44-57-594Z.yml": {
+    "mtime": 1792554297.5951807,
+    "seen": 1798750082.3600368,
+    "ast_hash": "a4d68e671e91995259c394297d5d5939",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/page-2026-10-21T03-45-10-838Z.yml": {
+    "mtime": 1792554310.839853,
+    "seen": 1798750082.360041,
+    "ast_hash": "1d72b93afe7f4189abd83dca2a8d3d69",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/page-2026-10-21T11-52-04-572Z.yml": {
+    "mtime": 1792583524.5741677,
+    "seen": 1798750082.3600435,
+    "ast_hash": "0642b168e42ac433844ca3539e83bc22",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/page-2026-10-21T11-52-10-730Z.yml": {
+    "mtime": 1792583530.7328117,
+    "seen": 1798750082.3600466,
+    "ast_hash": "4b32baddf967bf6316bc3363930f1e69",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/page-2026-10-21T11-52-22-199Z.yml": {
+    "mtime": 1792583542.2019424,
+    "seen": 1798750082.360049,
+    "ast_hash": "7d65c926f6e6b136f01cffb3b7b818e6",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/page-2026-10-21T11-52-33-736Z.yml": {
+    "mtime": 1792583553.7390513,
+    "seen": 1798750082.3600507,
+    "ast_hash": "3e83ee435a8e2d94c802874be9de77fe",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/page-2026-10-21T12-23-24-563Z.yml": {
+    "mtime": 1792585404.5665376,
+    "seen": 1798750082.3600535,
+    "ast_hash": "0642b168e42ac433844ca3539e83bc22",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/page-2026-10-21T12-23-31-059Z.yml": {
+    "mtime": 1792585411.061404,
+    "seen": 1798750082.360056,
+    "ast_hash": "d720d5865473c8ca3f61802eb3c97aa4",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/page-2026-10-21T12-23-38-441Z.yml": {
+    "mtime": 1792585418.4449086,
+    "seen": 1798750082.3600585,
+    "ast_hash": "be410211966bc779a8aa2ea2b79a55b1",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/page-2026-10-21T12-23-47-758Z.yml": {
+    "mtime": 1792585427.7607114,
+    "seen": 1798750082.360061,
+    "ast_hash": "fecde80d978a25eea3e52c64825f8770",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/page-2026-10-21T12-23-55-654Z.yml": {
+    "mtime": 1792585435.6558402,
+    "seen": 1798750082.3600645,
+    "ast_hash": "fcfad4e1694cbbd9ab15c031177ea7c6",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/page-2026-10-21T12-46-50-978Z.yml": {
+    "mtime": 1792586810.9805064,
+    "seen": 1798750082.3600686,
+    "ast_hash": "fd1c203a884d71fb359d291bf181c944",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/page-2026-10-21T12-53-14-836Z.yml": {
+    "mtime": 1792587194.837813,
+    "seen": 1798750082.3600738,
+    "ast_hash": "af8f813f6ead84f16ace45f1dcd783d8",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/page-2026-10-21T12-59-17-429Z.yml": {
+    "mtime": 1792587557.4323475,
+    "seen": 1798750082.3600771,
+    "ast_hash": "fd1c203a884d71fb359d291bf181c944",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/page-2026-10-21T13-08-55-570Z.yml": {
+    "mtime": 1792588135.5722032,
+    "seen": 1798750082.3600793,
+    "ast_hash": "0642b168e42ac433844ca3539e83bc22",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/page-2026-10-21T13-09-08-433Z.yml": {
+    "mtime": 1792588148.4360168,
+    "seen": 1798750082.360082,
+    "ast_hash": "666154737ab224cf006f218484bc82aa",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/page-2026-10-21T13-09-25-222Z.yml": {
+    "mtime": 1792588165.2245345,
+    "seen": 1798750082.3600843,
+    "ast_hash": "db8cf4a62b5ef21bb3a05eb933e0d336",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/page-2026-10-21T13-09-32-804Z.yml": {
+    "mtime": 1792588172.80687,
+    "seen": 1798750082.3600867,
+    "ast_hash": "d90fdcafc0ecacde9c9109914843406b",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/page-2026-10-22T14-03-57-795Z.yml": {
+    "mtime": 1792677837.7974174,
+    "seen": 1798750082.360089,
+    "ast_hash": "0642b168e42ac433844ca3539e83bc22",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/page-2026-10-22T14-04-09-234Z.yml": {
+    "mtime": 1792677849.2366388,
+    "seen": 1798750082.3600914,
+    "ast_hash": "febb362d1e9064e83248d113edbcdf02",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/page-2026-10-22T14-04-20-744Z.yml": {
+    "mtime": 1792677860.746297,
+    "seen": 1798750082.3600934,
+    "ast_hash": "254ca03afef6b52c9ad9755f3ad46bbf",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/page-2026-10-22T14-04-30-313Z.yml": {
+    "mtime": 1792677870.3156786,
+    "seen": 1798750082.3600955,
+    "ast_hash": "a9f97ee9eb8d90d245a710341c0740a1",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/page-2026-10-22T14-04-40-673Z.yml": {
+    "mtime": 1792677880.675577,
+    "seen": 1798750082.3600984,
+    "ast_hash": "8d724a088198d676041265ccba1c2429",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/page-2026-10-22T14-53-15-288Z.yml": {
+    "mtime": 1792680795.2919085,
+    "seen": 1798750082.3601003,
+    "ast_hash": "0642b168e42ac433844ca3539e83bc22",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/page-2026-10-22T14-53-24-806Z.yml": {
+    "mtime": 1792680804.8090105,
+    "seen": 1798750082.3601024,
+    "ast_hash": "d211577dc74e4c3c2bb688ae734424d6",
+    "semantic_hash": ""
+  },
+  "pytest-of-Vitaly/pytest-108/test_metadata_backfill_preserv0/stock_sector_classifications.json": {
+    "mtime": 1798051618.0576794,
+    "seen": 1798750082.3610773,
+    "ast_hash": "d4b26dc14e990d6ceee2814f1624b1a8",
+    "semantic_hash": ""
+  },
+  "pytest-of-Vitaly/pytest-108/test_sector_cache_reclassifies0/stock_sector_classifications.json": {
+    "mtime": 1798051618.0154846,
+    "seen": 1798750082.3610797,
+    "ast_hash": "3343bfe53d4010ab258e3bb2a2f16844",
+    "semantic_hash": ""
+  },
+  "pytest-of-Vitaly/pytest-108/test_sector_cache_round_trip_a0/stock_sector_classifications.json": {
+    "mtime": 1798051618.0295115,
+    "seen": 1798750082.3610818,
+    "ast_hash": "abc007ea0dca01a466bea96892b22368",
+    "semantic_hash": ""
+  },
+  "pytest-of-Vitaly/pytest-109/test_metadata_backfill_preserv0/stock_sector_classifications.json": {
+    "mtime": 1798052326.6870255,
+    "seen": 1798750082.3610842,
+    "ast_hash": "31d8fbf0e786aff9dd2dd9183982cea8",
+    "semantic_hash": ""
+  },
+  "pytest-of-Vitaly/pytest-109/test_sector_cache_reclassifies0/stock_sector_classifications.json": {
+    "mtime": 1798052326.651606,
+    "seen": 1798750082.361086,
+    "ast_hash": "eed479af5b0b9b9f82059c532f5b7654",
+    "semantic_hash": ""
+  },
+  "pytest-of-Vitaly/pytest-109/test_sector_cache_round_trip_a0/stock_sector_classifications.json": {
+    "mtime": 1798052326.6649024,
+    "seen": 1798750082.3610876,
+    "ast_hash": "7582613feea8324aed418842d991f717",
+    "semantic_hash": ""
+  },
+  "pytest-of-Vitaly/pytest-110/test_load_cik_map_caches_and_r0/sec_cik_map.json": {
+    "mtime": 1798311801.709813,
+    "seen": 1798750082.3610892,
+    "ast_hash": "0e407405a5eb41d44d4a8066a6e8fa71",
+    "semantic_hash": ""
+  },
+  "pytest-of-Vitaly/pytest-110/test_load_fundamentals_caches_0/fund/AAPL.json": {
+    "mtime": 1798311801.7376964,
+    "seen": 1798750082.3610911,
+    "ast_hash": "50a97547134346c2948c322a7e6aea40",
+    "semantic_hash": ""
+  },
+  "pytest-of-Vitaly/pytest-110/test_load_fundamentals_caches_0/sec_cik_map.json": {
+    "mtime": 1798311801.7356896,
+    "seen": 1798750082.3610933,
+    "ast_hash": "0e407405a5eb41d44d4a8066a6e8fa71",
+    "semantic_hash": ""
+  },
+  "pytest-of-Vitaly/pytest-110/test_old_schema_cache_refetche0/fund/AAPL.json": {
+    "mtime": 1798311801.7664375,
+    "seen": 1798750082.3610954,
+    "ast_hash": "7ee6bf5981f8129b2bc06a197025a112",
+    "semantic_hash": ""
+  },
+  "pytest-of-Vitaly/pytest-110/test_old_schema_cache_refetche0/sec_cik_map.json": {
+    "mtime": 1798311801.7644334,
+    "seen": 1798750082.3610976,
+    "ast_hash": "0e407405a5eb41d44d4a8066a6e8fa71",
+    "semantic_hash": ""
+  },
+  "src/paper_desk/__init__.py": {
+    "mtime": 1798748791.2912736,
+    "seen": 1798750082.3629484,
+    "ast_hash": "6fb57824c082353a54c68fa9f1c3c784",
+    "semantic_hash": ""
+  },
+  "src/paper_desk/__main__.py": {
+    "mtime": 1798751211.0027251,
+    "seen": 1798751604.8507664,
+    "ast_hash": "5b5f6577f1e5fc8862be5ac4654127a8",
+    "semantic_hash": ""
+  },
+  "src/paper_desk/broker.py": {
+    "mtime": 1798760187.1294434,
+    "seen": 1798760240.4661303,
+    "ast_hash": "b91be1433c7e6d51dca1349a188826c5",
+    "semantic_hash": ""
+  },
+  "src/paper_desk/engine.py": {
+    "mtime": 1798749816.9854727,
+    "seen": 1798750082.3629556,
+    "ast_hash": "b59250b39b70ba69055c774a05b89be4",
+    "semantic_hash": ""
+  },
+  "src/paper_desk/ledger.py": {
+    "mtime": 1798749824.6425383,
+    "seen": 1798750082.3629575,
+    "ast_hash": "165821ca8e88533c1b4ba3213ea478ec",
+    "semantic_hash": ""
+  },
+  "src/paper_desk/market.py": {
+    "mtime": 1798749809.0914118,
+    "seen": 1798750082.3629596,
+    "ast_hash": "4496a62e5ea60b20676f9b30178af807",
+    "semantic_hash": ""
+  },
+  "src/paper_desk/monitor.py": {
+    "mtime": 1798752459.9740577,
+    "seen": 1798752553.6654627,
+    "ast_hash": "e8e3efadcd80fb820ec9c308c5dd7aad",
+    "semantic_hash": ""
+  },
+  "src/paper_desk/replay.py": {
+    "mtime": 1798751480.6565123,
+    "seen": 1798751604.8507776,
+    "ast_hash": "a902ba546e55d4a02650a79bc3bccad9",
+    "semantic_hash": ""
+  },
+  "src/paper_desk/runner.py": {
+    "mtime": 1798749839.3452744,
+    "seen": 1798750082.3629658,
+    "ast_hash": "3ed9fafaae53b424c357aa81868b5082",
+    "semantic_hash": ""
+  },
+  "strategy_lab/runtime/health.json": {
+    "mtime": 1793811431.3956606,
+    "seen": 1798750082.3633912,
+    "ast_hash": "e73e1ebdaeb707308ae5ae8fb620a700",
+    "semantic_hash": ""
+  },
+  "strategy_lab/runtime/strategy_lab.process.json": {
+    "mtime": 1793811432.829625,
+    "seen": 1798750082.3633933,
+    "ast_hash": "3470b756aa0a8a270fa2bac1466a760b",
+    "semantic_hash": ""
+  },
+  "tests/test_paper_desk.py": {
+    "mtime": 1798760161.1865666,
+    "seen": 1798760240.4666119,
+    "ast_hash": "926cf2448f1b515c4ae90f719a09046d",
+    "semantic_hash": ""
+  },
+  "docs/PAPER_DESK.md": {
+    "mtime": 1798764202.8421817,
+    "seen": 1798764925.4371238,
+    "ast_hash": "673e161448cc07f8c4ef129c4a50cd05",
+    "semantic_hash": ""
+  },
+  "memory/LEVELS_LOG.md": {
+    "mtime": 1798637853.361065,
+    "seen": 1798750082.3640816,
+    "ast_hash": "7a29dded91fdf39a907e551ce2146ca3",
+    "semantic_hash": ""
+  },
+  "memory/RESEARCH_LOG.md": {
+    "mtime": 1798643194.3395333,
+    "seen": 1798750082.364084,
+    "ast_hash": "ecddf7d138d90f98a1681bf27d582146",
+    "semantic_hash": ""
+  },
+  "memory/TRADE_LOG.md": {
+    "mtime": 1798751414.0064838,
+    "seen": 1798751604.8515913,
+    "ast_hash": "9573785badde444b5c5e3496a1b328a7",
+    "semantic_hash": ""
+  },
+  "src/paper_desk/index.html": {
+    "mtime": 1798763197.4390469,
+    "seen": 1798763395.7826793,
+    "ast_hash": "f62bcc6a8d3e57154fe6343d748b0f9b",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/page-2026-10-21T03-45-02-930Z.png": {
+    "mtime": 1792554302.9325056,
+    "seen": 1798750082.36419,
+    "ast_hash": "89c5f1e787a5c799ce1eedef8278dcec",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/page-2026-10-21T03-45-12-982Z.png": {
+    "mtime": 1792554312.9844058,
+    "seen": 1798750082.364193,
+    "ast_hash": "87b3e04e66d3f34547ff8afb759c3b59",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/page-2026-10-21T11-52-27-200Z.png": {
+    "mtime": 1792583547.204276,
+    "seen": 1798750082.3641958,
+    "ast_hash": "7dbc0edf47beba8eee63f2edb3afe17b",
+    "semantic_hash": ""
+  },
+  ".playwright-mcp/page-2026-10-21T11-53-11-933Z.png": {
+    "mtime": 1792583591.935457,
+    "seen": 1798750082.364199,
+    "ast_hash": "6e4f6dacf02e14e75b3131136b2de0c9",
+    "semantic_hash": ""
+  },
+  "src/paper_desk/walk_forward.py": {
+    "mtime": 1798750530.6383097,
+    "seen": 1798750645.106577,
+    "ast_hash": "27971cf58668e29d17f16c526cbc7d81",
+    "semantic_hash": ""
+  },
+  "tests/test_paper_walk_forward.py": {
+    "mtime": 1798750526.4419048,
+    "seen": 1798750645.1072245,
+    "ast_hash": "c923cdd6b0f7ddbfd3b2c214111d1976",
+    "semantic_hash": ""
+  },
+  "src/paper_desk/shadow.py": {
+    "mtime": 1798751385.6034555,
+    "seen": 1798751604.8507817,
+    "ast_hash": "01d25af3f0f0daf54d9c9c71d776a923",
+    "semantic_hash": ""
+  },
+  "src/paper_desk/timing.py": {
+    "mtime": 1798751415.1711102,
+    "seen": 1798751604.850784,
+    "ast_hash": "63e8334e4536ca17efcb2b09ae2da59c",
+    "semantic_hash": ""
+  },
+  "tests/test_paper_shadow.py": {
+    "mtime": 1798751385.5776727,
+    "seen": 1798751604.8512807,
+    "ast_hash": "102aa365ce364ef3bf50401a422c02e4",
+    "semantic_hash": ""
+  },
+  "src/paper_desk/feed.py": {
+    "mtime": 1798752457.251266,
+    "seen": 1798752553.6654513,
+    "ast_hash": "460c8f8b1e760e172bdfe8ad088f91be",
+    "semantic_hash": ""
+  },
+  "tests/test_paper_feed.py": {
+    "mtime": 1798752475.6926887,
+    "seen": 1798752553.6664376,
+    "ast_hash": "4106b598a912b51b073585c353d3b045",
+    "semantic_hash": ""
+  },
+  "src/paper_desk/minutes.py": {
+    "mtime": 1798760454.726329,
+    "seen": 1798760505.67986,
+    "ast_hash": "84dcb3981af9e1862d2604bd80e10267",
+    "semantic_hash": ""
+  },
+  "tests/test_paper_minutes.py": {
+    "mtime": 1798760454.633309,
+    "seen": 1798760505.6803963,
+    "ast_hash": "55a6575a0afb776e3309f4b632a74ebe",
+    "semantic_hash": ""
+  },
+  "src/paper_desk/recover.py": {
+    "mtime": 1798760663.199182,
+    "seen": 1798760769.8563943,
+    "ast_hash": "25fe73648ca984219ad69704a7c72b12",
+    "semantic_hash": ""
+  },
+  "tests/test_paper_recovery.py": {
+    "mtime": 1798760663.05297,
+    "seen": 1798760769.856837,
+    "ast_hash": "9928cb747ebe2d9b54086032fcb9d363",
+    "semantic_hash": ""
+  },
+  "src/paper_desk/entries.py": {
+    "mtime": 1798761404.571942,
+    "seen": 1798761532.4745386,
+    "ast_hash": "b3e4b8494c14ddcdd5114d0d2b7d5a98",
+    "semantic_hash": ""
+  },
+  "tests/test_paper_entries.py": {
+    "mtime": 1798761404.4912195,
+    "seen": 1798761532.4753716,
+    "ast_hash": "9420677f3c1032b4787670ef8df82713",
+    "semantic_hash": ""
+  },
+  "src/paper_desk/fills.py": {
+    "mtime": 1798761768.1330867,
+    "seen": 1798761820.0655687,
+    "ast_hash": "1f83d50d393c7b9f3beb8bb6347697ed",
+    "semantic_hash": ""
+  },
+  "tests/test_paper_fills.py": {
+    "mtime": 1798761696.4977777,
+    "seen": 1798761820.066361,
+    "ast_hash": "913887135b033ecaf9d3de994d269e47",
+    "semantic_hash": ""
+  },
+  "src/paper_desk/holdout.py": {
+    "mtime": 1798762958.525452,
+    "seen": 1798763110.417286,
+    "ast_hash": "487b0d2c2a308e779ee11a1749a7bbc8",
+    "semantic_hash": ""
+  },
+  "tests/test_paper_holdout.py": {
+    "mtime": 1798762968.367706,
+    "seen": 1798763110.4177816,
+    "ast_hash": "990464d0e8c82f9103fc37be1b53aa05",
+    "semantic_hash": ""
+  },
+  "src/paper_desk/monthly.py": {
+    "mtime": 1798764427.6795444,
+    "seen": 1798764925.4362378,
+    "ast_hash": "e73aa295a456d9bbc70070468f464dba",
+    "semantic_hash": ""
+  },
+  "src/paper_desk/regimes.py": {
+    "mtime": 1798762319.832349,
+    "seen": 1798762724.6625934,
+    "ast_hash": "ae65366a1a065a11a09a71c8ff10155f",
+    "semantic_hash": ""
+  },
+  "tests/test_paper_monthly.py": {
+    "mtime": 1798763170.4392266,
+    "seen": 1798763395.7820647,
+    "ast_hash": "bd952ebea5786162f5f22532da1da953",
+    "semantic_hash": ""
+  },
+  "tests/test_paper_regimes.py": {
+    "mtime": 1798762319.728179,
+    "seen": 1798762724.663445,
+    "ast_hash": "ed534194ae31148e2323064439440e66",
+    "semantic_hash": ""
+  },
+  "src/paper_desk/universe_study.py": {
+    "mtime": 1798763228.307374,
+    "seen": 1798763395.7810407,
+    "ast_hash": "3d4e5138d50ebba7eb212c574587253a",
+    "semantic_hash": ""
+  },
+  "src/paper_desk/selection.py": {
+    "mtime": 1798763515.29562,
+    "seen": 1798763647.0895479,
+    "ast_hash": "cfe64d5944d2009b9f9b0ce86e578fe8",
+    "semantic_hash": ""
+  },
+  "tests/test_paper_selection.py": {
+    "mtime": 1798763515.2044265,
+    "seen": 1798763647.0901194,
+    "ast_hash": "7467c002ca9de6ebcfeb60044a44f4d0",
+    "semantic_hash": ""
+  },
+  "src/paper_desk/levels.py": {
+    "mtime": 1798763776.573667,
+    "seen": 1798763894.222392,
+    "ast_hash": "9c472511aca2f97e6158510d409a8a68",
+    "semantic_hash": ""
+  },
+  "tests/test_paper_levels.py": {
+    "mtime": 1798763776.4803016,
+    "seen": 1798763894.2228415,
+    "ast_hash": "72224703a77197c167c451b6e2f58ac5",
+    "semantic_hash": ""
+  },
+  "src/paper_desk/compression.py": {
+    "mtime": 1798764021.7915945,
+    "seen": 1798764185.9697042,
+    "ast_hash": "f2253dbb6641ded90b74fa594b30ba81",
+    "semantic_hash": ""
+  },
+  "tests/test_paper_compression.py": {
+    "mtime": 1798764021.6602862,
+    "seen": 1798764185.9703977,
+    "ast_hash": "b83658cccda398a00771a98ee5b1df5c",
+    "semantic_hash": ""
+  },
+  "src/paper_desk/backfill.py": {
+    "mtime": 1798764434.893958,
+    "seen": 1798764925.436211,
+    "ast_hash": "ee80fc0647ba780fe290e120059a3888",
+    "semantic_hash": ""
+  },
+  "tests/test_paper_backfill.py": {
+    "mtime": 1798764341.972157,
+    "seen": 1798764925.4367545,
+    "ast_hash": "dae4cc40d278e03d5a5a3dc9629cf5df",
     "semantic_hash": ""
   }
 }

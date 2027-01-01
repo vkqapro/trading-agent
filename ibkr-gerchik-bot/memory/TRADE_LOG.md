@@ -524127,3 +524127,768 @@ Reasons:
   }
 }
 ```
+
+## End Of Day (2026-12-31T16:10:14)
+- **summary**: {'date': '2026-12-31', 'daily_pnl': 0.0, 'daily_pnl_pct': 0.0, 'total_tickers_scanned': 0, 'valid_setups': 0, 'trades_taken': 0, 'skipped': 0, 'top_rejection_reasons': []}
+- **report**: 
+No ticker decisions recorded today.
+
+## Workflow EOD (2026-12-31T16:10:14)
+- **stage**: EOD
+- **summary**: {'date': '2026-12-31', 'daily_pnl': 0.0, 'daily_pnl_pct': 0.0, 'positions': [{'symbol': 'AJG', 'quantity': 2, 'entry': 280.78, 'stop_loss': 275.55, 'target': 293.85, 'side': 'BUY', 'strategy': 'market_screener_prb1_manual_setup', 'source': 'MARKET_SCREENER_MANUAL', 'market_only': False, 'protection_policy': 'bracket_managed', 'opened_at': '2026-12-21T10:14:49', 'market_order_id': 1581, 'stop_order_id': 1582, 'limit_order_id': 1583, 'avg_cost': 280.1942, 'direction': 'short', 'sec_type': 'STK', 'current_stop_order_status': 'PreSubmitted', 'planned_stop_loss': 275.55, 'current_stop_loss': 275.55, 'current_target_order_status': 'Submitted', 'planned_target': 293.8549999999999, 'current_target': 293.85}, {'symbol': 'CCI', 'quantity': 6, 'entry': 88.8415, 'avg_cost': 88.8415, 'direction': 'short', 'sec_type': 'STK', 'protection_policy': 'manual_unmanaged'}], 'account_snapshot': {'account': [{'account': 'DU5454348', 'tag': 'AccountType', 'value': 'INDIVIDUAL', 'currency': ''}, {'account': 'DU5454348', 'tag': 'Cushion', 'value': '0.937369', 'currency': ''}, {'account': 'DU5454348', 'tag': 'LookAheadNextChange', 'value': '1798813800', 'currency': ''}, {'account': 'DU5454348', 'tag': 'AccruedCash', 'value': '0.00', 'currency': 'USD'}, {'account': 'DU5454348', 'tag': 'AvailableFunds', 'value': '4860.37', 'currency': 'USD'}, {'account': 'DU5454348', 'tag': 'BuyingPower', 'value': '19441.45', 'currency': 'USD'}, {'account': 'DU5454348', 'tag': 'EquityWithLoanValue', 'value': '5250.45', 'currency': 'USD'}, {'account': 'DU5454348', 'tag': 'ExcessLiquidity', 'value': '4923.76', 'currency': 'USD'}, {'account': 'DU5454348', 'tag': 'FullAvailableFunds', 'value': '4860.37', 'currency': 'USD'}, {'account': 'DU5454348', 'tag': 'FullExcessLiquidity', 'value': '4923.76', 'currency': 'USD'}, {'account': 'DU5454348', 'tag': 'FullInitMarginReq', 'value': '390.08', 'currency': 'USD'}, {'account': 'DU5454348', 'tag': 'FullMaintMarginReq', 'value': '328.99', 'currency': 'USD'}, {'account': 'DU5454348', 'tag': 'GrossPositionValue', 'value': '1096.62', 'currency': 'USD'}, {'account': 'DU5454348', 'tag': 'InitMarginReq', 'value': '390.08', 'currency': 'USD'}, {'account': 'DU5454348', 'tag': 'LookAheadAvailableFunds', 'value': '4860.37', 'currency': 'USD'}, {'account': 'DU5454348', 'tag': 'LookAheadExcessLiquidity', 'value': '4923.76', 'currency': 'USD'}, {'account': 'DU5454348', 'tag': 'LookAheadInitMarginReq', 'value': '390.08', 'currency': 'USD'}, {'account': 'DU5454348', 'tag': 'LookAheadMaintMarginReq', 'value': '328.99', 'currency': 'USD'}, {'account': 'DU5454348', 'tag': 'MaintMarginReq', 'value': '328.99', 'currency': 'USD'}, {'account': 'DU5454348', 'tag': 'NetLiquidation', 'value': '5252.75', 'currency': 'USD'}, {'account': 'DU5454348', 'tag': 'RegTEquity', 'value': '5252.75', 'currency': 'USD'}, {'account': 'DU5454348', 'tag': 'RegTMargin', 'value': '548.31', 'currency': 'USD'}, {'account': 'DU5454348', 'tag': 'SMA', 'value': '6427.95', 'currency': 'USD'}, {'account': 'DU5454348', 'tag': 'TotalCashValue', 'value': '6349.37', 'currency': 'USD'}, {'account': 'All', 'tag': 'Currency', 'value': 'CAD', 'currency': 'CAD'}, {'account': 'All', 'tag': 'CashBalance', 'value': '0.00', 'currency': 'CAD'}, {'account': 'All', 'tag': 'TotalCashBalance', 'value': '-0.00', 'currency': 'CAD'}, {'account': 'All', 'tag': 'AccruedCash', 'value': '0.00', 'currency': 'CAD'}, {'account': 'All', 'tag': 'StockMarketValue', 'value': '0.00', 'currency': 'CAD'}, {'account': 'All', 'tag': 'OptionMarketValue', 'value': '0.00', 'currency': 'CAD'}, {'account': 'All', 'tag': 'FutureOptionValue', 'value': '0.00', 'currency': 'CAD'}, {'account': 'All', 'tag': 'FuturesPNL', 'value': '0.00', 'currency': 'CAD'}, {'account': 'All', 'tag': 'NetLiquidationByCurrency', 'value': '-0.00', 'currency': 'CAD'}, {'account': 'All', 'tag': 'UnrealizedPnL', 'value': '0.00', 'currency': 'CAD'}, {'account': 'All', 'tag': 'RealizedPnL', 'value': '0.00', 'currency': 'CAD'}, {'account': 'All', 'tag': 'ExchangeRate', 'value': '0.6936208', 'currency': 'CAD'}, {'account': 'All', 'tag': 'FundValue', 'value': '0.00', 'currency': 'CAD'}, {'account': 'All', 'tag': 'NetDividend', 'value': '0.00', 'currency': 'CAD'}, {'account': 'All', 'tag': 'MutualFundValue', 'value': '0.00', 'currency': 'CAD'}, {'account': 'All', 'tag': 'MoneyMarketFundValue', 'value': '0.00', 'currency': 'CAD'}, {'account': 'All', 'tag': 'CorporateBondValue', 'value': '0.00', 'currency': 'CAD'}, {'account': 'All', 'tag': 'TBondValue', 'value': '0.00', 'currency': 'CAD'}, {'account': 'All', 'tag': 'TBillValue', 'value': '0.00', 'currency': 'CAD'}, {'account': 'All', 'tag': 'WarrantValue', 'value': '0.00', 'currency': 'CAD'}, {'account': 'All', 'tag': 'FxCashBalance', 'value': '0.00', 'currency': 'CAD'}, {'account': 'All', 'tag': 'AccountOrGroup', 'value': 'All', 'currency': 'CAD'}, {'account': 'All', 'tag': 'RealCurrency', 'value': 'CAD', 'currency': 'CAD'}, {'account': 'All', 'tag': 'IssuerOptionValue', 'value': '0.00', 'currency': 'CAD'}, {'account': 'All', 'tag': 'Cryptocurrency', 'value': '0.00', 'currency': 'CAD'}, {'account': 'All', 'tag': 'Currency', 'value': 'USD', 'currency': 'USD'}, {'account': 'All', 'tag': 'CashBalance', 'value': '6349.3678', 'currency': 'USD'}, {'account': 'All', 'tag': 'TotalCashBalance', 'value': '6349.3678', 'currency': 'USD'}, {'account': 'All', 'tag': 'AccruedCash', 'value': '0.00', 'currency': 'USD'}, {'account': 'All', 'tag': 'StockMarketValue', 'value': '-1096.62', 'currency': 'USD'}, {'account': 'All', 'tag': 'OptionMarketValue', 'value': '0.00', 'currency': 'USD'}, {'account': 'All', 'tag': 'FutureOptionValue', 'value': '0.00', 'currency': 'USD'}, {'account': 'All', 'tag': 'FuturesPNL', 'value': '0.00', 'currency': 'USD'}, {'account': 'All', 'tag': 'NetLiquidationByCurrency', 'value': '5252.7478', 'currency': 'USD'}, {'account': 'All', 'tag': 'UnrealizedPnL', 'value': '-3.18', 'currency': 'USD'}, {'account': 'All', 'tag': 'RealizedPnL', 'value': '24.52', 'currency': 'USD'}, {'account': 'All', 'tag': 'ExchangeRate', 'value': '1.00', 'currency': 'USD'}, {'account': 'All', 'tag': 'FundValue', 'value': '0.00', 'currency': 'USD'}, {'account': 'All', 'tag': 'NetDividend', 'value': '0.00', 'currency': 'USD'}, {'account': 'All', 'tag': 'MutualFundValue', 'value': '0.00', 'currency': 'USD'}, {'account': 'All', 'tag': 'MoneyMarketFundValue', 'value': '0.00', 'currency': 'USD'}, {'account': 'All', 'tag': 'CorporateBondValue', 'value': '0.00', 'currency': 'USD'}, {'account': 'All', 'tag': 'TBondValue', 'value': '0.00', 'currency': 'USD'}, {'account': 'All', 'tag': 'TBillValue', 'value': '0.00', 'currency': 'USD'}, {'account': 'All', 'tag': 'WarrantValue', 'value': '0.00', 'currency': 'USD'}, {'account': 'All', 'tag': 'FxCashBalance', 'value': '0.00', 'currency': 'USD'}, {'account': 'All', 'tag': 'AccountOrGroup', 'value': 'All', 'currency': 'USD'}, {'account': 'All', 'tag': 'RealCurrency', 'value': 'USD', 'currency': 'USD'}, {'account': 'All', 'tag': 'IssuerOptionValue', 'value': '0.00', 'currency': 'USD'}, {'account': 'All', 'tag': 'Cryptocurrency', 'value': '0.00', 'currency': 'USD'}, {'account': 'All', 'tag': 'Currency', 'value': 'BASE', 'currency': 'BASE'}, {'account': 'All', 'tag': 'CashBalance', 'value': '6349.3678', 'currency': 'BASE'}, {'account': 'All', 'tag': 'TotalCashBalance', 'value': '6349.3678', 'currency': 'BASE'}, {'account': 'All', 'tag': 'AccruedCash', 'value': '0.00', 'currency': 'BASE'}, {'account': 'All', 'tag': 'StockMarketValue', 'value': '-1096.62', 'currency': 'BASE'}, {'account': 'All', 'tag': 'OptionMarketValue', 'value': '0.00', 'currency': 'BASE'}, {'account': 'All', 'tag': 'FutureOptionValue', 'value': '0.00', 'currency': 'BASE'}, {'account': 'All', 'tag': 'FuturesPNL', 'value': '0.00', 'currency': 'BASE'}, {'account': 'All', 'tag': 'NetLiquidationByCurrency', 'value': '5252.7478', 'currency': 'BASE'}, {'account': 'All', 'tag': 'UnrealizedPnL', 'value': '-3.18', 'currency': 'BASE'}, {'account': 'All', 'tag': 'RealizedPnL', 'value': '24.52', 'currency': 'BASE'}, {'account': 'All', 'tag': 'ExchangeRate', 'value': '1.00', 'currency': 'BASE'}, {'account': 'All', 'tag': 'FundValue', 'value': '0.00', 'currency': 'BASE'}, {'account': 'All', 'tag': 'NetDividend', 'value': '0.00', 'currency': 'BASE'}, {'account': 'All', 'tag': 'MutualFundValue', 'value': '0.00', 'currency': 'BASE'}, {'account': 'All', 'tag': 'MoneyMarketFundValue', 'value': '0.00', 'currency': 'BASE'}, {'account': 'All', 'tag': 'CorporateBondValue', 'value': '0.00', 'currency': 'BASE'}, {'account': 'All', 'tag': 'TBondValue', 'value': '0.00', 'currency': 'BASE'}, {'account': 'All', 'tag': 'TBillValue', 'value': '0.00', 'currency': 'BASE'}, {'account': 'All', 'tag': 'WarrantValue', 'value': '0.00', 'currency': 'BASE'}, {'account': 'All', 'tag': 'FxCashBalance', 'value': '0.00', 'currency': 'BASE'}, {'account': 'All', 'tag': 'AccountOrGroup', 'value': 'All', 'currency': 'BASE'}, {'account': 'All', 'tag': 'RealCurrency', 'value': 'BASE', 'currency': 'BASE'}, {'account': 'All', 'tag': 'IssuerOptionValue', 'value': '0.00', 'currency': 'BASE'}, {'account': 'All', 'tag': 'Cryptocurrency', 'value': '0.00', 'currency': 'BASE'}], 'positions': [{'symbol': 'AJG', 'currency': 'USD', 'local_symbol': 'AJG', 'position': -2.0, 'avg_cost': 280.1942, 'sec_type': 'STK'}, {'symbol': 'CCI', 'currency': 'USD', 'local_symbol': 'CCI', 'position': -6.0, 'avg_cost': 88.8415, 'sec_type': 'STK'}], 'open_orders': [{'symbol': 'CSCO', 'order_id': 1483, 'perm_id': 220804705, 'parent_id': 0, 'action': 'BUY', 'quantity': 4.0, 'type': 'LMT', 'status': 'Submitted', 'aux_price': 0.0, 'stop_price': 0.0, 'limit_price': 109.32, 'filled': 0.0, 'remaining': 4.0, 'avg_fill_price': 0.0, 'order_ref': '', 'tif': 'GTC', 'outside_rth': True}, {'symbol': 'CSCO', 'order_id': 1485, 'perm_id': 220804707, 'parent_id': 1483, 'action': 'SELL', 'quantity': 4.0, 'type': 'LMT', 'status': 'PreSubmitted', 'aux_price': 0.0, 'stop_price': 0.0, 'limit_price': 116.94, 'filled': 0.0, 'remaining': 4.0, 'avg_fill_price': 0.0, 'order_ref': '', 'tif': 'GTC', 'outside_rth': True}, {'symbol': 'CSCO', 'order_id': 1484, 'perm_id': 220804706, 'parent_id': 1483, 'action': 'SELL', 'quantity': 4.0, 'type': 'STP', 'status': 'PreSubmitted', 'aux_price': 106.27, 'stop_price': 106.27, 'limit_price': 0.0, 'filled': 0.0, 'remaining': 4.0, 'avg_fill_price': 0.0, 'order_ref': '', 'tif': 'GTC', 'outside_rth': False}]}, 'blocked': False, 'reasons': [], 'decision_summary': {'total_tickers_scanned': 0, 'valid_setups': 0, 'trades_taken': 0, 'skipped': 0, 'top_rejection_reasons': [], 'open_symbols': ['AJG', 'CCI'], 'ticker_sections': []}, 'report_text': 'No ticker decisions recorded today.'}
+```json
+{
+  "stage": "EOD",
+  "payload": {
+    "summary": {
+      "date": "2026-12-31",
+      "daily_pnl": 0.0,
+      "daily_pnl_pct": 0.0,
+      "positions": [
+        {
+          "symbol": "AJG",
+          "quantity": 2,
+          "entry": 280.78,
+          "stop_loss": 275.55,
+          "target": 293.85,
+          "side": "BUY",
+          "strategy": "market_screener_prb1_manual_setup",
+          "source": "MARKET_SCREENER_MANUAL",
+          "market_only": false,
+          "protection_policy": "bracket_managed",
+          "opened_at": "2026-12-21T10:14:49",
+          "market_order_id": 1581,
+          "stop_order_id": 1582,
+          "limit_order_id": 1583,
+          "avg_cost": 280.1942,
+          "direction": "short",
+          "sec_type": "STK",
+          "current_stop_order_status": "PreSubmitted",
+          "planned_stop_loss": 275.55,
+          "current_stop_loss": 275.55,
+          "current_target_order_status": "Submitted",
+          "planned_target": 293.8549999999999,
+          "current_target": 293.85
+        },
+        {
+          "symbol": "CCI",
+          "quantity": 6,
+          "entry": 88.8415,
+          "avg_cost": 88.8415,
+          "direction": "short",
+          "sec_type": "STK",
+          "protection_policy": "manual_unmanaged"
+        }
+      ],
+      "account_snapshot": {
+        "account": [
+          {
+            "account": "DU5454348",
+            "tag": "AccountType",
+            "value": "INDIVIDUAL",
+            "currency": ""
+          },
+          {
+            "account": "DU5454348",
+            "tag": "Cushion",
+            "value": "0.937369",
+            "currency": ""
+          },
+          {
+            "account": "DU5454348",
+            "tag": "LookAheadNextChange",
+            "value": "1798813800",
+            "currency": ""
+          },
+          {
+            "account": "DU5454348",
+            "tag": "AccruedCash",
+            "value": "0.00",
+            "currency": "USD"
+          },
+          {
+            "account": "DU5454348",
+            "tag": "AvailableFunds",
+            "value": "4860.37",
+            "currency": "USD"
+          },
+          {
+            "account": "DU5454348",
+            "tag": "BuyingPower",
+            "value": "19441.45",
+            "currency": "USD"
+          },
+          {
+            "account": "DU5454348",
+            "tag": "EquityWithLoanValue",
+            "value": "5250.45",
+            "currency": "USD"
+          },
+          {
+            "account": "DU5454348",
+            "tag": "ExcessLiquidity",
+            "value": "4923.76",
+            "currency": "USD"
+          },
+          {
+            "account": "DU5454348",
+            "tag": "FullAvailableFunds",
+            "value": "4860.37",
+            "currency": "USD"
+          },
+          {
+            "account": "DU5454348",
+            "tag": "FullExcessLiquidity",
+            "value": "4923.76",
+            "currency": "USD"
+          },
+          {
+            "account": "DU5454348",
+            "tag": "FullInitMarginReq",
+            "value": "390.08",
+            "currency": "USD"
+          },
+          {
+            "account": "DU5454348",
+            "tag": "FullMaintMarginReq",
+            "value": "328.99",
+            "currency": "USD"
+          },
+          {
+            "account": "DU5454348",
+            "tag": "GrossPositionValue",
+            "value": "1096.62",
+            "currency": "USD"
+          },
+          {
+            "account": "DU5454348",
+            "tag": "InitMarginReq",
+            "value": "390.08",
+            "currency": "USD"
+          },
+          {
+            "account": "DU5454348",
+            "tag": "LookAheadAvailableFunds",
+            "value": "4860.37",
+            "currency": "USD"
+          },
+          {
+            "account": "DU5454348",
+            "tag": "LookAheadExcessLiquidity",
+            "value": "4923.76",
+            "currency": "USD"
+          },
+          {
+            "account": "DU5454348",
+            "tag": "LookAheadInitMarginReq",
+            "value": "390.08",
+            "currency": "USD"
+          },
+          {
+            "account": "DU5454348",
+            "tag": "LookAheadMaintMarginReq",
+            "value": "328.99",
+            "currency": "USD"
+          },
+          {
+            "account": "DU5454348",
+            "tag": "MaintMarginReq",
+            "value": "328.99",
+            "currency": "USD"
+          },
+          {
+            "account": "DU5454348",
+            "tag": "NetLiquidation",
+            "value": "5252.75",
+            "currency": "USD"
+          },
+          {
+            "account": "DU5454348",
+            "tag": "RegTEquity",
+            "value": "5252.75",
+            "currency": "USD"
+          },
+          {
+            "account": "DU5454348",
+            "tag": "RegTMargin",
+            "value": "548.31",
+            "currency": "USD"
+          },
+          {
+            "account": "DU5454348",
+            "tag": "SMA",
+            "value": "6427.95",
+            "currency": "USD"
+          },
+          {
+            "account": "DU5454348",
+            "tag": "TotalCashValue",
+            "value": "6349.37",
+            "currency": "USD"
+          },
+          {
+            "account": "All",
+            "tag": "Currency",
+            "value": "CAD",
+            "currency": "CAD"
+          },
+          {
+            "account": "All",
+            "tag": "CashBalance",
+            "value": "0.00",
+            "currency": "CAD"
+          },
+          {
+            "account": "All",
+            "tag": "TotalCashBalance",
+            "value": "-0.00",
+            "currency": "CAD"
+          },
+          {
+            "account": "All",
+            "tag": "AccruedCash",
+            "value": "0.00",
+            "currency": "CAD"
+          },
+          {
+            "account": "All",
+            "tag": "StockMarketValue",
+            "value": "0.00",
+            "currency": "CAD"
+          },
+          {
+            "account": "All",
+            "tag": "OptionMarketValue",
+            "value": "0.00",
+            "currency": "CAD"
+          },
+          {
+            "account": "All",
+            "tag": "FutureOptionValue",
+            "value": "0.00",
+            "currency": "CAD"
+          },
+          {
+            "account": "All",
+            "tag": "FuturesPNL",
+            "value": "0.00",
+            "currency": "CAD"
+          },
+          {
+            "account": "All",
+            "tag": "NetLiquidationByCurrency",
+            "value": "-0.00",
+            "currency": "CAD"
+          },
+          {
+            "account": "All",
+            "tag": "UnrealizedPnL",
+            "value": "0.00",
+            "currency": "CAD"
+          },
+          {
+            "account": "All",
+            "tag": "RealizedPnL",
+            "value": "0.00",
+            "currency": "CAD"
+          },
+          {
+            "account": "All",
+            "tag": "ExchangeRate",
+            "value": "0.6936208",
+            "currency": "CAD"
+          },
+          {
+            "account": "All",
+            "tag": "FundValue",
+            "value": "0.00",
+            "currency": "CAD"
+          },
+          {
+            "account": "All",
+            "tag": "NetDividend",
+            "value": "0.00",
+            "currency": "CAD"
+          },
+          {
+            "account": "All",
+            "tag": "MutualFundValue",
+            "value": "0.00",
+            "currency": "CAD"
+          },
+          {
+            "account": "All",
+            "tag": "MoneyMarketFundValue",
+            "value": "0.00",
+            "currency": "CAD"
+          },
+          {
+            "account": "All",
+            "tag": "CorporateBondValue",
+            "value": "0.00",
+            "currency": "CAD"
+          },
+          {
+            "account": "All",
+            "tag": "TBondValue",
+            "value": "0.00",
+            "currency": "CAD"
+          },
+          {
+            "account": "All",
+            "tag": "TBillValue",
+            "value": "0.00",
+            "currency": "CAD"
+          },
+          {
+            "account": "All",
+            "tag": "WarrantValue",
+            "value": "0.00",
+            "currency": "CAD"
+          },
+          {
+            "account": "All",
+            "tag": "FxCashBalance",
+            "value": "0.00",
+            "currency": "CAD"
+          },
+          {
+            "account": "All",
+            "tag": "AccountOrGroup",
+            "value": "All",
+            "currency": "CAD"
+          },
+          {
+            "account": "All",
+            "tag": "RealCurrency",
+            "value": "CAD",
+            "currency": "CAD"
+          },
+          {
+            "account": "All",
+            "tag": "IssuerOptionValue",
+            "value": "0.00",
+            "currency": "CAD"
+          },
+          {
+            "account": "All",
+            "tag": "Cryptocurrency",
+            "value": "0.00",
+            "currency": "CAD"
+          },
+          {
+            "account": "All",
+            "tag": "Currency",
+            "value": "USD",
+            "currency": "USD"
+          },
+          {
+            "account": "All",
+            "tag": "CashBalance",
+            "value": "6349.3678",
+            "currency": "USD"
+          },
+          {
+            "account": "All",
+            "tag": "TotalCashBalance",
+            "value": "6349.3678",
+            "currency": "USD"
+          },
+          {
+            "account": "All",
+            "tag": "AccruedCash",
+            "value": "0.00",
+            "currency": "USD"
+          },
+          {
+            "account": "All",
+            "tag": "StockMarketValue",
+            "value": "-1096.62",
+            "currency": "USD"
+          },
+          {
+            "account": "All",
+            "tag": "OptionMarketValue",
+            "value": "0.00",
+            "currency": "USD"
+          },
+          {
+            "account": "All",
+            "tag": "FutureOptionValue",
+            "value": "0.00",
+            "currency": "USD"
+          },
+          {
+            "account": "All",
+            "tag": "FuturesPNL",
+            "value": "0.00",
+            "currency": "USD"
+          },
+          {
+            "account": "All",
+            "tag": "NetLiquidationByCurrency",
+            "value": "5252.7478",
+            "currency": "USD"
+          },
+          {
+            "account": "All",
+            "tag": "UnrealizedPnL",
+            "value": "-3.18",
+            "currency": "USD"
+          },
+          {
+            "account": "All",
+            "tag": "RealizedPnL",
+            "value": "24.52",
+            "currency": "USD"
+          },
+          {
+            "account": "All",
+            "tag": "ExchangeRate",
+            "value": "1.00",
+            "currency": "USD"
+          },
+          {
+            "account": "All",
+            "tag": "FundValue",
+            "value": "0.00",
+            "currency": "USD"
+          },
+          {
+            "account": "All",
+            "tag": "NetDividend",
+            "value": "0.00",
+            "currency": "USD"
+          },
+          {
+            "account": "All",
+            "tag": "MutualFundValue",
+            "value": "0.00",
+            "currency": "USD"
+          },
+          {
+            "account": "All",
+            "tag": "MoneyMarketFundValue",
+            "value": "0.00",
+            "currency": "USD"
+          },
+          {
+            "account": "All",
+            "tag": "CorporateBondValue",
+            "value": "0.00",
+            "currency": "USD"
+          },
+          {
+            "account": "All",
+            "tag": "TBondValue",
+            "value": "0.00",
+            "currency": "USD"
+          },
+          {
+            "account": "All",
+            "tag": "TBillValue",
+            "value": "0.00",
+            "currency": "USD"
+          },
+          {
+            "account": "All",
+            "tag": "WarrantValue",
+            "value": "0.00",
+            "currency": "USD"
+          },
+          {
+            "account": "All",
+            "tag": "FxCashBalance",
+            "value": "0.00",
+            "currency": "USD"
+          },
+          {
+            "account": "All",
+            "tag": "AccountOrGroup",
+            "value": "All",
+            "currency": "USD"
+          },
+          {
+            "account": "All",
+            "tag": "RealCurrency",
+            "value": "USD",
+            "currency": "USD"
+          },
+          {
+            "account": "All",
+            "tag": "IssuerOptionValue",
+            "value": "0.00",
+            "currency": "USD"
+          },
+          {
+            "account": "All",
+            "tag": "Cryptocurrency",
+            "value": "0.00",
+            "currency": "USD"
+          },
+          {
+            "account": "All",
+            "tag": "Currency",
+            "value": "BASE",
+            "currency": "BASE"
+          },
+          {
+            "account": "All",
+            "tag": "CashBalance",
+            "value": "6349.3678",
+            "currency": "BASE"
+          },
+          {
+            "account": "All",
+            "tag": "TotalCashBalance",
+            "value": "6349.3678",
+            "currency": "BASE"
+          },
+          {
+            "account": "All",
+            "tag": "AccruedCash",
+            "value": "0.00",
+            "currency": "BASE"
+          },
+          {
+            "account": "All",
+            "tag": "StockMarketValue",
+            "value": "-1096.62",
+            "currency": "BASE"
+          },
+          {
+            "account": "All",
+            "tag": "OptionMarketValue",
+            "value": "0.00",
+            "currency": "BASE"
+          },
+          {
+            "account": "All",
+            "tag": "FutureOptionValue",
+            "value": "0.00",
+            "currency": "BASE"
+          },
+          {
+            "account": "All",
+            "tag": "FuturesPNL",
+            "value": "0.00",
+            "currency": "BASE"
+          },
+          {
+            "account": "All",
+            "tag": "NetLiquidationByCurrency",
+            "value": "5252.7478",
+            "currency": "BASE"
+          },
+          {
+            "account": "All",
+            "tag": "UnrealizedPnL",
+            "value": "-3.18",
+            "currency": "BASE"
+          },
+          {
+            "account": "All",
+            "tag": "RealizedPnL",
+            "value": "24.52",
+            "currency": "BASE"
+          },
+          {
+            "account": "All",
+            "tag": "ExchangeRate",
+            "value": "1.00",
+            "currency": "BASE"
+          },
+          {
+            "account": "All",
+            "tag": "FundValue",
+            "value": "0.00",
+            "currency": "BASE"
+          },
+          {
+            "account": "All",
+            "tag": "NetDividend",
+            "value": "0.00",
+            "currency": "BASE"
+          },
+          {
+            "account": "All",
+            "tag": "MutualFundValue",
+            "value": "0.00",
+            "currency": "BASE"
+          },
+          {
+            "account": "All",
+            "tag": "MoneyMarketFundValue",
+            "value": "0.00",
+            "currency": "BASE"
+          },
+          {
+            "account": "All",
+            "tag": "CorporateBondValue",
+            "value": "0.00",
+            "currency": "BASE"
+          },
+          {
+            "account": "All",
+            "tag": "TBondValue",
+            "value": "0.00",
+            "currency": "BASE"
+          },
+          {
+            "account": "All",
+            "tag": "TBillValue",
+            "value": "0.00",
+            "currency": "BASE"
+          },
+          {
+            "account": "All",
+            "tag": "WarrantValue",
+            "value": "0.00",
+            "currency": "BASE"
+          },
+          {
+            "account": "All",
+            "tag": "FxCashBalance",
+            "value": "0.00",
+            "currency": "BASE"
+          },
+          {
+            "account": "All",
+            "tag": "AccountOrGroup",
+            "value": "All",
+            "currency": "BASE"
+          },
+          {
+            "account": "All",
+            "tag": "RealCurrency",
+            "value": "BASE",
+            "currency": "BASE"
+          },
+          {
+            "account": "All",
+            "tag": "IssuerOptionValue",
+            "value": "0.00",
+            "currency": "BASE"
+          },
+          {
+            "account": "All",
+            "tag": "Cryptocurrency",
+            "value": "0.00",
+            "currency": "BASE"
+          }
+        ],
+        "positions": [
+          {
+            "symbol": "AJG",
+            "currency": "USD",
+            "local_symbol": "AJG",
+            "position": -2.0,
+            "avg_cost": 280.1942,
+            "sec_type": "STK"
+          },
+          {
+            "symbol": "CCI",
+            "currency": "USD",
+            "local_symbol": "CCI",
+            "position": -6.0,
+            "avg_cost": 88.8415,
+            "sec_type": "STK"
+          }
+        ],
+        "open_orders": [
+          {
+            "symbol": "CSCO",
+            "order_id": 1483,
+            "perm_id": 220804705,
+            "parent_id": 0,
+            "action": "BUY",
+            "quantity": 4.0,
+            "type": "LMT",
+            "status": "Submitted",
+            "aux_price": 0.0,
+            "stop_price": 0.0,
+            "limit_price": 109.32,
+            "filled": 0.0,
+            "remaining": 4.0,
+            "avg_fill_price": 0.0,
+            "order_ref": "",
+            "tif": "GTC",
+            "outside_rth": true
+          },
+          {
+            "symbol": "CSCO",
+            "order_id": 1485,
+            "perm_id": 220804707,
+            "parent_id": 1483,
+            "action": "SELL",
+            "quantity": 4.0,
+            "type": "LMT",
+            "status": "PreSubmitted",
+            "aux_price": 0.0,
+            "stop_price": 0.0,
+            "limit_price": 116.94,
+            "filled": 0.0,
+            "remaining": 4.0,
+            "avg_fill_price": 0.0,
+            "order_ref": "",
+            "tif": "GTC",
+            "outside_rth": true
+          },
+          {
+            "symbol": "CSCO",
+            "order_id": 1484,
+            "perm_id": 220804706,
+            "parent_id": 1483,
+            "action": "SELL",
+            "quantity": 4.0,
+            "type": "STP",
+            "status": "PreSubmitted",
+            "aux_price": 106.27,
+            "stop_price": 106.27,
+            "limit_price": 0.0,
+            "filled": 0.0,
+            "remaining": 4.0,
+            "avg_fill_price": 0.0,
+            "order_ref": "",
+            "tif": "GTC",
+            "outside_rth": false
+          }
+        ]
+      },
+      "blocked": false,
+      "reasons": [],
+      "decision_summary": {
+        "total_tickers_scanned": 0,
+        "valid_setups": 0,
+        "trades_taken": 0,
+        "skipped": 0,
+        "top_rejection_reasons": [],
+        "open_symbols": [
+          "AJG",
+          "CCI"
+        ],
+        "ticker_sections": []
+      },
+      "report_text": "No ticker decisions recorded today."
+    }
+  }
+}
+```
+
+## Workflow EOD Flex Reconciliation (2026-12-31T16:10:14)
+- **stage**: EOD Flex Reconciliation
+- **summary**: {'status': 'disabled', 'reconciled': 0, 'archive': None, 'reason': 'missing_flex_configuration', 'unmatched': 0}
+```json
+{
+  "stage": "EOD Flex Reconciliation",
+  "payload": {
+    "summary": {
+      "status": "disabled",
+      "reconciled": 0,
+      "archive": null,
+      "reason": "missing_flex_configuration",
+      "unmatched": 0
+    }
+  }
+}
+```

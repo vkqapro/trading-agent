@@ -42994,3 +42994,53 @@ INFO:     Uvicorn running on http://127.0.0.1:8550 (Press CTRL+C to quit)
 2026-12-30 10:47:04 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
 2026-12-30 10:47:04 | INFO | ibkr-gerchik-bot | Connected to IBKR.
 2026-12-30 10:47:04 | INFO | ibkr-gerchik-bot | Disconnected from IBKR.
+INFO:     Started server process [3740]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8550 (Press CTRL+C to quit)
+2026-12-31 15:35:49 | INFO | ibkr-gerchik-bot | Connecting to IBKR host=127.0.0.1 port=7497 client_id=96
+Error 10141, reqId -1: Paper trading disclaimer must first be accepted for API connection.
+Peer closed connection. clientId 96 already in use?
+Exception in callback _ProactorBasePipeTransport._call_connection_lost(None)
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost(None)>
+Traceback (most recent call last):
+  File "C:\Users\Vitaly\AppData\Local\Programs\Python\Python312\Lib\asyncio\events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "C:\Users\Vitaly\AppData\Local\Programs\Python\Python312\Lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+API connection failed: TimeoutError()
+2026-12-31 15:35:59 | ERROR | ibkr-gerchik-bot | IBKR connection attempt 1 failed.
+Traceback (most recent call last):
+  File "C:\Users\Vitaly\AppData\Local\Programs\Python\Python312\Lib\asyncio\tasks.py", line 520, in wait_for
+    return await fut
+           ^^^^^^^^^
+asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Vitaly\Documents\GitHub\trading-agent\ibkr-gerchik-bot\src\brokers\ibkr.py", line 232, in connect
+    self.ib.connect(
+  File "C:\Users\Vitaly\Documents\GitHub\trading-agent\.venv\Lib\site-packages\ib_insync\ib.py", line 279, in connect
+    return self._run(self.connectAsync(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Vitaly\Documents\GitHub\trading-agent\.venv\Lib\site-packages\ib_insync\ib.py", line 318, in _run
+    return util.run(*awaitables, timeout=self.RequestTimeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Vitaly\Documents\GitHub\trading-agent\.venv\Lib\site-packages\ib_insync\util.py", line 341, in run
+    result = loop.run_until_complete(task)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Vitaly\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\Vitaly\Documents\GitHub\trading-agent\.venv\Lib\site-packages\ib_insync\ib.py", line 1748, in connectAsync
+    await self.client.connectAsync(host, port, clientId, timeout)
+  File "C:\Users\Vitaly\Documents\GitHub\trading-agent\.venv\Lib\site-packages\ib_insync\client.py", line 217, in connectAsync
+    await asyncio.wait_for(self.apiStart, timeout)
+  File "C:\Users\Vitaly\AppData\Local\Programs\Python\Python312\Lib\asyncio\tasks.py", line 519, in wait_for
+    async with timeouts.timeout(timeout):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Vitaly\AppData\Local\Programs\Python\Python312\Lib\asyncio\timeouts.py", line 115, in __aexit__
+    raise TimeoutError from exc_val
+TimeoutError

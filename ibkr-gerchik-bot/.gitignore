@@ -12,6 +12,7 @@ memory/reports/
 memory/inefficiency_reclaim.db*
 memory/RESEARCH_LOG.md
 tmp/irs_dashboard_*.log
+runtime/paper_desk/
 runtime/strategy_scanner_mcp.pid
 runtime/strategy_scanner_mcp.*.log
 

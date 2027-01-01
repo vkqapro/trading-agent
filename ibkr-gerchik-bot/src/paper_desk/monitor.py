@@ -1,0 +1,43 @@
+"""Cache-only dashboard. Never import broker, config, worker or execution modules here."""
+
+from datetime import datetime
+import json
+from pathlib import Path
+
+from fastapi import FastAPI
+from fastapi.responses import HTMLResponse, JSONResponse
+
+from .engine import ET
+from .market import STATE
+
+app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
+
+
+def view(directory):
+    result: dict = dict(read_only=True, worker=None, shadow=None, replay=None, errors=[])
+    for name in ("replay", "worker", "shadow", "direct", "direct-probe"):
+        result[name] = None
+        try:
+            data = json.loads((directory / f"{name}.json").read_text(encoding="utf-8"))
+            if name in ("worker", "shadow", "direct"):
+                age = (datetime.now(ET) - datetime.fromisoformat(data["at"])).total_seconds()
+                data["stale"] = not 0 <= age < (390 if name == "direct" else 90)
+            result[name] = data
+        except FileNotFoundError:
+            pass
+        except (OSError, ValueError, KeyError, TypeError):
+            result["errors"].append(name)
+    return result
+
+
+@app.get("/")
+def home():
+    return HTMLResponse(
+        Path(__file__).with_name("index.html").read_text(encoding="utf-8"),
+        headers={"Cache-Control": "no-store"},
+    )
+
+
+@app.get("/api/desk")
+def status():
+    return JSONResponse(view(STATE), headers={"Cache-Control": "no-store"})
