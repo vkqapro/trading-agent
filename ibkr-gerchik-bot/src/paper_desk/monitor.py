@@ -9,19 +9,31 @@ from fastapi.responses import HTMLResponse, JSONResponse
 
 from .engine import ET
 from .market import STATE
+from .session_evidence import scorecard
 
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
 
 
 def view(directory):
     result: dict = dict(read_only=True, worker=None, shadow=None, replay=None, errors=[])
-    for name in ("replay", "worker", "shadow", "direct", "direct-probe"):
+    result["paper_scorecard"] = scorecard(directory, datetime.now(ET))
+    for name in ("replay", "worker", "shadow", "direct", "direct-probe", "monthly", "preflight"):
         result[name] = None
         try:
             data = json.loads((directory / f"{name}.json").read_text(encoding="utf-8"))
             if name in ("worker", "shadow", "direct"):
                 age = (datetime.now(ET) - datetime.fromisoformat(data["at"])).total_seconds()
                 data["stale"] = not 0 <= age < (390 if name == "direct" else 90)
+            if name == "preflight":
+                if data["source"] != "paper-preflight-v1" or data["read_only"] is not True:
+                    raise ValueError("Invalid preflight evidence")
+                age = (datetime.now(ET) - datetime.fromisoformat(data["at"])).total_seconds()
+                data["stale"] = not 0 <= age < 90
+            if name == "monthly":
+                # Keep the named historical baseline separate from worker P&L.
+                data = data["reports"]["replay"]["baseline"]
+                if not isinstance(data, dict):
+                    raise ValueError("Invalid replay monthly summary")
             result[name] = data
         except FileNotFoundError:
             pass

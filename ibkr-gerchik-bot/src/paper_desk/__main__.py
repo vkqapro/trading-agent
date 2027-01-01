@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 from .market import STATE
+from .engine import SLEEVE_DOLLARS
 
 
 def main():
@@ -17,6 +18,7 @@ def main():
     commands.add_parser("halt", help="Tell the active paper worker to drain and stop")
     paper = commands.add_parser("paper", help="Run one authorized IBKR Paper session")
     paper.add_argument("--session", required=True, metavar="YYYY-MM-DD")
+    paper.add_argument("--capital", type=int, choices=SLEEVE_DOLLARS, default=10_000, help="Paper sleeve in USD")
     paper.add_argument("--accept-experimental-losses", action="store_true", required=True)
     args = parser.parse_args()
     if args.cmd == "serve":
@@ -46,7 +48,7 @@ def main():
         from .ledger import Blocked
 
         try:
-            run(args.session)
+            run(args.session, capital=args.capital * 100)
         except Blocked as exc:
             parser.exit(1, f"Blocked: {exc}\n")
 

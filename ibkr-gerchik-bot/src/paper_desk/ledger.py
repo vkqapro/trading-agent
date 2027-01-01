@@ -4,7 +4,7 @@ import json
 import sqlite3
 from dataclasses import asdict
 
-from .engine import CAPITAL, FEES, MAX_ATTEMPTS, PER_TRADE, budget, entry_window, slot
+from .engine import CAPITAL, FEES, MAX_ATTEMPTS, SLEEVE_DOLLARS, budget, entry_window, slot
 from .market import WATCH
 from .replay import score
 
@@ -19,13 +19,29 @@ def require(ok, reason):
 
 
 class Book:
-    def __init__(self, path):
+    def __init__(self, path, *, capital=CAPITAL):
+        require(type(capital) is int and capital in {n * 100 for n in SLEEVE_DOLLARS}, "Unsupported sleeve capital")
         path.parent.mkdir(parents=True, exist_ok=True)
         self.db = sqlite3.connect(path)
         self.db.execute("""CREATE TABLE IF NOT EXISTS orders(
             ref TEXT PRIMARY KEY, day TEXT NOT NULL, symbol TEXT NOT NULL,
             stamp TEXT NOT NULL UNIQUE, data TEXT NOT NULL, state TEXT NOT NULL,
             pnl INTEGER, UNIQUE(day,symbol))""")
+        try:
+            with self.db:
+                self.db.execute("BEGIN IMMEDIATE")
+                self.db.execute("CREATE TABLE IF NOT EXISTS sleeve (id INTEGER PRIMARY KEY CHECK (id = 1), capital INTEGER NOT NULL)")
+                prior = self.db.execute("SELECT capital FROM sleeve WHERE id=1").fetchone()
+                if prior is None:
+                    legacy = self.db.execute("SELECT 1 FROM orders LIMIT 1").fetchone()
+                    require(not legacy or capital == CAPITAL, "Existing legacy ledger uses the $10,000 sleeve")
+                    self.db.execute("INSERT INTO sleeve VALUES (1, ?)", (capital,))
+                else:
+                    require(prior[0] == capital, "Sleeve differs from persisted ledger; do not reset the ledger")
+        except Exception:
+            self.db.close()
+            raise
+        self.capital = capital
 
     def active(self):
         rows = self.db.execute("SELECT data FROM orders WHERE state NOT IN ('CLOSED','VOID')").fetchall()
@@ -44,7 +60,8 @@ class Book:
         return dict(
             rows=records,
             held=held,
-            remaining=budget([r["pnl"] for r in closed], held),
+            remaining=budget([r["pnl"] for r in closed], held, capital=self.capital),
+            capital=self.capital,
             **score(closed, not held),
         )
 
@@ -65,11 +82,17 @@ class Book:
         with self.db:
             self.db.execute("BEGIN IMMEDIATE")
             require(not self.active(), "Unresolved reservation")
-            day = self.day(now)
+            day = self.day(at)
+            # Only the daily loss budget resets overnight; the strategy's cash does not.
+            realized, missing = self.db.execute(
+                "SELECT COALESCE(SUM(pnl),0), COUNT(*)-COUNT(pnl) FROM orders WHERE state='CLOSED'"
+            ).fetchone()
+            require(not missing, "Closed reservation missing realized P&L")
+            cash = self.capital + min(0, realized, day["net"])
             require(
                 len(day["rows"]) < MAX_ATTEMPTS
-                and p.risk <= min(PER_TRADE, day["remaining"])
-                and p.entry * p.qty + FEES <= CAPITAL + min(day["net"], 0),
+                and p.risk <= min(self.capital // 200, day["remaining"])
+                and p.entry * p.qty + FEES <= cash,
                 "Risk limit",
             )
             ref = f"PD{at:%Y%m%d%H%M}-{p.symbol}"

@@ -1,5 +1,6 @@
 """Shared scanner and risk policy. All money, including share prices, is integer USD cents."""
 
+import math
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
@@ -11,6 +12,7 @@ PER_TRADE = CAPITAL // 200
 FEES = 200
 SLIP = 2
 MAX_ATTEMPTS = 10
+SLEEVE_DOLLARS = (5_000, 10_000)
 
 
 @dataclass(frozen=True)
@@ -26,17 +28,18 @@ class Plan:
         return (self.entry - self.stop + SLIP) * self.qty + FEES
 
 
-def budget(closed, reserved=0):
-    return max(0, DAILY - sum(max(0, -pnl) for pnl in closed) - reserved)
+def budget(closed, reserved=0, *, capital=CAPITAL):
+    return max(0, capital * 5 // 100 - sum(max(0, -pnl) for pnl in closed) - reserved)
 
 
-def size(symbol, entry, stop, available, cash=CAPITAL):
-    if not 0 < stop < entry:
+def size(symbol, entry, stop, available, cash=CAPITAL, rr=2.5, *, capital=CAPITAL):
+    """Plan a bracket. `rr` is planned reward per unit risk; 2.5 preserves the original target exactly."""
+    if not 0 < stop < entry or rr < 1:
         return None
     gap = entry - stop
-    qty = min((min(PER_TRADE, available) - FEES) // (gap + SLIP), (min(CAPITAL, cash) - FEES) // entry)
+    qty = min((min(capital // 200, available) - FEES) // (gap + SLIP), (min(capital, cash) - FEES) // entry)
     if qty > 0:
-        return Plan(symbol, entry, stop, entry + (5 * gap + 1) // 2, qty)
+        return Plan(symbol, entry, stop, entry + math.ceil(rr * gap), qty)
     return None
 
 
@@ -93,7 +96,7 @@ def contiguous(rows, at):
     )
 
 
-def scan(series, now, closed, used):
+def scan(series, now, closed, used, *, capital=CAPITAL):
     """Rank a fresh 30-minute opening-range breakout by relative volume."""
     at = slot(now)
     if not entry_window(at) or len(used) >= MAX_ATTEMPTS:
@@ -114,7 +117,8 @@ def scan(series, now, closed, used):
         stop = min(b.low for b in bars[-3:]) - 1
         if not 0.002 <= (entry - stop) / entry <= 0.012:
             continue
-        plan = size(symbol, entry, stop, budget(closed), CAPITAL + min(0, sum(closed)))
+        plan = size(symbol, entry, stop, budget(closed, capital=capital), capital + min(0, sum(closed)),
+                    capital=capital)
         if plan:
             picks.append((-relative, symbol, plan))
     return [p for _, _, p in sorted(picks)]

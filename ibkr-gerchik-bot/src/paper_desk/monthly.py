@@ -7,11 +7,11 @@ import json
 from .engine import closing
 from .market import STATE, publish
 
-TARGET = 100_000
-STRETCH = 500_000
+TARGET = 20_000
+STRETCH = 50_000
 
 
-def monthly(days):
+def monthly(days, *, target=TARGET, stretch=STRETCH):
     amounts = {}
     for row in days:
         day = date.fromisoformat(row["date"])
@@ -35,8 +35,8 @@ def monthly(days):
             missing=missing,
             observed=subtotal,
             net=None if missing else subtotal,
-            met=None if missing else subtotal >= TARGET,
-            stretch_met=None if missing else subtotal >= STRETCH,
+            met=None if missing else subtotal >= target,
+            stretch_met=None if missing else subtotal >= stretch,
         )
         start = date.fromordinal(dates[-1].toordinal() + 1)
     return result

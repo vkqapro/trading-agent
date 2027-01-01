@@ -1,12 +1,13 @@
 """Single authorized Eastern session. Reconcile before any new research/entry work."""
 
 from dataclasses import asdict
-from datetime import datetime
+from datetime import datetime, timedelta
 import sqlite3
 
-from .engine import ET, MAX_ATTEMPTS, FEES, closing, entry_window, scan, slot
+from .engine import CAPITAL, ET, MAX_ATTEMPTS, FEES, STEP, closing, entry_window, scan, slot
 from .ledger import Book, Blocked, require
 from .market import STATE, publish
+from .session_evidence import close_window, record_close
 
 
 def cycle(worker, cache):
@@ -38,6 +39,7 @@ def cycle(worker, cache):
                 at,
                 [r["pnl"] for r in day["rows"] if r["state"] == "CLOSED"],
                 {r["symbol"] for r in day["rows"]},
+                capital=book.capital,
             )
             cache.update(scanned=len(series), skipped=skipped, candidates=[asdict(p) for p in picks])
             status = "No signal" if series else "No current bars"
@@ -48,7 +50,7 @@ def cycle(worker, cache):
     return dict(cache, day=book.day(now), at=worker.clock().isoformat())
 
 
-def run(session):
+def run(session, *, capital=CAPITAL):
     from .broker import connect
 
     now = datetime.now(ET)
@@ -57,8 +59,15 @@ def run(session):
     STATE.mkdir(parents=True, exist_ok=True)
     lock = sqlite3.connect(STATE / "worker.lock", timeout=0)
     lock.execute("BEGIN EXCLUSIVE")
-    book = Book(STATE / "orders.sqlite3")
+    try:
+        book = Book(STATE / "orders.sqlite3", capital=capital)
+    except Exception:
+        lock.close()
+        raise
     worker, cache = None, {}
+    checked_slots = set()
+    opening_slot = end.replace(hour=10, minute=5)
+    had_failure = now > opening_slot
     try:
         while datetime.now(ET) < end:
             try:
@@ -67,7 +76,12 @@ def run(session):
                         worker.client.disconnect()
                     worker = connect(book, session)
                 report = cycle(worker, cache)
+                observed_at = slot(datetime.fromisoformat(report["at"]))
+                if (entry_window(observed_at) and report.get("last") == observed_at.isoformat()
+                        and report["status"] not in ("No current bars", "Waiting for next bar", "Halted")):
+                    checked_slots.add(report["last"])
             except Exception as exc:
+                had_failure = True
                 reason = str(exc) if isinstance(exc, Blocked) else type(exc).__name__
                 print("BLOCKED:", reason, flush=True)
                 cache["status"] = "Blocked: " + reason
@@ -85,6 +99,18 @@ def run(session):
                 break
             worker.ib.sleep(2 if book.active() else 5)
         status = "Unresolved: inspect TWS" if book.active() else "Stopped"
+        if worker and close_window(end, worker.clock()):
+            try:
+                last_entry = end - timedelta(hours=1)
+                expected = {(opening_slot + n * STEP).isoformat()
+                            for n in range((last_entry - opening_slot) // STEP)}
+                record_close(STATE, end, worker.clock, worker.reconcile_close,
+                             coverage_complete=not had_failure and expected <= checked_slots)
+                status = "Flat at close snapshot · account P&L unscored"
+            except Exception as exc:
+                reason = str(exc) if isinstance(exc, Blocked) else type(exc).__name__
+                status = "Unresolved close: " + reason
+                print(status, flush=True)
         publish(
             STATE / "worker.json",
             dict(at=datetime.now(ET).isoformat(), day=book.day(now), status=status),

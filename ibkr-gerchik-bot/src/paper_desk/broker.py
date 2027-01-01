@@ -192,26 +192,63 @@ class Paper:
     def flat(self):
         self.check()
         require(not self.book.active(), "Reservation pending")
-        require(
-            not self.ib.reqAllOpenOrders() and not any(p.position for p in self.ib.reqPositions()),
-            "Dedicated flat account required",
-        )
-        known = {r["ref"] for r in self.book.day(self.clock())["rows"] if r["state"] == "CLOSED"}
-        require(
-            all(
-                f.execution.orderRef in known
-                and f.execution.acctNumber == self.account
-                and f.execution.clientId == self.cid
-                for f in self.ib.reqExecutions()
-                if f.execution.time.astimezone(ET).date() == self.session
-            ),
-            "Unowned executions",
-        )
+        # Shared paper account: foreign orders/positions are not mine to manage.
+        # The PD orderRef namespace is the worker's; any open order carrying it
+        # (even under a different clientId) means unresolved state and must block.
+        mine = [t for t in self.ib.reqAllOpenOrders() if t.order.orderRef.startswith("PD")]
+        require(not mine, "Paper Desk working orders remain: inspect TWS")
+        today = {r["con_id"] for r in self.book.day(self.clock())["rows"]}
+        if today:
+            leftover = [p for p in self.ib.reqPositions()
+                        if p.position and p.contract.conId in today]
+            require(not leftover, "Unsettled position from today's trades")
+        self.session_executions()
+
+    def session_executions(self, active=None):
+        known = {r["ref"]: r for r in self.book.day(self.clock())["rows"] if r["state"] == "CLOSED"}
+        if active is not None:
+            known[active["ref"]] = active
+        executions = []
+        seen = set()
+        for fill in self.ib.reqExecutions():
+            e = fill.execution
+            if e.clientId != self.cid:
+                continue  # Shared account: another client's fills are not mine.
+            if e.time.astimezone(ET).date() != self.session:
+                require(active is None or e.orderRef != active["ref"], "Execution conflict")
+                continue
+            row = known.get(e.orderRef)
+            require(
+                row is not None
+                and e.acctNumber == self.account
+                and fill.contract.conId == row["con_id"]
+                and (
+                    e.orderId in row["ids"]
+                    or (row["exit_id"] is not None and e.orderId == row["exit_id"])
+                )
+                and e.side == ("BOT" if e.orderId == row["ids"][0] else "SLD"),
+                "Unowned executions: inspect TWS",
+            )
+            # IBKR corrections share the execution ID prefix and change the numeric suffix.
+            # Do not count both versions or assume which one a stale callback represents.
+            prefix, dot, suffix = e.execId.rpartition(".")
+            key = prefix if dot and suffix.isdecimal() else e.execId
+            require(key and key not in seen, "Duplicate or corrected execution: inspect TWS")
+            seen.add(key)
+            executions.append(fill)
+        return executions
 
     def submit(self, plan, at):
         require(not self.halted(), "Halted")
         self.flat()
         contract = self.contract(plan.symbol)
+        # Shared-account safety: never trade into a pre-existing position on the
+        # same contract; attribution would be ambiguous and the exit uncertain.
+        require(
+            not any(p.position and p.contract.conId == contract.conId
+                    for p in self.ib.reqPositions()),
+            "Pre-existing position on traded contract",
+        )
         funds = [
             float(v.value)
             for v in self.ib.accountSummary()
@@ -290,21 +327,32 @@ class Paper:
             )
 
     def snapshot(self, item):
-        orders = self.ib.reqAllOpenOrders()
-        positions = [p for p in self.ib.reqPositions() if p.position]
-        require(
-            all(self.owned(t, item) for t in orders)
-            and len(positions) <= 1
-            and all(p.account == self.account and p.contract.conId == item["con_id"] for p in positions),
-            "Foreign position or order: reconcile",
-        )
+        # Shared account: manage only orders carrying this reservation's
+        # orderRef. Foreign orders (other refs) are ignored, never cancelled.
+        # An order carrying my ref but failing ownership (clientId/account/ids)
+        # is tampering or a crash leftover and must block, not be silently dropped.
+        orders = [t for t in self.ib.reqAllOpenOrders() if t.order.orderRef == item["ref"]]
+        require(all(self.owned(t, item) for t in orders), "Order ownership conflict: inspect TWS")
         working = {t.order.orderId: t for t in orders}
         require(len(working) == len(orders), "Duplicate broker order")
+        quantities, bought, sold, net = self.execution_totals(item, self.session_executions(item))
+        held = bought - sold
+        # Position is tracked from my own fills only; a foreign position on the
+        # same contract cannot be attributed, so held comes from executions.
+        require(0 <= sold <= bought <= item["qty"], "Position and execution mismatch")
+        # Cross-check against the broker's net position on this contract. A
+        # foreign client trading the same contract would diverge and must block.
+        broker_held = sum(p.position for p in self.ib.reqPositions()
+                          if p.position and p.contract.conId == item["con_id"])
+        require(held == broker_held, "Position and execution mismatch")
+        self.reconcile_legs(item, working, quantities)
+        return working, bought, held, net
+
+    def execution_totals(self, item, executions):
         quantities = dict.fromkeys(item["ids"], 0)
         if item["exit_id"] is not None:
             require(item["exit_id"] not in quantities, "Duplicate exit ID")
             quantities[item["exit_id"]] = 0
-        executions = self.ib.reqExecutions()
         reports = {f.execution.execId: f.commissionReport for f in self.ib.fills()}
         bought = sold = 0
         amount = Decimal(0)
@@ -344,13 +392,41 @@ class Paper:
                 fees_ready = False
             else:
                 amount -= Decimal(str(fee.commission))
-        held = bought - sold
-        require(
-            0 <= sold <= bought <= item["qty"] and held == sum(p.position for p in positions),
-            "Position and execution mismatch",
-        )
-        self.reconcile_legs(item, working, quantities)
-        return working, bought, held, cents(amount) if fees_ready else None
+        return quantities, bought, sold, cents(amount) if fees_ready else None
+
+    def reconcile_close(self):
+        self.check()
+        require(not self.book.active(), "Unresolved reservation: inspect TWS")
+
+        def require_empty():
+            # Shared account: my sleeve must be flat at close; foreign
+            # positions/orders under other refs are not mine. Any open order in
+            # the PD namespace, and any position on a contract I traded today,
+            # means my sleeve is not flat.
+            mine = [t for t in self.ib.reqAllOpenOrders() if t.order.orderRef.startswith("PD")]
+            today = {r["con_id"] for r in self.book.day(self.clock())["rows"]}
+            leftover = [p for p in self.ib.reqPositions()
+                        if p.position and p.contract.conId in today] if today else []
+            require(not mine and not leftover,
+                    "Close positions or working orders remain: inspect TWS")
+
+        executions = self.session_executions()
+        require_empty()
+        confirmed = self.session_executions()
+        require({f.execution.execId: f.execution for f in executions}
+                == {f.execution.execId: f.execution for f in confirmed},
+                "Close executions changed during reconciliation")
+        require_empty()
+        rows = [r for r in self.book.day(self.clock())["rows"] if r["state"] == "CLOSED"]
+        for row in rows:
+            _, bought, sold, net = self.execution_totals(row, confirmed)
+            require(
+                0 < bought == sold == row.get("filled") <= row["qty"]
+                and type(net) is int and net == row["pnl"],
+                "Close fills or commissions disagree with ledger",
+            )
+        self.check()
+        return sum(row["pnl"] for row in rows), len(rows)
 
     @staticmethod
     def protected(item, orders):

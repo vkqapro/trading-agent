@@ -6,8 +6,22 @@
 </style></head>
 <body><header><div><b>Paper Desk</b><small id="mode">IBKR Paper · Read only</small></div></header>
 <main><p id="error" role="alert"></p><div id="workerBox"><div id="worker" role="status"><strong id="state">Checking worker…</strong><p id="live" class="muted"></p></div><div id="working"></div></div>
+<section aria-labelledby="mandate"><h1 id="mandate">Paper Desk · Intraday experiment</h1>
+<p class="muted">Strategy review: no candidate validated for unattended use. Monitoring and research are not order authorization.</p>
+<dl class="stats"><div><dt>Session capital</dt><dd id="sleeveCapital">$10,000</dd><small id="sleeveBasis">Default paper sleeve</small></div><div><dt>Daily planned risk budget</dt><dd id="sleeveDaily">$500</dd><small>5% of capital · wins do not refill it</small></div><div><dt>Planned risk per trade</dt><dd id="sleeveTrade">≤ $50</dd><small>Including cost allowances</small></div><div><dt>Planned reward / risk</dt><dd>≥ 2.5R</dd><small>Gross target, not realized profit</small></div></dl>
+<h2>End-of-day flat check</h2><p>Start flattening 15 minutes before the session close, whether profitable or losing.</p>
+<p id="flat" role="status">Unverified · Waiting for worker evidence.</p><p class="muted">Confirm zero positions and no working orders in the paper account. A stopped worker or an empty local ledger is not confirmation.</p>
+</section>
+<section id="scanBox" hidden aria-labelledby="scanHeading"><div class="line"><h2 id="scanHeading">Latest decision slot</h2><small>Planned brackets · not broker orders</small></div>
+<p id="scanBasis" class="muted"></p><div id="candidateRows"></div></section>
+<section aria-labelledby="objective"><div class="line"><h2 id="objective">IBKR Paper · Monthly net</h2><small>Research objective · $1,000 threshold / $5,000 stretch</small></div>
+<p id="paperBasis">No broker close evidence. Paper P&amp;L is unscored.</p><div id="paperMonths"></div>
+<h2>Historical replay benchmark</h2><small>Legacy comparison · $200 threshold / $500 stretch · not Paper fills</small>
+<p id="monthBasis" class="muted"></p><div id="months"></div></section>
 <section id="feedBox" hidden><div class="line"><h2>Paper TWS · Direct feed</h2><small>Read-only data · No orders</small></div>
 <p id="diagnostic" role="status"></p><p id="direct" class="muted"></p></section>
+<section id="preflightBox" hidden><div class="line"><h2>Paper connection preflight</h2><small>Read only · Not trade authorization</small></div>
+<p id="preflightStatus" role="status"></p><p id="preflightDetail" class="muted"></p></section>
 <section id="shadowBox" hidden><div class="line"><h2>Relative strength · Cache shadow</h2><small>Simulation only · No orders</small></div>
 <p id="shadowState" role="status"></p><p id="shadowStats" class="muted"></p><div id="shadowTrades"></div></section>
 <p id="empty" hidden>No replay available. Run the local replay with saved IBKR five-minute bars.</p>
@@ -15,7 +29,7 @@
 <select id="period" aria-label="Replay window"><option value="0">All sessions</option><option value="20">Last 20 sessions</option></select></div>
 <dl class="stats"><div><dt>Net simulated P&amp;L</dt><dd id="net"></dd><small id="count"></small></div>
 <div><dt>Winning trades</dt><dd id="wins"></dd><small id="rate"></small></div><div><dt>Profitable days</dt><dd id="green"></dd><small>Of scored trading days</small></div>
-<div><dt>Month to date</dt><dd id="passed"></dd><small id="target">$1,000–$5,000 net monthly</small></div></dl>
+<div><dt>Replay month to selected date</dt><dd id="passed"></dd><small id="target">$200–$500 net monthly</small></div></dl>
 <figure><div class="line"><h2>Cumulative net P&amp;L</h2><small>USD · after modeled costs</small></div><canvas id="chart" role="img" aria-label="Cumulative replay P and L by session"></canvas><figcaption><span id="first"></span><span id="last"></span></figcaption></figure>
 <p id="note" class="muted"></p></section>
 <section id="days"><div class="line"><h2>Session ledger</h2><div class="group"><button id="older" aria-label="Previous session">Previous</button><select id="date" aria-label="Session date"></select><button id="newer">Next</button></div></div><p id="dayStatus"></p><div id="rows"></div></section>
@@ -48,7 +62,7 @@ function select(i){
  index=i;const d=days[i];$('date').value=d.date;$('older').disabled=i===0;$('newer').disabled=i===days.length-1;
  const month=report.days.filter(x=>x.date.slice(0,7)===d.date.slice(0,7)&&x.date<=d.date);
  $('passed').textContent=month.some(x=>x.net==null)?'Incomplete':money(month.reduce((a,x)=>a+x.net,0));
- $('target').textContent=`${d.date.slice(0,7)} · observed only · $1,000–$5,000`;
+ $('target').textContent=`${d.date.slice(0,7)} · observed only · $200–$500`;
  $('dayStatus').textContent=(d.net==null?'Incomplete · excluded':!d.count?'No trades':`${money(d.net)} · ${d.wins}/${d.count} winners`)+` · ${d.symbols} symbols with data`;
  table('rows',['Stock','Time ET','Shares','Entry','Stop','Target','Exit','Reason','Net'],d.trades.map(t=>[t.symbol,t.start+'–'+t.end,t.qty,money(t.entry),money(t.stop),money(t.target),money(t.exit),t.reason,money(t.pnl)]));chart()
 }
@@ -68,7 +82,38 @@ $('older').onclick=()=>select(index-1);
 $('newer').onclick=()=>select(index+1);
 new ResizeObserver(()=>{if($('chart').clientWidth)chart()}).observe($('chart'));
 function update(data){
+ const w=data.worker,d=w?.day,paper=data.paper_scorecard;
+ const active=(d?.rows||[]).filter(row=>!['CLOSED','VOID'].includes(row.state));
+ const blockers=[];
+ if(!w)blockers.push('No worker report');
+ if(w?.stale)blockers.push('Stale worker report');
+ if(w&&/Blocked|Unresolved|Halted/i.test(w.status))blockers.push(w.status);
+ if(active.length)blockers.push(`${active.length} unresolved local order record(s)`);
+ if(d?.held>0)blockers.push(`${money(d.held)} reserved`);
+ blockers.push('No end-of-day broker position and open-order reconciliation');
+ const last=paper?.latest;
+ $('flat').textContent=paper?.current?`Verified at close · ${paper.current.date} · ${paper.current.verified_at.slice(11,19)} ET · Zero positions and working orders`:'Unverified · '+blockers.join(' · ')+'.'+(last?` Last verified close: ${last.date} (not current flatness).`:'');
+ $('paperBasis').textContent=last?`${paper.verified_sessions} flat snapshots · ${paper.covered_sessions??0} complete worker sessions · ${paper.traded_sessions} traded · ${paper.positive_sessions} profitable. ${paper.errors.length} invalid records. Account-wide execution evidence is required to score a month.`:'No broker close evidence. Paper P&L is unscored.'+(paper?.errors?.length?' Invalid close records: '+paper.errors.length+'.':'');
+ table('paperMonths',['Paper month','Worker-visible subtotal','Account net','Coverage'],Object.entries(paper?.months||{}).reverse().map(([month,row])=>[month,money(row.observed_sessions?row.observed:null),row.net==null?'Unscored':money(row.net),`${row.missing.length} unverified sessions`]));
+ const months=Object.entries(data.monthly||{}).sort(([a],[b])=>b.localeCompare(a));
+ $('monthBasis').textContent=months.length?'Opening range replay · Historical simulation from monthly cache. Missing sessions leave the month unscored.':'Opening range replay · No complete-month report loaded.';
+ table('months',['Replay month','Observed subtotal','Scored net','Threshold / stretch'],months.map(([month,row])=>{
+  const valid=Number.isSafeInteger(row?.net)&&Array.isArray(row.missing)&&!row.missing.length;
+  return [month,money(row?.observed),valid?money(row.net):'Unscored',!valid?`Incomplete · ${row?.missing?.length??'unknown'} missing`:row.net>=50000?'Stretch reached':row.net>=20000?'Threshold reached':`${money(20000-row.net)} below threshold`];
+ }));
  const probe=data['direct-probe'],direct=data.direct;
+ const pre=data.preflight;
+ const sleeve=d?.capital??pre?.capital??1000000;
+ $('sleeveCapital').textContent=money(sleeve);
+ $('sleeveDaily').textContent=money(sleeve/20);
+ $('sleeveTrade').textContent='≤ '+money(sleeve/200);
+ $('sleeveBasis').textContent=d?.capital?'Worker ledger sleeve':pre?.capital?'Preflight proposal · not armed':'Default paper sleeve';
+ $('preflightBox').hidden=!pre;
+ if(pre){
+  const b=pre.broker||{},l=pre.local||{};
+  $('preflightStatus').textContent=`${pre.stale?'Stale snapshot · ':''}${pre.at?.slice(0,19).replace('T',' ')} ET · Paper port ${pre.port} · ${b.failure?'Not verified: '+b.failure:b.identity+' · '+b.exposure}`;
+  $('preflightDetail').textContent=`${pre.calendar} · Dedicated account pin ${b.account_pin} · USD funds ${b.funds} · Positions ${b.positions??'unknown'} · Working orders ${b.working_orders??'unknown'} · Local ledger ${l.ledger} (${l.reservations??'unknown'} reservations) · HALT ${l.halt?'present':'absent'} · Not tested: ${pre.not_tested?.join(', ')}.`;
+ }
  $('feedBox').hidden=!probe&&!direct;
  for(const [id,label,v] of [['diagnostic','After-close check',probe],['direct','Last direct observation',direct]]){
   const el=$(id);el.hidden=!v;if(!v)continue;
@@ -86,16 +131,20 @@ function update(data){
   table('shadowTrades',['Simulated','Shares','Limit','Stop','Target','Outcome','Net'],[...(a?.trades||[]),...(p?[p]:[])].map(t=>[t.symbol,t.qty,money(t.entry),money(t.stop),money(t.target),t.reason||(a.incomplete?'Unresolved':a.action),money(t.pnl)]));
  }
  $('error').textContent=data.errors.length?'Unreadable cache: '+data.errors.join(', '):'';
- const w=data.worker,d=w?.day;
  $('state').textContent=!w?'No worker report':w.stale?'Stale worker report':w.status;
  $('state').className=w&&(w.stale||/Blocked|Unresolved/.test(w.status))?'loss':'';
  $('live').textContent=w?`${w.at.slice(0,19).replace('T',' ')} ET · ${w.stale?'Last reported: '+w.status+' · ':''}${d?`Net ${money(d.net)} · Reserved ${money(d.held)} · Risk left ${money(d.remaining)} · ${d.wins}/${d.count} wins`:''}`:'No current IBKR execution evidence. Replay results are separate.';
  if(w?.scanned!=null)$('live').textContent+=` · ${w.scanned} scanned · ${w.skipped.length} skipped · ${w.candidates.length} setups`;
+ $('scanBox').hidden=w?.scanned==null;
+ if(w?.scanned!=null){
+  $('scanBasis').textContent=`${w.last?.replace('T',' ').slice(0,16)||'Unknown slot'} ET · ${w.stale?'Stale snapshot · ':''}${w.scanned} complete, ${w.skipped.length} skipped · ${w.candidates.length} qualifying plans`;
+  table('candidateRows',['Stock','Shares','Buy limit','Stop','Target','Gross R:R'],w.candidates.slice(0,10).map(p=>[p.symbol,p.qty,money(p.entry),money(p.stop),money(p.target),`${((p.target-p.entry)/(p.entry-p.stop)).toFixed(2)}R`]));
+ }
 
  table('working',['Paper order','Shares','Limit','Stop','Target','State','Net'],(d?.rows||[]).map(t=>[t.symbol,t.qty,money(t.entry),money(t.stop),money(t.target),t.state,money(t.pnl)]));
  $('report').hidden=!data.replay;$('empty').hidden=!!data.replay;
  if(data.replay&&report?.generated!==data.replay.generated){report=data.replay;render()}
 }
-async function poll(){try{const res=await fetch('./api/desk',{cache:'no-store',signal:AbortSignal.timeout(6000)});if(!res.ok)throw Error();update(await res.json())}catch{$('error').textContent='Monitor disconnected. Displayed data may be stale.';$('state').textContent='Unknown'}finally{setTimeout(poll,5000)}}
-if(snapshot){$('workerBox').hidden=true;$('mode').textContent='Historical simulation · Offline';update(snapshot)}else poll();
+async function poll(){try{const res=await fetch('./api/desk',{cache:'no-store',signal:AbortSignal.timeout(6000)});if(!res.ok)throw Error();update(await res.json())}catch{$('error').textContent='Monitor disconnected. Displayed data may be stale.';$('state').textContent='Unknown';$('flat').textContent='Unverified · Monitor disconnected. Check positions and working orders in the paper account.'}finally{setTimeout(poll,5000)}}
+if(snapshot){$('workerBox').hidden=true;$('mode').textContent=snapshot.preflight?'Offline snapshot · No broker connection':'Historical simulation · Offline';update(snapshot)}else poll();
 </script></body></html>
