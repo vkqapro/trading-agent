@@ -9,6 +9,7 @@ from fastapi.responses import HTMLResponse, JSONResponse
 
 from .engine import ET
 from .market import STATE
+from .services import services_health
 from .session_evidence import scorecard
 
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
@@ -40,6 +41,10 @@ def view(directory):
             pass
         except (OSError, ValueError, KeyError, TypeError):
             result["errors"].append(name)
+    try:
+        result["services"] = services_health()
+    except Exception:  # health checks must never take the dashboard down
+        result["services"] = None
     return result
 
 
