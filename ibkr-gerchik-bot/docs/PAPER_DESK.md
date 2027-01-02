@@ -213,4 +213,32 @@ Two launchers at the repo root wrap `python -m src.paper_desk.services`:
 
 One-time environment setup: `PAPER_DESK_ENABLE=YES` is persisted at User scope; `PAPER_DESK_ACCOUNT` must be set by the operator (`setx PAPER_DESK_ACCOUNT <paper-account-id>`, never pasted in chat or committed). The worker refuses to start without it — fail-closed.
 
-Tests: `tests/test_paper_services.py` (9 offline probe tests; full paper suite 197 green).
+## Autonomous mode (scheduled tasks, 2027-01-01)
+
+**Authorized by Vitaly ("I want this bot be atonomous").** Two Windows Task Scheduler tasks let the LP/PRB desk run unattended during the session. Installed by `scripts/install_paper_desk_tasks.ps1` — a *separate* installer from `install_windows_scheduled_tasks.ps1`, which requires `DRY_RUN_MODE=true` for its dry-run jobs while the Paper Desk worker requires `DRY_RUN_MODE=false`. Tasks live in the `Paper Desk - *` namespace, run as the logged-in user (Interactive logon, Limited run level, no stored password), and fail closed.
+
+| Task | Window (weekdays, ET) | Action |
+|---|---|---|
+| `Paper Desk - Worker` | 09:15-10:15, every 15 min | `python -m src.paper_desk.services auto-worker` |
+| `Paper Desk - Evening Scan` | 16:15-20:15, every 30 min | `python -m src.paper_desk.services auto-scan` |
+
+Both use `MultipleInstances=IgnoreNew`: the first successful launch owns the window and later triggers are ignored. Every decision (launch or skip) is appended to `runtime/paper_desk/auto.log`.
+
+**Readiness gates (all fail closed to a logged skip, never a force-launch):**
+
+- `auto-worker` launches `lp-prb-paper --session <today> --accept-experimental-losses` only when **all** hold: (1) the latest scan's `entry_date` equals today (this handles holidays and weekends with no exchange calendar), (2) no worker is already active (no double-launch), (3) the TWS paper gateway is listening on 7497, (4) it is before the 16:00 ET close. A failed gate skips with the reason in `auto.log`.
+- `auto-scan` runs `lp-prb-scan` only when (1) today's scan does not already exist and (2) the bar cache is fresh through today; otherwise it skips `bars-stale` and retries on the next 30-minute trigger. This prevents both a stale-bar scan and a same-night double scan.
+
+**Operating reality:**
+
+- **TWS still needs a manual login.** There is no auto-login (credential handling is the operator's decision). After a reboot, log in to TWS Paper (7497); until then `auto-worker` skips `tws-down` and retries on the next trigger. The machine must be awake and the user logged on during the session.
+- **Timeline:** Mon 2027-01-04 is a zero-order dress rehearsal (the current scan plans 0 rows for that session). Monday evening's scan produces the Tue 2027-01-05 plan; if it has candidates, the first real paper brackets go in Tuesday.
+- **The dashboard/monitor is not scheduled.** It is a read-only convenience service started by `start_paper_desk.bat`; the bot's trading does not depend on it.
+
+**Disable / remove:**
+
+- Temporarily: `Disable-ScheduledTask -TaskName 'Paper Desk - Worker'` (and `'Paper Desk - Evening Scan'`).
+- Permanently: `Unregister-ScheduledTask -TaskName 'Paper Desk - Worker' -Confirm:$false`.
+- Emergency stop (unchanged): `python -m src.paper_desk halt` drains exposure and blocks new entries.
+
+Tests: `tests/test_paper_services.py` (17 offline tests, including 8 autonomy-gate tests that pin the clock and stub the subprocess runner; full paper suite 205 green).

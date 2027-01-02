@@ -99,3 +99,158 @@ def test_monitor_view_exposes_services():
     data = view(services.STATE)
     assert data["services"] is not None
     assert set(data["services"]) >= {"tws", "collector", "bars", "monitor", "worker", "scan"}
+
+
+# ------------------------------------------------------------- autonomy mode ----
+# auto-worker / auto-scan are the Task Scheduler entry points. Every gate is
+# tested offline: the worker/scan child processes are replaced by a recorder
+# that must NEVER fire on a failed gate, so a broken gate fails the test loudly
+# instead of launching a real session.
+
+
+class _FakeRunResult:
+    returncode = 0
+
+
+class _FakeSubprocessRun:
+    """Records subprocess.run calls; launches nothing."""
+
+    def __init__(self):
+        self.calls = []
+
+    def __call__(self, cmd, **kwargs):
+        self.calls.append((cmd, kwargs))
+        return _FakeRunResult()
+
+
+def _never_run(*args, **kwargs):  # pragma: no cover - must not be reached
+    raise AssertionError("a failed readiness gate must skip before launching")
+
+
+def _et_today():
+    return datetime.now(ZoneInfo("America/New_York")).date().isoformat()
+
+
+def _write_scan(tmp_path, entry_date):
+    at = datetime.now(ZoneInfo("America/New_York")).isoformat(timespec="seconds")
+    (tmp_path / "lp-prb-scan.json").write_text(
+        json.dumps({"at": at, "scan_date": "2027-01-01",
+                    "entry_date": entry_date, "planned": 0}),
+        encoding="utf-8")
+
+
+def _auto_log(tmp_path):
+    return (tmp_path / "auto.log").read_text(encoding="utf-8")
+
+
+def test_auto_worker_skips_without_plan(monkeypatch, tmp_path):
+    monkeypatch.setattr(services, "STATE", tmp_path)
+    _write_scan(tmp_path, "2099-12-31")  # entry_date != today -> no plan for today
+    monkeypatch.setattr(services.subprocess, "run", _never_run)
+    assert services.auto_worker() == 0
+    assert "SKIP" in _auto_log(tmp_path)
+
+
+def test_auto_worker_skips_when_worker_active(monkeypatch, tmp_path):
+    monkeypatch.setattr(services, "STATE", tmp_path)
+    _write_scan(tmp_path, _et_today())
+    monkeypatch.setattr(services, "worker_status", lambda: {"up": True, "detail": "active"})
+    monkeypatch.setattr(services.subprocess, "run", _never_run)
+    assert services.auto_worker() == 0
+    assert "worker-already-active" in _auto_log(tmp_path)
+
+
+def test_auto_worker_skips_when_tws_down(monkeypatch, tmp_path):
+    monkeypatch.setattr(services, "STATE", tmp_path)
+    _write_scan(tmp_path, _et_today())
+    monkeypatch.setattr(services, "worker_status", lambda: {"up": False, "detail": "idle"})
+    monkeypatch.setattr(services, "port_up", lambda *a, **k: False)
+    monkeypatch.setattr(services.subprocess, "run", _never_run)
+    assert services.auto_worker() == 0
+    assert "tws-down" in _auto_log(tmp_path)
+
+
+def test_auto_worker_launches_when_ready(monkeypatch, tmp_path):
+    monkeypatch.setattr(services, "STATE", tmp_path)
+    et = ZoneInfo("America/New_York")
+    # Pin the clock to 09:20 ET so the launch path is deterministic no matter
+    # when the suite runs (the real clock may be past the 16:00 close gate).
+    fake_now = datetime(2027, 1, 4, 9, 20, tzinfo=et)
+
+    class FakeDatetime:
+        @classmethod
+        def now(cls, tz=None):
+            return fake_now.astimezone(tz) if tz else fake_now
+
+    monkeypatch.setattr(services, "datetime", FakeDatetime)
+    _write_scan(tmp_path, "2027-01-04")  # matches the fake "today"
+    monkeypatch.setattr(services, "worker_status", lambda: {"up": False, "detail": "idle"})
+    monkeypatch.setattr(services, "port_up", lambda *a, **k: True)
+    monkeypatch.setenv("PAPER_DESK_ENABLE", "YES")
+    monkeypatch.setenv("PAPER_DESK_ACCOUNT", "DU1234567")
+    fake = _FakeSubprocessRun()
+    monkeypatch.setattr(services.subprocess, "run", fake)
+    assert services.auto_worker() == 0
+    assert len(fake.calls) == 1
+    cmd, _kwargs = fake.calls[0]
+    assert cmd[:4] == [services._python(), "-B", "-m", "src.paper_desk"]
+    assert "lp-prb-paper" in cmd
+    assert "--session" in cmd and "2027-01-04" in cmd
+    assert "--accept-experimental-losses" in cmd
+    assert "LAUNCH" in _auto_log(tmp_path)
+
+
+def test_auto_worker_skips_past_close(monkeypatch, tmp_path):
+    monkeypatch.setattr(services, "STATE", tmp_path)
+    et = ZoneInfo("America/New_York")
+    fake_now = datetime(2027, 1, 4, 16, 30, tzinfo=et)
+
+    class FakeDatetime:
+        @classmethod
+        def now(cls, tz=None):
+            return fake_now.astimezone(tz) if tz else fake_now
+
+    monkeypatch.setattr(services, "datetime", FakeDatetime)
+    _write_scan(tmp_path, "2027-01-04")  # matches the fake "today"
+    monkeypatch.setattr(services, "worker_status", lambda: {"up": False, "detail": "idle"})
+    monkeypatch.setattr(services, "port_up", lambda *a, **k: True)
+    monkeypatch.setattr(services.subprocess, "run", _never_run)
+    assert services.auto_worker() == 0
+    assert "past-close" in _auto_log(tmp_path)
+
+
+def test_auto_scan_skips_when_already_fresh(monkeypatch, tmp_path):
+    monkeypatch.setattr(services, "STATE", tmp_path)
+    at = datetime.now(ZoneInfo("America/New_York")).isoformat(timespec="seconds")
+    (tmp_path / "lp-prb-scan.json").write_text(json.dumps({"at": at}), encoding="utf-8")
+    monkeypatch.setattr(services.subprocess, "run", _never_run)
+    assert services.auto_scan() == 0
+    assert "scan-already-ran-today" in _auto_log(tmp_path)
+
+
+def test_auto_scan_skips_when_bars_stale(monkeypatch, tmp_path):
+    monkeypatch.setattr(services, "STATE", tmp_path)
+    bars = tmp_path / "bars"
+    bars.mkdir()
+    (bars / "AAPL__daily.csv").write_text(
+        "date,open,high,low,close,volume\n2020-01-01,1,2,3,4,5\n", encoding="utf-8")
+    monkeypatch.setattr(services, "BARS", bars)
+    monkeypatch.setattr(services.subprocess, "run", _never_run)
+    assert services.auto_scan() == 0
+    assert "bars-stale" in _auto_log(tmp_path)
+
+
+def test_auto_scan_runs_when_ready(monkeypatch, tmp_path):
+    monkeypatch.setattr(services, "STATE", tmp_path)
+    bars = tmp_path / "bars"
+    bars.mkdir()
+    (bars / "AAPL__daily.csv").write_text(
+        f"date,open,high,low,close,volume\n{_et_today()},1,2,3,4,5\n", encoding="utf-8")
+    monkeypatch.setattr(services, "BARS", bars)
+    fake = _FakeSubprocessRun()
+    monkeypatch.setattr(services.subprocess, "run", fake)
+    assert services.auto_scan() == 0
+    assert len(fake.calls) == 1
+    cmd, _kwargs = fake.calls[0]
+    assert "lp-prb-scan" in cmd
+    assert "RUN" in _auto_log(tmp_path)

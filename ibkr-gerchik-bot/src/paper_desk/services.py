@@ -7,8 +7,13 @@ poll, so nothing here may import broker, config, worker or execution modules
 ``start`` / ``stop`` only manage services *this module started* (pid files
 under ``runtime/paper_desk/services/``). TWS is shared with the market-data
 collector and the rest of the trading stack: it is launched when missing but
-never stopped here. The LP/PRB worker is deliberately manual per session;
-``stop`` guides toward ``halt`` instead of killing anything.
+never stopped here. ``stop`` guides toward ``halt`` instead of killing the
+worker.
+
+``auto-worker`` / ``auto-scan`` are the Windows Task Scheduler entry points
+that make the desk autonomous: each re-checks every readiness gate on every
+trigger and fails closed (skip, never a forced launch), logging each decision
+to ``runtime/paper_desk/auto.log``.
 """
 
 from __future__ import annotations
@@ -306,6 +311,158 @@ def status_table() -> list:
     return rows
 
 
+# ------------------------------------------------------------ autonomy mode ----
+# Windows Task Scheduler entry points (see scripts/install_paper_desk_tasks.ps1).
+# Each subcommand is idempotent and fails CLOSED: it skips (exit 0) unless every
+# readiness gate passes, so a repeated trigger can never double-launch the worker
+# or scan a stale bar cache. Every decision is appended to runtime/paper_desk/
+# auto.log as the audit trail. Nothing here imports broker/config/worker modules
+# (stdlib-only rule): the worker and scan run as child processes.
+
+
+def _read_json(path: Path):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+
+
+def _log_auto(name: str, lines: list) -> None:
+    try:
+        STATE.mkdir(parents=True, exist_ok=True)
+        stamp = datetime.now(ET).isoformat(timespec="seconds")
+        with open(STATE / "auto.log", "a", encoding="utf-8") as fh:
+            fh.write(f"[{stamp}] {name}: " + " | ".join(lines) + "\n")
+    except OSError:
+        pass
+
+
+def _load_user_env(name: str):
+    """Read a User-scope env var from the registry (where ``setx`` writes it).
+
+    Task Scheduler can run a task with a stale session environment captured
+    before ``setx``, so the paper-execution vars are read from the live registry
+    value instead of relying on inheritance. The account id is never hardcoded
+    or written to disk by this module.
+    """
+    try:
+        import winreg
+    except ImportError:  # non-Windows
+        return None
+    try:
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, "Environment") as key:
+            value, _ = winreg.QueryValueEx(key, name)
+        return str(value).strip() if value is not None else None
+    except OSError:
+        return None
+
+
+def _ensure_paper_env() -> list:
+    notes = []
+    for name in ("PAPER_DESK_ENABLE", "PAPER_DESK_ACCOUNT"):
+        if os.environ.get(name):
+            notes.append(f"{name}: inherited from environment")
+            continue
+        value = _load_user_env(name)
+        if value:
+            os.environ[name] = value
+            notes.append(f"{name}: loaded from User-scope registry")
+        else:
+            notes.append(f"{name}: MISSING — worker will Blocked on permissions")
+    return notes
+
+
+def auto_worker() -> int:
+    """Readiness-gated launch of the LP/PRB worker (Task Scheduler entry).
+
+    Skips (exit 0) unless: today is a planned session (the scan's entry_date),
+    no worker is already active, the TWS paper gateway is up, and the close has
+    not passed. On success the worker runs in the FOREGROUND (it self-exits at
+    the close); the task's IgnoreNew policy then blocks duplicate launches for
+    the rest of the entry window.
+    """
+    notes = []
+    today = datetime.now(ET).date().isoformat()
+    scan = _read_json(STATE / "lp-prb-scan.json")
+    entry_date = (scan or {}).get("entry_date")
+    if entry_date != today:
+        notes.append(f"SKIP no-plan-for-today: scan entry_date={entry_date!r}, today={today}")
+        _log_auto("worker", notes)
+        return 0
+    ws = worker_status()
+    if ws["up"]:
+        notes.append(f"SKIP worker-already-active: {ws['detail']}")
+        _log_auto("worker", notes)
+        return 0
+    if not port_up(TWS_PORT, timeout=1.0):
+        notes.append("SKIP tws-down: port 7497 not reachable — log in to TWS first")
+        _log_auto("worker", notes)
+        return 0
+    now = datetime.now(ET)
+    if now.hour >= 16:
+        notes.append("SKIP past-close: after 16:00 ET")
+        _log_auto("worker", notes)
+        return 0
+    notes.extend(_ensure_paper_env())
+    notes.append(f"LAUNCH session={today} (foreground; self-exits at close)")
+    _log_auto("worker", notes)
+    cmd = [_python(), "-B", "-m", "src.paper_desk", "lp-prb-paper",
+           "--session", today, "--accept-experimental-losses"]
+    worker_log = STATE / "worker-autostart.log"
+    worker_log.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        with open(worker_log, "a", encoding="utf-8") as log:
+            log.write(f"\n=== {now.isoformat(timespec='seconds')} auto-worker launch ===\n")
+            log.flush()
+            rc = subprocess.run(cmd, cwd=str(REPO), stdout=log,
+                                stderr=subprocess.STDOUT,
+                                env={**os.environ, "PYTHONUNBUFFERED": "1"}).returncode
+    except OSError as exc:
+        _log_auto("worker", [f"LAUNCH-ERROR {type(exc).__name__}: {exc}"])
+        return 2
+    _log_auto("worker", [f"worker-exited rc={rc}"])
+    return rc
+
+
+def auto_scan() -> int:
+    """Readiness-gated nightly plan scan (Task Scheduler entry).
+
+    Skips when today's scan already exists, or when the bar cache has not been
+    refreshed through today yet (the collector may still be downloading); the
+    repeating trigger retries until the bars are fresh. Runs the scan in the
+    FOREGROUND when ready.
+    """
+    notes = []
+    today = datetime.now(ET).date().isoformat()
+    if _scan_is_fresh():
+        notes.append("SKIP scan-already-ran-today")
+        _log_auto("scan", notes)
+        return 0
+    bars = bars_status()
+    latest = bars.get("latest") or ""
+    if not latest or latest < today:
+        notes.append(f"SKIP bars-stale: latest={latest or 'none'}, need >= {today}")
+        _log_auto("scan", notes)
+        return 0
+    notes.append(f"RUN bars-through={latest}")
+    _log_auto("scan", notes)
+    cmd = [_python(), "-B", "-m", "src.paper_desk", "lp-prb-scan"]
+    scan_log = STATE / "scan-autostart.log"
+    scan_log.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        with open(scan_log, "a", encoding="utf-8") as log:
+            log.write(f"\n=== {datetime.now(ET).isoformat(timespec='seconds')} auto-scan ===\n")
+            log.flush()
+            rc = subprocess.run(cmd, cwd=str(REPO), stdout=log,
+                                stderr=subprocess.STDOUT,
+                                env={**os.environ, "PYTHONUNBUFFERED": "1"}).returncode
+    except OSError as exc:
+        _log_auto("scan", [f"RUN-ERROR {type(exc).__name__}: {exc}"])
+        return 2
+    _log_auto("scan", [f"scan-exited rc={rc}"])
+    return rc
+
+
 def main(argv=None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
     cmd = argv[0] if argv else "status"
@@ -324,7 +481,12 @@ def main(argv=None) -> int:
         for line in stop_services():
             print(line)
         return 0
-    print("usage: python -m src.paper_desk.services [status|start|stop] [--no-scan]")
+    if cmd == "auto-worker":
+        return auto_worker()
+    if cmd == "auto-scan":
+        return auto_scan()
+    print("usage: python -m src.paper_desk.services "
+          "[status|start|stop|auto-worker|auto-scan] [--no-scan]")
     return 2
 
 

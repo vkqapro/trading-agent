@@ -1,0 +1,95 @@
+<style>
+.mc{padding:2px 0 10px;font-size:14px}
+.mc-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--border);padding-bottom:12px;margin-bottom:6px}
+.mc-head h1{font-size:19px;margin:0;letter-spacing:-.3px;line-height:1.25}
+.mc-head small{display:block;color:var(--muted-foreground);font-size:12px;font-weight:400;margin-top:3px;letter-spacing:0}
+.mc-prog{flex:0 0 auto;border:1px solid var(--border);border-radius:999px;padding:4px 12px;font-size:12px;font-variant-numeric:tabular-nums;color:var(--muted-foreground);background:var(--card)}
+.mc-prog b{color:var(--foreground)}
+.mc-steps{list-style:none;margin:0;padding:0;position:relative}
+.mc-steps::before{content:"";position:absolute;left:15px;top:26px;bottom:26px;width:2px;background:var(--border)}
+.mc-step{position:relative;display:grid;grid-template-columns:32px 1fr;gap:12px;padding:12px 0}
+.mc-num{width:32px;height:32px;border-radius:50%;border:2px solid var(--border);background:var(--card);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;z-index:1;transition:all .15s}
+.mc-step input{position:absolute;opacity:0;pointer-events:none}
+.mc-step label.mc-body{cursor:pointer}
+.mc-step input:checked ~ .mc-num{background:#1a7f37;border-color:#1a7f37;color:#fff}
+.mc-step input:checked ~ .mc-num .mc-n{display:none}
+.mc-step input:checked ~ .mc-num::after{content:"✓";font-size:15px}
+.mc-top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.mc-top b{font-size:14.5px}
+.mc-time{font-size:11px;color:var(--muted-foreground);border:1px solid var(--border);border-radius:4px;padding:1px 7px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mc-time.auto{border-color:#1a7f37;color:#1a7f37}
+.mc-cmd{display:block;margin:7px 0 5px;padding:7px 10px;border:1px solid var(--border);border-radius:6px;background:var(--accent);font-family:ui-monospace,'Cascadia Code',Consolas,monospace;font-size:12px;line-height:1.45;white-space:pre-wrap;word-break:break-all}
+.mc-exp,.mc-why{font-size:12.5px;line-height:1.45;margin:3px 0}
+.mc-exp{color:var(--foreground)}
+.mc-exp::before{content:"Expect  ";font-size:10px;font-weight:700;letter-spacing:.6px;color:#1a7f37}
+.mc-why{color:var(--muted-foreground)}
+.mc-why::before{content:"Why  ";font-size:10px;font-weight:700;letter-spacing:.6px;color:var(--muted-foreground)}
+.mc-step input:checked ~ .mc-body .mc-top b{text-decoration:line-through;opacity:.65}
+.mc-foot{margin-top:10px;display:grid;gap:8px}
+.mc-box{border:1px solid var(--border);border-radius:8px;padding:10px 13px;font-size:12.5px;line-height:1.5;display:flex;gap:9px;align-items:baseline}
+.mc-box i{width:8px;height:8px;border-radius:50%;flex:0 0 auto;align-self:center}
+.mc-box.ok{border-color:#1a7f37}
+.mc-box.ok i{background:#1a7f37}
+.mc-box.warn{border-color:#c62828}
+.mc-box.warn i{background:#c62828}
+.mc-box.rule{border-color:#a86200}
+.mc-box.rule i{background:#a86200}
+@media(max-width:600px){.mc-steps::before{left:13px}.mc-num{width:28px;height:28px;font-size:12px}.mc-step{grid-template-columns:28px 1fr;gap:9px}}
+</style>
+<div class="mc">
+  <div class="mc-head">
+    <div>
+      <h1>Monday · Jan 4, 2027 — your move list<small>Paper Desk autonomous dress rehearsal · all times ET · zero orders expected</small></h1>
+    </div>
+    <div class="mc-prog"><b id="mcDone">0</b> / 4 done</div>
+  </div>
+  <ol class="mc-steps">
+    <li class="mc-step">
+      <input type="checkbox" id="mc1">
+      <span class="mc-num"><span class="mc-n">1</span></span>
+      <label class="mc-body" for="mc1">
+        <div class="mc-top"><b>Log in to TWS (paper account)</b><span class="mc-time">~09:15</span></div>
+        <div class="mc-exp">Dashboard <b>TWS pill turns green</b> within ~5 s (port 7497 check).</div>
+        <div class="mc-why">The worker can't connect without it — and the launcher reuses this session.</div>
+      </label>
+    </li>
+    <li class="mc-step">
+      <input type="checkbox" id="mc2">
+      <span class="mc-num"><span class="mc-n">2</span></span>
+      <label class="mc-body" for="mc2">
+        <div class="mc-top"><b>Double-click <code>start_paper_desk.bat</code></b><span class="mc-time">~09:20</span></div>
+        <div class="mc-exp">TWS + collector reused → dashboard starts → morning scan runs automatically. Scan line: <b>“2026-12-31 → entry 2027-01-04 · 0 planned”</b>.</div>
+        <div class="mc-why">Brings up the dashboard + collector; the worker and nightly scan are handled by the scheduler.</div>
+      </label>
+    </li>
+    <li class="mc-step">
+      <input type="checkbox" id="mc3">
+      <span class="mc-num"><span class="mc-n">3</span></span>
+      <label class="mc-body" for="mc3">
+        <div class="mc-top"><b>Worker launches itself — verify the pill</b><span class="mc-time auto">09:15-10:15 auto</span></div>
+        <div class="mc-why" style="margin:7px 0 3px">Task Scheduler runs <code>auto-worker</code> every 15 min and launches the worker (client id 124) once TWS is up.</div>
+        <div class="mc-exp">Worker pill goes green, reconciles, loops until 16:00. <b>Zero orders</b> — empty plan, pure rehearsal.</div>
+        <div class="mc-why">Automatic. IgnoreNew prevents a double-launch; every launch/skip decision is appended to <code>runtime/paper_desk/auto.log</code>.</div>
+      </label>
+    </li>
+    <li class="mc-step">
+      <input type="checkbox" id="mc4">
+      <span class="mc-num"><span class="mc-n">4</span></span>
+      <label class="mc-body" for="mc4">
+        <div class="mc-top"><b>Evening scan runs itself — check Tuesday</b><span class="mc-time auto">16:15-20:15 auto</span></div>
+        <div class="mc-exp">Task Scheduler runs <code>auto-scan</code> every 30 min once the bar cache is fresh through today.</div>
+        <div class="mc-why" style="margin:7px 0 3px">No action needed - it runs on its own, once, after the close.</div>
+        <div class="mc-exp">Dashboard: <b>“scan 2027-01-04 → entry 2027-01-05 · N planned”</b> = Tuesday's plan. N = 0 → Tuesday quiet; N &gt; 0 → first real paper brackets Tue 9:30–10:00.</div>
+        <div class="mc-why">Automatic. N = 0 means Tuesday is quiet; N &gt; 0 means the first real paper brackets go in Tue 9:30-10:00.</div>
+      </label>
+    </li>
+  </ol>
+  <div class="mc-foot">
+    <div class="mc-box ok"><i></i><span><b>Monday success</b> = zero orders + clean 16:00 exit (“Close evidence recorded · held positions protected (GTC)”) + Tuesday's plan visible on the dashboard.</span></div>
+    <div class="mc-box warn"><i></i><span><b>If BLOCKED appears:</b> read <code>runtime/paper_desk/auto.log</code> and the dashboard. <code>halt</code> is the safe stop — never kill the worker mid-session.</span></div>
+    <div class="mc-box rule"><i></i><span><b>Autonomous mode:</b> the bot runs unattended behind fail-closed readiness gates. Your job is TWS login + monitoring. To pause: <code>Disable-ScheduledTask -TaskName 'Paper Desk - Worker'</code>.</span></div>
+  </div>
+</div>
+<script>
+(function(){var b=document.getElementById('mcDone');document.querySelectorAll('.mc-step input').forEach(function(c){c.addEventListener('change',function(){b.textContent=document.querySelectorAll('.mc-step input:checked').length})})})();
+</script>
