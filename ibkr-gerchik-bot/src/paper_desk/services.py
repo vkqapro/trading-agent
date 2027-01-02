@@ -137,7 +137,7 @@ def worker_status() -> dict:
         data = json.loads((STATE / "lp-prb.json").read_text(encoding="utf-8"))
         age = (datetime.now().astimezone() - datetime.fromisoformat(data["at"])).total_seconds()
     except (OSError, ValueError, KeyError, TypeError):
-        return {"up": False, "tone": "idle", "detail": "not running · started manually per session"}
+        return {"up": False, "tone": "idle", "detail": "not running · scheduler auto-launches on trading days"}
     if 0 <= age < 120:
         return {"up": True, "tone": "ok", "detail": f"active · report {age:.0f}s ago"}
     return {"up": False, "tone": "idle", "detail": f"idle · last report {_human_age(age)} ago"}
