@@ -1,0 +1,96 @@
+<style>
+.pd{padding:2px 0 10px;font-size:14px;color:var(--foreground)}
+.pd-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--border);padding-bottom:12px;margin-bottom:14px}
+.pd-head h1{font-size:19px;margin:0;letter-spacing:-.3px;line-height:1.25}
+.pd-head small{display:block;color:var(--muted-foreground);font-size:12px;font-weight:400;margin-top:3px}
+.pd-pill{flex:0 0 auto;border:1px solid #1a7f37;border-radius:999px;padding:4px 12px;font-size:12px;color:#1a7f37;background:var(--card);font-variant-numeric:tabular-nums}
+.pd-sec{font-size:11px;font-weight:700;letter-spacing:.7px;color:var(--muted-foreground);text-transform:uppercase;margin:16px 0 8px}
+.pd-cycle{list-style:none;margin:0;padding:0;position:relative}
+.pd-cycle::before{content:"";position:absolute;left:15px;top:14px;bottom:14px;width:2px;background:var(--border)}
+.pd-ev{position:relative;display:grid;grid-template-columns:32px 1fr;gap:12px;padding:7px 0}
+.pd-dot{width:32px;height:32px;border-radius:50%;border:2px solid var(--border);background:var(--card);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;z-index:1;font-variant-numeric:tabular-nums}
+.pd-dot.auto{border-color:#1a7f37;color:#1a7f37}
+.pd-dot.you{border-color:#a86200;color:#a86200}
+.pd-ev b{font-size:13.5px}
+.pd-ev .t{font-size:11px;color:var(--muted-foreground);border:1px solid var(--border);border-radius:4px;padding:1px 6px;margin-left:6px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pd-ev .t.auto{border-color:#1a7f37;color:#1a7f37}
+.pd-ev p{margin:2px 0 0;font-size:12.5px;line-height:1.45;color:var(--muted-foreground)}
+.pd-gates{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:600px){.pd-gates{grid-template-columns:1fr}}
+.pd-gcard{border:1px solid var(--border);border-radius:8px;padding:10px 12px;background:var(--card)}
+.pd-gcard h3{margin:0 0 6px;font-size:12.5px}
+.pd-gcard ul{margin:0;padding-left:16px;font-size:12px;line-height:1.5;color:var(--muted-foreground)}
+.pd-gcard li b{color:var(--foreground);font-weight:600}
+.pd-cards{display:grid;gap:8px;margin-top:6px}
+.pd-card{border:1px solid var(--border);border-radius:8px;padding:10px 13px;font-size:12.5px;line-height:1.5;display:flex;gap:9px;align-items:baseline}
+.pd-card i{width:8px;height:8px;border-radius:50%;flex:0 0 auto;align-self:center}
+.pd-card.you{border-color:#a86200}.pd-card.you i{background:#a86200}
+.pd-card.ok{border-color:#1a7f37}.pd-card.ok i{background:#1a7f37}
+.pd-card.rule{border-color:var(--border)}
+.pd-card code{background:var(--accent);border:1px solid var(--border);border-radius:4px;padding:1px 5px;font-family:ui-monospace,'Cascadia Code',Consolas,monospace;font-size:11px}
+</style>
+<div class="pd">
+  <div class="pd-head">
+    <div>
+      <h1>Paper Desk &middot; Autonomous mode</h1>
+      <small>LP/PRB forward validation &middot; paper account (sandbox) &middot; runs unattended behind fail-closed gates</small>
+    </div>
+    <div class="pd-pill">2 tasks live &middot; next run Mon 01-04</div>
+  </div>
+
+  <div class="pd-sec">The daily cycle</div>
+  <ul class="pd-cycle">
+    <li class="pd-ev">
+      <span class="pd-dot auto">S</span>
+      <div><b>Evening scan</b><span class="t auto">16:15&ndash;20:15 &middot; auto</span>
+        <p>Task Scheduler retries <code>auto-scan</code> every 30 min until the bar cache is fresh through today, then plans the next session once. Skips if today's scan already exists.</p></div>
+    </li>
+    <li class="pd-ev">
+      <span class="pd-dot you">T</span>
+      <div><b>You log in to TWS Paper</b><span class="t">~09:15 &middot; your move</span>
+        <p>The one manual step. No auto-login (credential handling is yours). Until port 7497 is up, the worker skips <code>tws-down</code> and keeps retrying.</p></div>
+    </li>
+    <li class="pd-ev">
+      <span class="pd-dot auto">W</span>
+      <div><b>Worker launches itself</b><span class="t auto">09:15&ndash;10:15 &middot; auto</span>
+        <p><code>auto-worker</code> retries every 15 min; once TWS is up it starts the worker (client id 124). IgnoreNew = a single launch owns the window.</p></div>
+    </li>
+    <li class="pd-ev">
+      <span class="pd-dot auto">E</span>
+      <div><b>Entries at the open</b><span class="t auto">09:30&ndash;10:00 &middot; auto</span>
+        <p>Each plan sized at the observed open: BUY limit (open+2&cent;) with GTC stop-market + limit-at-2R brackets. Unfilled parents cancelled at 10:00.</p></div>
+    </li>
+    <li class="pd-ev">
+      <span class="pd-dot auto">C</span>
+      <div><b>Manage &amp; protect</b><span class="t auto">to 16:00 &middot; auto</span>
+        <p>Worker loops to the close; GTC brackets protect overnight. Close evidence recorded at the end. Never flattens by design.</p></div>
+    </li>
+  </ul>
+
+  <div class="pd-sec">Readiness gates &mdash; all fail closed to a logged skip</div>
+  <div class="pd-gates">
+    <div class="pd-gcard">
+      <h3>Worker (auto-worker)</h3>
+      <ul>
+        <li><b>Plan for today</b> &mdash; scan entry_date == today</li>
+        <li><b>No double-launch</b> &mdash; worker not already active</li>
+        <li><b>TWS up</b> &mdash; port 7497 listening</li>
+        <li><b>Before close</b> &mdash; earlier than 16:00 ET</li>
+      </ul>
+    </div>
+    <div class="pd-gcard">
+      <h3>Scan (auto-scan)</h3>
+      <ul>
+        <li><b>Not yet scanned</b> &mdash; today's scan absent</li>
+        <li><b>Bars fresh</b> &mdash; cache current through today</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="pd-sec">Where we are</div>
+  <div class="pd-cards">
+    <div class="pd-card ok"><i></i><span><b>Mon 2027-01-04</b> = zero-order dress rehearsal (current scan plans 0 rows). <b>Tue 2027-01-05</b> = first real paper brackets, if Monday night's scan finds N&gt;0.</span></div>
+    <div class="pd-card you"><i></i><span><b>Your only morning job:</b> log in to TWS Paper. Optional: <code>start_paper_desk.bat</code> for the dashboard (the bot trades without it).</span></div>
+    <div class="pd-card rule"><i></i><span><b>Stop it:</b> pause = <code>Disable-ScheduledTask -TaskName 'Paper Desk - Worker'</code> &middot; emergency = <code>python -m src.paper_desk halt</code> &middot; remove = <code>Unregister-ScheduledTask</code>. Every decision is audited in <code>runtime/paper_desk/auto.log</code>.</span></div>
+  </div>
+</div>
